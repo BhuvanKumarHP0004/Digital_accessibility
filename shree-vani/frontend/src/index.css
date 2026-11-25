@@ -1,0 +1,92 @@
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/noto-sans-kannada/400.css";
+@import "@fontsource/noto-sans-kannada/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-paper: #FBF7F0;
+    --surface: #FFFFFF;
+    --ink: #2B2118;
+    --ink-muted: #5E5143;
+    --primary-green: #1F5F4A;
+    --primary-hover: #174B3A;
+    --accent-saffron: #B45309;
+    --alert-terracotta: #A8432A;
+    --soft-fill: #F1E7D6;
+    --border-friendly: #E3D7C5;
+  }
+
+  .dark {
+    --bg-paper: #1E1A16;
+    --surface: #28231D;
+    --ink: #F5EFE6;
+    --ink-muted: #D1C5B6;
+    --primary-green: #2F7C63;
+    --primary-hover: #3E9478;
+    --accent-saffron: #D97706;
+    --alert-terracotta: #C4553B;
+    --soft-fill: #342D26;
+    --border-friendly: #453B32;
+  }
+
+  html {
+    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    background-color: var(--bg-paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  /* High contrast mode */
+  .high-contrast {
+    --bg-paper: #FFFFFF;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-muted: #111111;
+    --primary-green: #0B3D2E;
+    --accent-saffron: #78350F;
+    --alert-terracotta: #7F1D1D;
+    --soft-fill: #F3F4F6;
+    --border-friendly: #000000;
+  }
+
+  /* Font size multipliers */
+  .font-size-large {
+    font-size: 20px;
+  }
+
+  .font-size-xlarge {
+    font-size: 22px;
+  }
+
+  /* Visible, thick, high-contrast focus rings for accessibility */
+  *:focus-visible {
+    outline: 3px solid #1F5F4A !important;
+    outline-offset: 3px !important;
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Touch targets at least 48x48px */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}

@@ -1,0 +1,73 @@
+"""Shree Vani FastAPI backend application."""
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
+import logging
+import time
+
+from .services.database import init_db
+from .services.pii_redaction import redact_sensitive_text
+from .routers import health, portals, observations, audit, remediate, assistant, reports, settings
+
+# Configure logger with redaction
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger("shree_vani")
+
+# Ensure DB is initialized at import time as well
+init_db()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Initializing Shree Vani database on lifespan start...")
+    init_db()
+    logger.info("Database and demo seeds ready.")
+    yield
+    logger.info("Shree Vani backend shutting down.")
+
+app = FastAPI(
+    title="Shree Vani – Digital Accessibility Backend",
+    description="Academic Community Project API (1BCP308) – Navkis College of Engineering, Hassan / VTU",
+    version="1.0.0-phaseA",
+    lifespan=lifespan
+)
+
+# CORS Middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Active PII Logging Middleware: ensures no raw Aadhaar or OTP ever enters logs
+@app.middleware("http")
+async def pii_redaction_logging_middleware(request: Request, call_next):
+    start_time = time.time()
+    path = request.url.path
+    query = redact_sensitive_text(str(request.query_params))
+    logger.info(f"Incoming request: {request.method} {path} (params: {query})")
+    
+    response = await call_next(request)
+    duration = round((time.time() - start_time) * 1000, 2)
+    logger.info(f"Completed {request.method} {path} -> status {response.status_code} in {duration}ms")
+    return response
+
+# Mount routers under /api
+app.include_router(health.router, prefix="/api")
+app.include_router(portals.router, prefix="/api")
+app.include_router(observations.router, prefix="/api")
+app.include_router(audit.router, prefix="/api")
+app.include_router(remediate.router, prefix="/api")
+app.include_router(assistant.router, prefix="/api")
+app.include_router(reports.router, prefix="/api")
+app.include_router(settings.router, prefix="/api")
+
+@app.get("/")
+def root():
+    return {
+        "project": "Shree Vani – Digital Accessibility Evaluation & Improvement",
+        "academic_affiliation": "Department of AI & ML, Navkis College of Engineering, Hassan / VTU",
+        "documentation": "/docs",
+        "status": "online"
+    }

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.pytest_cache/
+*.db
+
+# Node
+node_modules/
+dist/
+.tmp/
+.oxlintrc.json
+
+# Environment
+.env
+.DS_Store

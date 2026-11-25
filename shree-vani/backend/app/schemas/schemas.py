@@ -1,0 +1,119 @@
+"""Pydantic schemas for Shree Vani."""
+from pydantic import BaseModel, Field
+from typing import List, Optional, Dict, Any
+
+class PortalItem(BaseModel):
+    id: str
+    name: str
+    url: str
+    sector: str
+    tag: str = "DEMO_DATA"
+    description: str
+    score: int
+    status: str
+    critical_violations: int
+    serious_violations: int
+    moderate_violations: int
+    minor_violations: int
+    last_audited: str
+
+class FieldObservationItem(BaseModel):
+    id: str
+    location_name: str
+    address: str
+    gps_latitude: float
+    gps_longitude: float
+    visit_date: str
+    visit_time: str
+    observation: str
+    evaluation_focus: List[str]
+    institution_privacy_note: str
+
+class LegalReference(BaseModel):
+    title: str
+    authority: str
+    mandate: str
+
+class PersonaItem(BaseModel):
+    name: str
+    age: int
+    disability: str
+    location: str
+    native_language: str
+    civic_goal: str
+    primary_barrier: str
+
+class AuditRequest(BaseModel):
+    url: str
+    scan_depth: Optional[int] = 1
+
+class ViolationItem(BaseModel):
+    id: str
+    audit_id: str
+    rule_id: str
+    impact: str  # critical, serious, moderate, minor
+    wcag_criterion: str
+    description: str
+    help_url: Optional[str] = None
+    selector: str
+    html_target: str
+    recommended_fix: str
+    remediation_status: str = "pending"  # pending, proposed, applied, verified
+
+class AuditResponse(BaseModel):
+    id: str
+    url: str
+    final_url: str
+    timestamp: str
+    status: str  # queued, scanning, completed, failed
+    scoring_version: str = "score-v1"
+    score: int
+    status_label: str  # Compliant, Partially Accessible, Inaccessible
+    tag: str = "LIVE_AUDIT"
+    critical_count: int
+    serious_count: int
+    moderate_count: int
+    minor_count: int
+    total_violations: int
+    violations: List[ViolationItem] = []
+    error_message: Optional[str] = None
+
+class RemediationRequest(BaseModel):
+    audit_id: str
+    violation_id: Optional[str] = None
+    apply_all: bool = False
+
+class RemediationResult(BaseModel):
+    id: str
+    audit_id: str
+    violation_id: str
+    original_html: str
+    proposed_html: str
+    explanation: str
+    is_verified: bool = False
+    verification_status: str = "Remediation Preview"
+
+class AssistantChatRequest(BaseModel):
+    message: str
+    input_channel: str = "text"  # text, voice, isl
+    language: str = "en"
+    session_id: Optional[str] = "default-session"
+
+class AssistantChatResponse(BaseModel):
+    response_text: str
+    detected_intent: str
+    suggested_actions: List[str] = []
+    privacy_badge: str
+    model_status: str
+    redacted_input: str
+    regional_audio_available: bool = False
+
+class HealthResponse(BaseModel):
+    status: str
+    backend_version: str
+    scoring_version: str
+    database_initialized: bool
+    mode: str  # DEMO_MODE or LIVE_MODE
+    playwright_ready: bool
+    ollama_connected: bool
+    timestamp: str

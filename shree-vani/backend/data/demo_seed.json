@@ -1,0 +1,270 @@
+{
+  "scoring_version": "score-v1",
+  "generated_at": "2026-11-25T19:15:00+05:30",
+  "portals": [
+    {
+      "id": "portal-01",
+      "name": "Seva Sindhu – Karnataka Citizen Services Delivery Portal",
+      "url": "https://sevasindhu.karnataka.gov.in",
+      "sector": "e-Governance & Citizen Welfare",
+      "tag": "DEMO_DATA",
+      "description": "Integrated portal providing delivery of hundreds of G2C welfare schemes and services across Karnataka.",
+      "score": 42,
+      "status": "Inaccessible",
+      "critical_violations": 3,
+      "serious_violations": 5,
+      "moderate_violations": 8,
+      "minor_violations": 10,
+      "last_audited": "2026-11-20T10:30:00+05:30"
+    },
+    {
+      "id": "portal-02",
+      "name": "KSRTC Online Passenger Reservation System (Awatar)",
+      "url": "https://ksrtc.in/oprs-web",
+      "sector": "Public Transport",
+      "tag": "DEMO_DATA",
+      "description": "Karnataka State Road Transport Corporation bus schedule and seat booking portal.",
+      "score": 48,
+      "status": "Inaccessible",
+      "critical_violations": 2,
+      "serious_violations": 6,
+      "moderate_violations": 9,
+      "minor_violations": 13,
+      "last_audited": "2026-11-21T11:15:00+05:30"
+    },
+    {
+      "id": "portal-03",
+      "name": "National Scholarship Portal (NSP)",
+      "url": "https://scholarships.gov.in",
+      "sector": "Higher Education & Welfare",
+      "tag": "DEMO_DATA",
+      "description": "Government of India common electronic portal for implementation of scholarships across Central & State ministries.",
+      "score": 64,
+      "status": "Partially Accessible",
+      "critical_violations": 1,
+      "serious_violations": 3,
+      "moderate_violations": 6,
+      "minor_violations": 8,
+      "last_audited": "2026-11-22T14:00:00+05:30"
+    },
+    {
+      "id": "portal-04",
+      "name": "Karnataka One – Citizen Service Centre Portal",
+      "url": "https://karnatakaone.gov.in",
+      "sector": "Unified Citizen Services",
+      "tag": "DEMO_DATA",
+      "description": "One-stop shop for municipal bill payments, revenue certificates, bus passes, and utility charges.",
+      "score": 53,
+      "status": "Partially Accessible",
+      "critical_violations": 1,
+      "serious_violations": 4,
+      "moderate_violations": 7,
+      "minor_violations": 12,
+      "last_audited": "2026-11-22T15:45:00+05:30"
+    },
+    {
+      "id": "portal-05",
+      "name": "District Social Welfare Department Portal (Hassan)",
+      "url": "https://sw.kar.nic.in",
+      "sector": "Social Welfare & Affirmative Action",
+      "tag": "DEMO_DATA",
+      "description": "Department portal administering post-matric hostels, incentives, and welfare pensions.",
+      "score": 38,
+      "status": "Inaccessible",
+      "critical_violations": 3,
+      "serious_violations": 7,
+      "moderate_violations": 6,
+      "minor_violations": 14,
+      "last_audited": "2026-11-23T09:20:00+05:30"
+    },
+    {
+      "id": "portal-06",
+      "name": "Jeevana Jyoti School Digital Resource Centre",
+      "url": "https://jeevanajyoti-hassan.edu.in",
+      "sector": "Special Education & Deaf Inclusion",
+      "tag": "DEMO_DATA",
+      "description": "Educational resource hub with bilingual visual learning materials for deaf students.",
+      "score": 79,
+      "status": "Partially Accessible",
+      "critical_violations": 0,
+      "serious_violations": 2,
+      "moderate_violations": 3,
+      "minor_violations": 5,
+      "last_audited": "2026-11-23T11:00:00+05:30"
+    },
+    {
+      "id": "portal-07",
+      "name": "Bhoomi – Land Records Management System",
+      "url": "https://bhoomojamabandi.karnataka.gov.in",
+      "sector": "Revenue & Land Administration",
+      "tag": "DEMO_DATA",
+      "description": "Karnataka Revenue Department portal for RTC inspection, mutation status, and revenue maps.",
+      "score": 45,
+      "status": "Inaccessible",
+      "critical_violations": 2,
+      "serious_violations": 5,
+      "moderate_violations": 8,
+      "minor_violations": 12,
+      "last_audited": "2026-11-23T16:10:00+05:30"
+    },
+    {
+      "id": "portal-08",
+      "name": "Gruha Lakshmi Scheme Direct Benefit Transfer Portal",
+      "url": "https://gruhalakshmi.karnataka.gov.in",
+      "sector": "Direct Benefit Transfer",
+      "tag": "DEMO_DATA",
+      "description": "DBT welfare portal providing monthly financial assistance to women heads of families.",
+      "score": 58,
+      "status": "Partially Accessible",
+      "critical_violations": 1,
+      "serious_violations": 3,
+      "moderate_violations": 7,
+      "minor_violations": 9,
+      "last_audited": "2026-11-24T10:15:00+05:30"
+    },
+    {
+      "id": "portal-09",
+      "name": "Hassan Zilla Panchayat Civic Information Portal",
+      "url": "https://hassan.nic.in",
+      "sector": "District Administration",
+      "tag": "DEMO_DATA",
+      "description": "Official district administration portal with tenders, district gazettes, and public grievance links.",
+      "score": 68,
+      "status": "Partially Accessible",
+      "critical_violations": 0,
+      "serious_violations": 3,
+      "moderate_violations": 4,
+      "minor_violations": 8,
+      "last_audited": "2026-11-24T13:40:00+05:30"
+    },
+    {
+      "id": "portal-10",
+      "name": "Nadakacheri (Atalji Janasnehi Kendra) Services",
+      "url": "https://nadakacheri.karnataka.gov.in",
+      "sector": "Revenue & Caste/Income Certificates",
+      "tag": "DEMO_DATA",
+      "description": "Front-line citizen portal for caste certificates, income certificates, and resident affidavits.",
+      "score": 41,
+      "status": "Inaccessible",
+      "critical_violations": 3,
+      "serious_violations": 6,
+      "moderate_violations": 6,
+      "minor_violations": 11,
+      "last_audited": "2026-11-24T15:20:00+05:30"
+    }
+  ],
+  "field_observations": [
+    {
+      "id": "obs-01",
+      "location_name": "Karnataka One – Citizen Service Centre",
+      "address": "Ammeer Mohalla, Hassan – 573201",
+      "gps_latitude": 12.999875,
+      "gps_longitude": 76.094811,
+      "visit_date": "2026-11-18",
+      "visit_time": "16:49:00",
+      "observation": "Public services are predominantly delivered through staff-assisted counters. Citizens with disabilities must depend on family members or service operators to navigate forms.",
+      "evaluation_focus": [
+        "Self-service kiosk accessibility",
+        "Font scaling and magnification options",
+        "High contrast display modes",
+        "Touch target sizing for motor disabilities",
+        "Independent service completion without intermediary disclosure"
+      ],
+      "institution_privacy_note": "Field observation recorded strictly for civic accessibility research; no citizen biometric or personal records were accessed."
+    },
+    {
+      "id": "obs-02",
+      "location_name": "Hassan KSRTC Bus Stand",
+      "address": "Old Bus Stand Road, Rangoli Halla, Hassan – 573201",
+      "gps_latitude": 13.006157,
+      "gps_longitude": 76.099309,
+      "visit_date": "2026-11-18",
+      "visit_time": "16:57:00",
+      "observation": "Passenger transit information is delivered primarily through acoustic loudspeaker announcements and printed LED boards. Audio announcements lack visual synchronisation.",
+      "evaluation_focus": [
+        "Schedule board visual readability and contrast",
+        "Audio-only announcements lacking visual caption alternatives",
+        "Screen reader compatibility for mobile ticket booking",
+        "Platform navigation accessibility for low-vision travellers"
+      ],
+      "institution_privacy_note": "Public transit observations conducted in public circulation concourse."
+    },
+    {
+      "id": "obs-03",
+      "location_name": "District Social Welfare Office, Hassan",
+      "address": "Rangoli Halla, Hassan – 573201",
+      "gps_latitude": 13.008576,
+      "gps_longitude": 76.100949,
+      "visit_date": "2026-11-18",
+      "visit_time": "17:10:00",
+      "observation": "Physical notice boards display printed Kannada notices regarding welfare schemes, scholarship deadlines, and hostel admission lists in dense 10pt print.",
+      "evaluation_focus": [
+        "Small-print readability on government circulars",
+        "Need for accessible digital documents and tagged PDFs",
+        "Screen-reader-friendly PDF structuring with proper heading tags",
+        "Audio and high-contrast digital alternatives for low-vision beneficiaries"
+      ],
+      "institution_privacy_note": "Notice board contents photographed and documented with administrative awareness."
+    },
+    {
+      "id": "obs-04",
+      "location_name": "Jeevana Jyoti School for the Deaf",
+      "address": "Gauri Koppal, Pension Mohalla, Hassan",
+      "gps_latitude": 13.015645,
+      "gps_longitude": 76.109939,
+      "visit_date": "2026-11-18",
+      "visit_time": "17:35:00",
+      "observation": "Deaf students and educators communicate fluently through Indian Sign Language (ISL), visual cues, and written text. Government portals requiring phone OTP confirmations or IVR call verification create absolute barriers.",
+      "evaluation_focus": [
+        "Captions and visual alternatives for all public announcements",
+        "Text and visual alternatives to voice-based citizen verification",
+        "Indian Sign Language (ISL) video guidance for scheme documentation",
+        "Visual alerts replacing acoustic-only warnings",
+        "Accessible civic interaction channels empowering autonomous participation"
+      ],
+      "institution_privacy_note": "Strict privacy protocol maintained: no student names, faces, or identity records recorded. Evaluation focused exclusively on systemic accessibility requirements."
+    }
+  ],
+  "legal_references": [
+    {
+      "title": "Rights of Persons with Disabilities (RPwD) Act 2016 – Section 42",
+      "authority": "Parliament of India",
+      "mandate": "The appropriate Government shall take measures to ensure that all contents available in audio, print and electronic media are in accessible format, persons with disabilities have access to electronic media by providing audio description, sign language interpretation and close captioning."
+    },
+    {
+      "title": "Rights of Persons with Disabilities (RPwD) Act 2016 – Section 46",
+      "authority": "Parliament of India",
+      "mandate": "The service providers whether Government or private shall provide services in accordance with the rules on accessibility formulated by the Central Government within a period of not exceeding two years from the date of notification of such rules."
+    },
+    {
+      "title": "Constitution of India – Article 21",
+      "authority": "Supreme Court of India Jurisprudence",
+      "mandate": "Right to Life with Dignity encompasses equal and autonomous access to public benefits, information, and civil rights without arbitrary discrimination or disabling barriers."
+    },
+    {
+      "title": "Guidelines for Indian Government Websites (GIGW 3.0)",
+      "authority": "Ministry of Electronics and Information Technology (MeitY)",
+      "mandate": "Mandatory adherence to WCAG 2.1 Level AA conformance, bilingual accessibility in regional languages, accessible forms, skip navigation, and mobile responsiveness across all NIC/State portals."
+    }
+  ],
+  "illustrative_personas": [
+    {
+      "name": "Ramesh",
+      "age": 62,
+      "disability": "Complete Blindness",
+      "location": "Rural Hassan District, Karnataka",
+      "native_language": "Kannada",
+      "civic_goal": "Apply for Old Age Pension under Sandhya Suraksha Scheme without disclosing his Aadhaar number or OTP to an unverified private cyber cafe operator.",
+      "primary_barrier": "Portal requires an inaccessible audio-distorted CAPTCHA and has form inputs lacking screen-reader accessible names."
+    },
+    {
+      "name": "Priya",
+      "age": 26,
+      "disability": "Deaf Citizen",
+      "location": "Urban Resident",
+      "native_language": "Indian Sign Language (ISL) & Written English/Marathi",
+      "civic_goal": "Submit a public transport concession grievance and follow up on concession card renewal independently.",
+      "primary_barrier": "Grievance portal mandates a telephone call verification or audio OTP with no live ISL or visual chat alternative."
+    }
+  ]
+}

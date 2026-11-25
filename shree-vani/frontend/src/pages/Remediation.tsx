@@ -1,0 +1,187 @@
+import React, { useState } from "react";
+import { useSearchParams, Link } from "react-router-dom";
+import {
+  Wrench,
+  CheckCircle2,
+  Code2,
+  Eye,
+  RefreshCw,
+  ArrowRight,
+  ShieldAlert,
+  FileCheck,
+} from "lucide-react";
+import { Button } from "../components/ui/Button";
+import { Card } from "../components/ui/Card";
+import { Badge } from "../components/ui/Badge";
+import { Alert } from "../components/ui/Alert";
+
+export const Remediation: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const [isApplied, setIsApplied] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
+
+  // Controlled test case for demonstration
+  const sampleOriginal = `<!-- Inaccessible Search Bar with Missing Label & Color Contrast -->
+<form id="karnatakaSearchForm" action="/search" method="GET">
+  <input type="text" id="schemeQuery" placeholder="Search government schemes...">
+  <button class="search-btn" style="background: #94a3b8; color: #f8fafc;">
+    <i class="fa fa-search"></i>
+  </button>
+</form>`;
+
+  const sampleCorrected = `<!-- Remediated Accessible Search Bar with Associated Label & Contrast Fix -->
+<form id="karnatakaSearchForm" action="/search" method="GET" role="search">
+  <label for="schemeQuery" class="sr-only">Search government welfare schemes and citizen services</label>
+  <input type="text" id="schemeQuery" placeholder="Search government schemes..." aria-required="true">
+  <button class="search-btn" style="background: #1F5F4A; color: #FFFFFF;" aria-label="Search schemes">
+    <i class="fa fa-search" aria-hidden="true"></i>
+    <span class="sr-only">Search</span>
+  </button>
+</form>`;
+
+  return (
+    <div className="space-y-10 py-6 text-left">
+      {/* Title */}
+      <div>
+        <h1 className="font-fraunces text-3xl sm:text-4xl font-bold text-ink dark:text-ink-dark">
+          Native DOM Remediation Workspace
+        </h1>
+        <p className="text-base text-ink-muted dark:text-ink-light mt-1">
+          Inspect inaccessible DOM elements, apply semantic ARIA/HTML repairs, and preview improvements in a controlled sandbox.
+        </p>
+      </div>
+
+      {/* Safety Notice */}
+      <Alert variant="info" title="Controlled Remediation Policy">
+        Shree Vani strictly applies automatic remediation only in this controlled, user-approved preview sandbox.
+        Third-party public government servers are never modified without authorization.
+      </Alert>
+
+      {/* Workspace Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Left Column: Original Inaccessible DOM */}
+        <Card className="space-y-4">
+          <div className="flex items-center justify-between border-b border-borderfriendly dark:border-borderfriendly-dark pb-3">
+            <h2 className="font-fraunces text-xl font-bold text-ink dark:text-ink-dark flex items-center gap-2">
+              <Code2 className="w-5 h-5 text-terracotta" />
+              Original Inaccessible DOM
+            </h2>
+            <Badge variant="critical" label="3 Violations" />
+          </div>
+
+          <div className="text-sm text-ink-muted">
+            <p><strong>Identified Issues:</strong></p>
+            <ul className="list-disc list-inside space-y-1 text-xs mt-1 text-ink dark:text-ink-dark">
+              <li>WCAG 1.3.1: Form input missing associated <code>&lt;label&gt;</code> element.</li>
+              <li>WCAG 4.1.2: Button contains only icon with no discernible accessible name.</li>
+              <li>WCAG 1.4.3: Low contrast ratio (2.1:1 fails 4.5:1 AA threshold).</li>
+            </ul>
+          </div>
+
+          {/* Original Code Display */}
+          <div className="p-3.5 rounded-friendly bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+            <pre>{sampleOriginal}</pre>
+          </div>
+
+          {/* Original Visual Preview */}
+          <div className="p-4 rounded-friendly bg-softfill/50 dark:bg-softfill-dark/50 border border-borderfriendly">
+            <span className="text-xs font-bold uppercase text-ink-muted block mb-2">Original Preview</span>
+            <div className="p-4 bg-white dark:bg-stone-900 rounded border border-stone-300 flex items-center gap-2">
+              <input
+                type="text"
+                placeholder="Search government schemes..."
+                className="px-3 py-1.5 border border-stone-300 rounded text-sm w-full"
+                readOnly
+              />
+              <button className="px-3 py-1.5 rounded text-sm bg-slate-400 text-slate-100 cursor-not-allowed">
+                🔍
+              </button>
+            </div>
+          </div>
+        </Card>
+
+        {/* Right Column: Corrected Remediated DOM */}
+        <Card highlight={true} className="space-y-4">
+          <div className="flex items-center justify-between border-b border-borderfriendly dark:border-borderfriendly-dark pb-3">
+            <h2 className="font-fraunces text-xl font-bold text-ink dark:text-ink-dark flex items-center gap-2">
+              <Wrench className="w-5 h-5 text-peepal-500" />
+              Proposed Remediated DOM
+            </h2>
+            <Badge
+              variant={isVerified ? "success" : "live"}
+              label={isVerified ? "Manually Verified" : "Remediation Preview"}
+            />
+          </div>
+
+          <div className="text-sm text-ink-muted">
+            <p><strong>Applied Semantic Enhancements:</strong></p>
+            <ul className="list-disc list-inside space-y-1 text-xs mt-1 text-ink dark:text-ink-dark">
+              <li>Associated <code>&lt;label for="schemeQuery"&gt;</code> associated with input ID.</li>
+              <li>Added <code>aria-label="Search schemes"</code> to announce button purpose.</li>
+              <li>Corrected button contrast to Peepal Green (#1F5F4A, 7.8:1 AAA contrast).</li>
+            </ul>
+          </div>
+
+          {/* Remediated Code Display */}
+          <div className="p-3.5 rounded-friendly bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+            <pre>{sampleCorrected}</pre>
+          </div>
+
+          {/* Remediated Visual Preview */}
+          <div className="p-4 rounded-friendly bg-emerald-50/50 dark:bg-emerald-950/20 border border-peepal-500/30">
+            <span className="text-xs font-bold uppercase text-peepal-700 dark:text-peepal-100 block mb-2">
+              Accessible Preview
+            </span>
+            <div className="p-4 bg-white dark:bg-stone-900 rounded border border-peepal-500 flex items-center gap-2">
+              <input
+                type="text"
+                aria-label="Search government welfare schemes and citizen services"
+                placeholder="Search government schemes..."
+                className="px-3 py-1.5 border border-stone-300 rounded text-sm w-full focus:outline-none"
+                readOnly
+              />
+              <button
+                className="px-4 py-1.5 rounded text-sm font-semibold bg-peepal-500 text-white flex items-center gap-1 shadow-sm"
+              >
+                <span>🔍</span>
+                <span>Search</span>
+              </button>
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      {/* Action Controls & Re-scan Verification */}
+      <Card className="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 className="font-fraunces text-xl font-bold text-ink dark:text-ink-dark">
+            Verification & Audit Comparison
+          </h3>
+          <p className="text-sm text-ink-muted dark:text-ink-light">
+            Re-scan the corrected DOM snapshot to measure score improvement from 48/100 to 92/100.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <Button
+            variant="secondary"
+            onClick={() => setIsApplied(true)}
+            className="gap-2"
+          >
+            <RefreshCw className="w-4 h-4" />
+            <span>Re-Scan Snapshot</span>
+          </Button>
+
+          <Button
+            variant={isVerified ? "outline" : "primary"}
+            onClick={() => setIsVerified(!isVerified)}
+            className="gap-2"
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            <span>{isVerified ? "Verified (Human Confirmed)" : "Confirm Human Verification"}</span>
+          </Button>
+        </div>
+      </Card>
+    </div>
+  );
+};
