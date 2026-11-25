@@ -1,4 +1,4 @@
-r"""Active PII Redaction Filter for Shree Vani.
+r"""Active PII Redaction Filter for Digital Accessibility System.
 
 Protects sensitive citizen information:
 1. 12-digit Indian Aadhaar numbers (\b\d{4}\s?\d{4}\s?\d{4}\b) -> [REDACTED_AADHAAR]

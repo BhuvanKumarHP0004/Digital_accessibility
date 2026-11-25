@@ -90,7 +90,7 @@ export const Reports: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-borderfriendly pb-6">
             <div>
               <span className="text-xs font-bold text-peepal-600 uppercase tracking-wider block">
-                Official Audit Report • Shree Vani System
+                Official Audit Report • Digital Accessibility Evaluation System
               </span>
               <h2 className="font-fraunces text-3xl font-bold text-ink dark:text-ink-dark mt-1">
                 {selectedPortal.name}

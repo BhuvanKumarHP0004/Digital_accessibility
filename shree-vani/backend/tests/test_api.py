@@ -68,4 +68,4 @@ def test_reports_csv_and_json():
     # CSV report
     res_csv = client.get("/api/reports/portal-01?format=csv")
     assert res_csv.status_code == 200
-    assert "SHREE VANI ACCESSIBILITY AUDIT REPORT" in res_csv.text
+    assert "DIGITAL ACCESSIBILITY AUDIT REPORT" in res_csv.text

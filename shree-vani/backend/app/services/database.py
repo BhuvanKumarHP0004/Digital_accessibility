@@ -1,4 +1,4 @@
-"""SQLite database manager and startup seeder for Shree Vani."""
+"""SQLite database manager and startup seeder."""
 import os
 import json
 import sqlite3
@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 
 DB_DIR = Path(__file__).resolve().parent.parent.parent / "data"
-DB_PATH = DB_DIR / "shree_vani.db"
+DB_PATH = DB_DIR / "accessibility.db"
 SEED_FILE = DB_DIR / "demo_seed.json"
 
 def get_db_connection() -> sqlite3.Connection:

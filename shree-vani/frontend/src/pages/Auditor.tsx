@@ -155,7 +155,7 @@ export const Auditor: React.FC = () => {
                     Audited on {new Date(auditResult.timestamp).toLocaleString()}
                   </span>
                 </div>
-                <h2 className="font-fraunces text-2xl font-bold text-ink dark:text-ink-dark mt-1">
+                <h2 className="font-fraunces text-xl sm:text-2xl font-bold text-ink dark:text-ink-dark mt-1 break-all">
                   {auditResult.url}
                 </h2>
               </div>

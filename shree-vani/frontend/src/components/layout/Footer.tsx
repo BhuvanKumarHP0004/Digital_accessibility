@@ -3,9 +3,9 @@ import { Shield, BookOpen, Users, MapPin } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="mt-16 bg-softfill dark:bg-softfill-dark border-t-2 border-borderfriendly dark:border-borderfriendly-dark py-12 text-ink dark:text-ink-dark">
+    <footer className="mt-20 bg-softfill dark:bg-softfill-dark border-t-2 border-borderfriendly dark:border-borderfriendly-dark py-12 text-ink dark:text-ink-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
           {/* Column 1: Academic & Institution */}
           <div className="space-y-3">
             <h4 className="font-fraunces text-xl font-bold flex items-center gap-2">
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
               <Users className="w-5 h-5 text-peepal-500" aria-hidden="true" />
               Development Team
             </h4>
-            <ul className="text-sm space-y-1 text-ink-muted dark:text-ink-light">
+            <ul className="text-sm space-y-1.5 text-ink-muted dark:text-ink-light font-medium">
               <li>• Bhuvan Kumar H P (4YG25AI011)</li>
               <li>• Kushal Gowda M (4YG25AI029)</li>
               <li>• Vishwas H R (4YG25AI060)</li>
@@ -45,14 +45,14 @@ export const Footer: React.FC = () => {
               Compliant with <strong>RPwD Act 2016 Sections 42 & 46</strong>, 
               <strong> Constitution of India Article 21</strong>, and 
               <strong> GIGW 3.0 / WCAG 2.2 AA</strong> standards.
-              All on-device interactions mask Aadhaar numbers and OTPs before processing.
+              All on-device interactions actively mask Aadhaar numbers and OTPs before processing.
             </p>
           </div>
         </div>
 
         <div className="pt-6 border-t border-borderfriendly dark:border-borderfriendly-dark flex flex-col sm:flex-row items-center justify-between text-xs text-ink-muted dark:text-ink-light gap-4">
           <p>
-            © 2026–2027 Shree Vani Project. Built with dedication to digital equality and universal access.
+            © 2026–2027 Digital Accessibility and Evaluation of Public Websites. Universal Design for Civic Inclusion.
           </p>
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1">

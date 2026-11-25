@@ -53,7 +53,7 @@ export const Remediation: React.FC = () => {
 
       {/* Safety Notice */}
       <Alert variant="info" title="Controlled Remediation Policy">
-        Shree Vani strictly applies automatic remediation only in this controlled, user-approved preview sandbox.
+        This platform strictly applies automatic remediation only in this controlled, user-approved preview sandbox.
         Third-party public government servers are never modified without authorization.
       </Alert>
 

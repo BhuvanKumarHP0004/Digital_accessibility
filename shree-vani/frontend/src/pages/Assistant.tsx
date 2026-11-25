@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import {
   HandMetal,
   Mic,
@@ -7,21 +7,13 @@ import {
   Camera,
   CameraOff,
   MicOff,
-  Volume2,
-  VolumeX,
-  ShieldCheck,
-  Sparkles,
-  RefreshCw,
   User,
   Bot,
-  AlertCircle,
 } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
-import { Alert } from "../components/ui/Alert";
-import { FormField } from "../components/ui/FormField";
-import { api, AssistantResponse } from "../lib/api";
+import { api, type AssistantResponse } from "../lib/api";
 
 type Mode = "sign" | "speak" | "type";
 
@@ -42,8 +34,8 @@ export const Assistant: React.FC = () => {
     {
       id: "msg-welcome",
       sender: "assistant",
-      senderName: "Shree Vani Civic Helpdesk",
-      text: "Namaskara! I am Shree Vani Civic Helpdesk. I help you understand public welfare schemes, navigate Karnataka portals, and protect your privacy. You can talk to me using Sign Language, Voice, or Text.",
+      senderName: "Civic Helpdesk Assistant",
+      text: "Namaskara! I am your Civic Helpdesk Assistant. I help you understand public welfare schemes, navigate Karnataka government portals, and protect your privacy. You can interact with me using Sign Language, Voice, or Text.",
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       suggestedActions: [
         "How to apply for pension without sharing OTP",
@@ -59,11 +51,9 @@ export const Assistant: React.FC = () => {
   // Camera & Video state
   const [cameraActive, setCameraActive] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Audio / Speech state
   const [isListening, setIsListening] = useState(false);
-  const [audioSupported, setAudioSupported] = useState(true);
 
   // Quick prompt questions
   const samplePrompts = [
@@ -96,7 +86,7 @@ export const Assistant: React.FC = () => {
       const assistantMsg: ChatMessage = {
         id: `ast-${Date.now()}`,
         sender: "assistant",
-        senderName: "Shree Vani Civic Helpdesk",
+        senderName: "Civic Helpdesk Assistant",
         text: res.response_text,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         suggestedActions: res.suggested_actions,
@@ -114,8 +104,8 @@ export const Assistant: React.FC = () => {
       const fallbackMsg: ChatMessage = {
         id: `err-${Date.now()}`,
         sender: "assistant",
-        senderName: "Shree Vani Civic Helpdesk",
-        text: "Your message was received safely. Shree Vani's active on-device filter has redacted any sensitive numbers. All public services can be accessed independently without giving your credentials to unverified operators.",
+        senderName: "Civic Helpdesk Assistant",
+        text: "Your message was received safely. The active on-device filter has redacted all sensitive numbers. All public services can be accessed independently without giving your credentials to unverified operators.",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         suggestedActions: ["Tell me about Sandhya Suraksha pension", "Check nearest Karnataka One"],
       };
@@ -283,7 +273,7 @@ export const Assistant: React.FC = () => {
                 🧑🏽‍💼
               </div>
               <div className="mt-3 text-sm font-bold text-ink dark:text-ink-dark">
-                Vani – Digital Signer
+                Civic Signer
               </div>
               <p className="text-xs text-ink-muted dark:text-ink-light max-w-xs mt-1">
                 Synchronized 3D signing avatar for Indian Sign Language output.
@@ -379,7 +369,7 @@ export const Assistant: React.FC = () => {
 
               {loading && (
                 <div className="p-4 rounded-friendly bg-surface dark:bg-surface-dark border-2 border-peepal-500 animate-pulse text-sm text-ink-muted">
-                  Shree Vani Assistant is thinking with active PII protection...
+                  Assistant is processing with active PII protection...
                 </div>
               )}
             </div>

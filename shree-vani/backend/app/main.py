@@ -1,4 +1,4 @@
-"""Shree Vani FastAPI backend application."""
+"""FastAPI backend application for Digital Accessibility and Evaluation of Public Websites."""
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
@@ -11,21 +11,21 @@ from .routers import health, portals, observations, audit, remediate, assistant,
 
 # Configure logger with redaction
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
-logger = logging.getLogger("shree_vani")
+logger = logging.getLogger("accessibility_backend")
 
 # Ensure DB is initialized at import time as well
 init_db()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Initializing Shree Vani database on lifespan start...")
+    logger.info("Initializing database on lifespan start...")
     init_db()
     logger.info("Database and demo seeds ready.")
     yield
-    logger.info("Shree Vani backend shutting down.")
+    logger.info("Accessibility backend shutting down.")
 
 app = FastAPI(
-    title="Shree Vani – Digital Accessibility Backend",
+    title="Digital Accessibility and Evaluation of Public Websites Backend",
     description="Academic Community Project API (1BCP308) – Navkis College of Engineering, Hassan / VTU",
     version="1.0.0-phaseA",
     lifespan=lifespan
@@ -66,7 +66,7 @@ app.include_router(settings.router, prefix="/api")
 @app.get("/")
 def root():
     return {
-        "project": "Shree Vani – Digital Accessibility Evaluation & Improvement",
+        "project": "Digital Accessibility and Evaluation of Public Websites",
         "academic_affiliation": "Department of AI & ML, Navkis College of Engineering, Hassan / VTU",
         "documentation": "/docs",
         "status": "online"

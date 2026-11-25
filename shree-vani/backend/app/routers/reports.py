@@ -36,7 +36,7 @@ def get_report(report_id: str, format: str = Query("json", pattern=r"^(json|csv)
 
     if format == "csv":
         csv_lines = [
-            "SHREE VANI ACCESSIBILITY AUDIT REPORT",
+            "DIGITAL ACCESSIBILITY AUDIT REPORT",
             f"Audit ID,{audit['id']}",
             f"Target URL,{audit['url']}",
             f"Timestamp,{audit['timestamp']}",

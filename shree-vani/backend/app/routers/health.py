@@ -13,7 +13,7 @@ def get_health():
     ollama_url = os.getenv("OLLAMA_URL", "http://localhost:11434")
     ollama_connected = False
     try:
-        req = urllib.request.Request(f"{ollama_url}/api/tags", headers={"User-Agent": "ShreeVani"})
+        req = urllib.request.Request(f"{ollama_url}/api/tags", headers={"User-Agent": "AccessibilityAuditor"})
         with urllib.request.urlopen(req, timeout=1.0) as res:
             if res.status == 200:
                 ollama_connected = True

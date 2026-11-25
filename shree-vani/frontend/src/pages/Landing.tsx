@@ -3,20 +3,15 @@ import { Link } from "react-router-dom";
 import {
   Search,
   Bot,
-  ShieldCheck,
-  CheckCircle2,
-  Users,
-  Building2,
-  FileSpreadsheet,
   ArrowRight,
   Sparkles,
   MapPin,
-  ExternalLink,
+  Users,
 } from "lucide-react";
 import { Button } from "../components/ui/Button";
-import { Card, CardHeader, CardTitle, CardContent } from "../components/ui/Card";
+import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
-import { api, FieldObservation, LegalReference, Persona } from "../lib/api";
+import { api, type FieldObservation, type LegalReference, type Persona } from "../lib/api";
 
 export const Landing: React.FC = () => {
   const [observations, setObservations] = useState<FieldObservation[]>([]);
@@ -34,26 +29,26 @@ export const Landing: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-16 py-6">
+    <div className="space-y-16 py-8">
       {/* Hero Section */}
       <section className="text-left space-y-6 max-w-4xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-softfill dark:bg-softfill-dark border border-borderfriendly dark:border-borderfriendly-dark text-sm font-semibold text-peepal-700 dark:text-peepal-100">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-softfill dark:bg-softfill-dark border border-borderfriendly dark:border-borderfriendly-dark text-xs sm:text-sm font-semibold text-peepal-700 dark:text-peepal-100">
           <Sparkles className="w-4 h-4 text-peepal-500" aria-hidden="true" />
           <span>Academic Community Project 1BCP308 • VTU / Navkis College of Engineering</span>
         </div>
 
         <h1 className="font-fraunces text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink dark:text-ink-dark leading-[1.15]">
-          Digital accessibility is a <span className="text-peepal-500 underline decoration-peepal-500/40 underline-offset-8">civic right</span> for every citizen.
+          Digital Accessibility and Evaluation of <span className="text-peepal-500 underline decoration-peepal-500/40 underline-offset-8">Public Websites</span>
         </h1>
 
         <p className="text-xl sm:text-2xl text-ink-muted dark:text-ink-light leading-relaxed font-normal">
-          Shree Vani evaluates public government portals against WCAG 2.2 AA and GIGW 3.0 standards,
-          offers automated native DOM repairs, and provides an on-device multimodal AI assistant
-          with Indian Sign Language, voice, and text.
+          A unified system to evaluate public government websites against WCAG 2.2 AA and GIGW 3.0 standards,
+          provide automated native DOM remediation, and empower citizens through on-device multimodal AI
+          supporting Indian Sign Language, voice, and text.
         </p>
 
         {/* Primary and Secondary Action Buttons */}
-        <div className="flex flex-wrap items-center gap-4 pt-4">
+        <div className="flex flex-wrap items-center gap-4 pt-2">
           <Link to="/auditor">
             <Button size="lg" className="gap-2.5">
               <Search className="w-5 h-5" aria-hidden="true" />
@@ -72,13 +67,13 @@ export const Landing: React.FC = () => {
       </section>
 
       {/* Two-Layer Architecture Explanation */}
-      <section className="space-y-6">
-        <div className="space-y-2">
-          <h2 className="font-fraunces text-3xl font-bold text-ink dark:text-ink-dark">
+      <section className="space-y-6 text-left">
+        <div className="space-y-1.5">
+          <h2 className="font-fraunces text-2xl sm:text-3xl font-bold text-ink dark:text-ink-dark">
             Two-Layer Integrated Architecture
           </h2>
-          <p className="text-lg text-ink-muted dark:text-ink-light">
-            Designed to address both code-level barriers on web portals and interactive communication barriers for citizens.
+          <p className="text-base text-ink-muted dark:text-ink-light">
+            Engineered to address both code-level barriers on web portals and interactive communication barriers for citizens.
           </p>
         </div>
 
@@ -95,9 +90,9 @@ export const Landing: React.FC = () => {
               Native DOM Audit & Remediation
             </h3>
             <p className="text-base text-ink-muted dark:text-ink-light leading-relaxed">
-              FastAPI backend runs headless browser scanning (Playwright + axe-core), bypassing CORS/X-Frame-Options
+              FastAPI backend executes headless browser scanning (Playwright + injected axe-core), bypassing CORS and X-Frame-Options
               safely. It extracts DOM snapshots, maps issues to WCAG 2.1/2.2 and GIGW criteria, calculates versioned
-              scores, and renders sanitised before-and-after DOM remediation previews.
+              deterministic scores, and renders sanitised before-and-after DOM remediation previews.
             </p>
             <div className="pt-2">
               <Link to="/auditor" className="text-peepal-600 dark:text-peepal-100 font-semibold inline-flex items-center gap-1.5 hover:underline">
@@ -109,7 +104,7 @@ export const Landing: React.FC = () => {
           {/* Layer 2 */}
           <Card highlight={false} className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-accent-saffron dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-full border border-amber-600/30">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-full border border-amber-600/30">
                 Layer 2
               </span>
               <Badge variant="field" label="Multimodal AI" />
@@ -120,7 +115,7 @@ export const Landing: React.FC = () => {
             <p className="text-base text-ink-muted dark:text-ink-light leading-relaxed">
               Provides equal civic interaction through Indian Sign Language (WebRTC + MediaPipe 3D landmark extraction),
               voice (Web Speech STT & regional Edge-TTS audio), and text. Features an active PII redaction filter
-              preventing Aadhaar or OTP leaks, and a 3D signing avatar.
+              preventing Aadhaar or OTP leaks, and a synchronized 3D signing avatar.
             </p>
             <div className="pt-2">
               <Link to="/assistant" className="text-peepal-600 dark:text-peepal-100 font-semibold inline-flex items-center gap-1.5 hover:underline">
@@ -132,16 +127,16 @@ export const Landing: React.FC = () => {
       </section>
 
       {/* Illustrative Field Personas */}
-      <section className="space-y-6">
-        <div className="space-y-2">
+      <section className="space-y-6 text-left">
+        <div className="space-y-1.5">
           <div className="flex items-center gap-2">
             <Users className="w-6 h-6 text-peepal-500" aria-hidden="true" />
-            <h2 className="font-fraunces text-3xl font-bold text-ink dark:text-ink-dark">
+            <h2 className="font-fraunces text-2xl sm:text-3xl font-bold text-ink dark:text-ink-dark">
               Citizen Field Personas
             </h2>
           </div>
           <p className="text-base text-ink-muted dark:text-ink-light">
-            Illustrative field personas representing real citizens encountering systemic digital barriers.
+            Illustrative field personas representing real citizens encountering systemic digital barriers in public services.
           </p>
         </div>
 
@@ -169,15 +164,15 @@ export const Landing: React.FC = () => {
       </section>
 
       {/* Field Survey Observations (Hassan - 18 Nov 2026) */}
-      <section className="space-y-6">
+      <section className="space-y-6 text-left">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="font-fraunces text-3xl font-bold text-ink dark:text-ink-dark flex items-center gap-2">
+            <h2 className="font-fraunces text-2xl sm:text-3xl font-bold text-ink dark:text-ink-dark flex items-center gap-2">
               <MapPin className="w-6 h-6 text-terracotta" aria-hidden="true" />
               Hassan Field Survey Evidence
             </h2>
             <p className="text-base text-ink-muted dark:text-ink-light">
-              Recorded on 18 November 2026 across 4 public civic institutions.
+              Recorded on 18 November 2026 across 4 public civic institutions in Hassan.
             </p>
           </div>
           <Badge variant="field" label="FIELD_OBSERVATION" />
@@ -216,8 +211,8 @@ export const Landing: React.FC = () => {
       </section>
 
       {/* Legal & Policy Framework */}
-      <section className="space-y-6">
-        <h2 className="font-fraunces text-3xl font-bold text-ink dark:text-ink-dark">
+      <section className="space-y-6 text-left">
+        <h2 className="font-fraunces text-2xl sm:text-3xl font-bold text-ink dark:text-ink-dark">
           Legal & Policy Mandates
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

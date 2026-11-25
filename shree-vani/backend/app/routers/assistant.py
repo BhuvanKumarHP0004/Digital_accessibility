@@ -15,7 +15,7 @@ def assistant_chat(req: AssistantChatRequest):
 
     if "aadhaar" in lower_input or "otp" in lower_input or "privacy" in lower_input:
         reply = (
-            "Your privacy is our civic priority. Shree Vani's active on-device filter has redacted any sensitive "
+            "Your privacy is our civic priority. The active on-device filter has redacted any sensitive "
             "digits before processing. Never share your unmasked OTP or Aadhaar numbers at unverified kiosks."
         )
         intent = "privacy_and_identity_guidance"
@@ -40,7 +40,7 @@ def assistant_chat(req: AssistantChatRequest):
 
     elif "isl" in lower_input or "sign" in lower_input or req.input_channel == "isl":
         reply = (
-            "Indian Sign Language (ISL) gesture sequence received. Shree Vani is designed to communicate with deaf citizens "
+            "Indian Sign Language (ISL) gesture sequence received. This system is designed to communicate with deaf citizens "
             "using visual feedback, ISL recognition, and 3D signing avatars without mandating voice calls."
         )
         intent = "sign_language_interaction"
@@ -48,7 +48,7 @@ def assistant_chat(req: AssistantChatRequest):
 
     else:
         reply = (
-            "Namaskara! I am Shree Vani Civic Assistant. I can help you understand public welfare schemes, navigate government portals, "
+            "Namaskara! I am your Civic Assistant. I can help you understand public welfare schemes, navigate government portals, "
             "and identify accessible services across Karnataka. How may I assist you today?"
         )
         intent = "general_civic_inquiry"

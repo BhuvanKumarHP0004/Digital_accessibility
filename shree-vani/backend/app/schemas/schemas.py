@@ -1,4 +1,4 @@
-"""Pydantic schemas for Shree Vani."""
+"""Pydantic schemas for Digital Accessibility Evaluation System."""
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 

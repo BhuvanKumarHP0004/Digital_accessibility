@@ -1,5 +1,5 @@
 /**
- * Shree Vani API Client
+ * Digital Accessibility and Evaluation of Public Websites API Client
  */
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000/api";

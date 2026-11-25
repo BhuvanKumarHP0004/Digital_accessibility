@@ -1,4 +1,4 @@
-"""Deterministic, versioned accessibility scoring engine for Shree Vani.
+"""Deterministic, versioned accessibility scoring engine.
 
 Formula:
   Score = max(0, round(100 - (Critical * 12 + Serious * 6 + Moderate * 3 + Minor * 1)))
