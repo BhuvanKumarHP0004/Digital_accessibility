@@ -18,6 +18,7 @@ import {
   Accessibility,
 } from "lucide-react";
 import { cn } from "../../lib/utils";
+import { useAnnounce } from "../ui/LiveAnnouncer";
 
 interface NavbarProps {
   highContrast: boolean;
@@ -38,6 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { announce } = useAnnounce();
 
   const navLinks = [
     { to: "/", label: "Home", icon: Sparkles },
@@ -51,17 +53,29 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const fontSizeLabels = {
-    normal: "18px",
-    large: "20px",
-    xlarge: "22px",
+    normal: "Font: 18px",
+    large: "Font: 20px",
+    xlarge: "Font: 22px",
+  };
+
+  const handleSkipClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const mainEl = document.getElementById("main-content");
+    if (mainEl) {
+      mainEl.tabIndex = -1;
+      mainEl.focus();
+      mainEl.scrollIntoView({ behavior: "smooth" });
+      announce("Navigated directly to main content");
+    }
   };
 
   return (
     <header className="sticky top-0 z-40 bg-surface/95 dark:bg-surface-dark/95 backdrop-blur-md border-b-2 border-borderfriendly dark:border-borderfriendly-dark shadow-sm">
-      {/* Skip to Main Content Link for screen readers & keyboard users */}
+      {/* Skip to Main Content Link (WCAG 2.4.1 Bypass Blocks) */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-peepal-500 focus:text-white focus:rounded-friendly focus:shadow-warm"
+        onClick={handleSkipClick}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-5 focus:py-3 focus:bg-peepal-500 focus:text-white focus:rounded-friendly focus:shadow-warm font-bold text-base border-2 border-white"
       >
         Skip to main content
       </a>
@@ -71,6 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Logo & Brand Topic */}
           <Link
             to="/"
+            aria-label="Digital Accessibility and Evaluation of Public Websites - Home"
             className="flex items-center gap-3 text-ink dark:text-ink-dark focus:rounded-friendly shrink-0"
           >
             <div className="w-11 h-11 rounded-friendly bg-peepal-500 text-white flex items-center justify-center shadow-warm border-2 border-peepal-600 shrink-0">
@@ -80,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-fraunces text-xl sm:text-2xl font-bold tracking-tight block text-ink dark:text-ink-dark">
                 Digital Accessibility
               </span>
-              <span className="text-xs font-semibold text-peepal-600 dark:text-peepal-100 tracking-normal block">
+              <span className="text-sm font-semibold text-peepal-600 dark:text-peepal-100 tracking-normal block">
                 Evaluation of Public Websites
               </span>
             </div>
@@ -89,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center gap-1 overflow-x-auto py-1"
+            className="hidden lg:flex items-center gap-1.5 overflow-x-auto py-1"
           >
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -98,10 +113,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Link
                   key={link.to}
                   to={link.to}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-1.5 px-3 py-2 rounded-friendly text-sm font-semibold transition-colors duration-150 whitespace-nowrap",
+                    "flex items-center gap-1.5 px-3 py-2 rounded-friendly text-sm font-semibold transition-colors duration-150 whitespace-nowrap touch-target",
                     isActive
-                      ? "bg-softfill dark:bg-softfill-dark text-peepal-500 dark:text-peepal-100 border border-borderfriendly dark:border-borderfriendly-dark"
+                      ? "bg-softfill dark:bg-softfill-dark text-peepal-500 dark:text-peepal-100 border border-borderfriendly dark:border-borderfriendly-dark shadow-sm"
                       : "text-ink-muted dark:text-ink-light hover:text-ink dark:hover:text-ink-dark hover:bg-softfill/50"
                   )}
                 >
@@ -116,10 +132,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             {/* Font Size Cycle */}
             <button
-              onClick={onCycleFontSize}
-              aria-label={`Cycle font size. Current: ${fontSize}`}
+              type="button"
+              onClick={() => {
+                onCycleFontSize();
+                const nextSize = fontSize === "normal" ? "20px" : fontSize === "large" ? "22px" : "18px";
+                announce(`Base font size changed to ${nextSize}`);
+              }}
+              aria-label={`Cycle font size. Currently ${fontSizeLabels[fontSize]}`}
               title="Adjust Font Size"
-              className="px-2.5 py-1.5 rounded-friendly border border-borderfriendly dark:border-borderfriendly-dark bg-softfill dark:bg-softfill-dark text-ink dark:text-ink-dark hover:bg-surface-hover touch-target flex items-center gap-1 text-xs font-bold cursor-pointer"
+              className="px-3 py-2 rounded-friendly border border-borderfriendly dark:border-borderfriendly-dark bg-softfill dark:bg-softfill-dark text-ink dark:text-ink-dark hover:bg-surface-hover touch-target flex items-center gap-1.5 text-sm font-bold cursor-pointer"
             >
               <Type className="w-4 h-4" aria-hidden="true" />
               <span>{fontSizeLabels[fontSize]}</span>
@@ -127,46 +148,59 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* High Contrast Toggle */}
             <button
-              onClick={onToggleHighContrast}
-              aria-label={highContrast ? "Disable High Contrast" : "Enable High Contrast"}
-              aria-pressed={highContrast}
+              type="button"
+              onClick={() => {
+                onToggleHighContrast();
+                announce(highContrast ? "High contrast disabled" : "High contrast enabled (WCAG AAA)");
+              }}
+              role="switch"
+              aria-checked={highContrast}
+              aria-label="High contrast mode"
               title="Toggle High Contrast Mode"
               className={cn(
-                "p-2 rounded-friendly border text-xs font-bold touch-target flex items-center gap-1 cursor-pointer",
+                "px-3 py-2 rounded-friendly border text-sm font-bold touch-target flex items-center gap-1.5 cursor-pointer",
                 highContrast
                   ? "bg-black text-white border-black"
                   : "bg-softfill dark:bg-softfill-dark text-ink dark:text-ink-dark border-borderfriendly dark:border-borderfriendly-dark hover:bg-surface-hover"
               )}
             >
               <Eye className="w-4 h-4" aria-hidden="true" />
-              <span className="hidden sm:inline">{highContrast ? "AAA ON" : "Contrast"}</span>
+              <span>{highContrast ? "AAA ON" : "Contrast"}</span>
             </button>
 
             {/* Warm Theme Toggle */}
             <button
-              onClick={onToggleDark}
-              aria-label={isDark ? "Switch to warm light theme" : "Switch to warm dark theme"}
+              type="button"
+              onClick={() => {
+                onToggleDark();
+                announce(isDark ? "Switched to warm light mode" : "Switched to warm dark mode");
+              }}
+              role="switch"
+              aria-checked={isDark}
+              aria-label="Dark mode"
               title="Toggle Theme"
-              className="p-2 rounded-friendly border border-borderfriendly dark:border-borderfriendly-dark bg-softfill dark:bg-softfill-dark text-ink dark:text-ink-dark hover:bg-surface-hover touch-target flex items-center cursor-pointer"
+              className="p-2.5 rounded-friendly border border-borderfriendly dark:border-borderfriendly-dark bg-softfill dark:bg-softfill-dark text-ink dark:text-ink-dark hover:bg-surface-hover touch-target flex items-center cursor-pointer"
             >
               {isDark ? (
-                <Sun className="w-4 h-4 text-marigold" aria-hidden="true" />
+                <Sun className="w-5 h-5 text-marigold" aria-hidden="true" />
               ) : (
-                <Moon className="w-4 h-4 text-ink-muted" aria-hidden="true" />
+                <Moon className="w-5 h-5 text-ink-muted" aria-hidden="true" />
               )}
             </button>
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded-friendly border border-borderfriendly dark:border-borderfriendly-dark bg-softfill dark:bg-softfill-dark text-ink dark:text-ink-dark hover:bg-surface-hover touch-target"
+              aria-controls="mobile-navigation-menu"
+              className="lg:hidden p-2.5 rounded-friendly border border-borderfriendly dark:border-borderfriendly-dark bg-softfill dark:bg-softfill-dark text-ink dark:text-ink-dark hover:bg-surface-hover touch-target"
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="w-6 h-6" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
+                <Menu className="w-6 h-6" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -175,8 +209,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <nav
+            id="mobile-navigation-menu"
             aria-label="Mobile Navigation"
-            className="lg:hidden py-4 border-t-2 border-borderfriendly dark:border-borderfriendly-dark space-y-1"
+            className="lg:hidden py-4 border-t-2 border-borderfriendly dark:border-borderfriendly-dark space-y-1.5"
           >
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -185,11 +220,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Link
                   key={link.to}
                   to={link.to}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     "flex items-center gap-3 px-4 py-3 rounded-friendly text-base font-semibold touch-target",
                     isActive
-                      ? "bg-peepal-500 text-white"
+                      ? "bg-peepal-500 text-white shadow-warm"
                       : "text-ink dark:text-ink-dark hover:bg-softfill dark:hover:bg-softfill-dark"
                   )}
                 >

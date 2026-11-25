@@ -1,26 +1,24 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  LayoutDashboard,
   Search,
   AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  TrendingDown,
   ArrowRight,
-  ExternalLink,
-  ShieldCheck,
   RefreshCw,
+  Building2,
+  Users,
 } from "lucide-react";
 import { Button } from "../components/ui/Button";
-import { Card, CardHeader, CardTitle, CardContent } from "../components/ui/Card";
+import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
-import { api, Portal } from "../lib/api";
+import { api, type Portal } from "../lib/api";
+import { useAnnounce } from "../components/ui/LiveAnnouncer";
 
 export const Dashboard: React.FC = () => {
   const [portals, setPortals] = useState<Portal[]>([]);
   const [summary, setSummary] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const { announce } = useAnnounce();
 
   const loadData = () => {
     setLoading(true);
@@ -28,6 +26,7 @@ export const Dashboard: React.FC = () => {
       .then((data) => {
         setPortals(data.portals || []);
         setSummary(data.summary || {});
+        announce("Dashboard data updated.");
       })
       .catch((err) => console.log("Dashboard load fallback:", err))
       .finally(() => setLoading(false));
@@ -38,14 +37,14 @@ export const Dashboard: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-10 py-6 text-left">
+    <div className="space-y-10 py-8 text-left">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-fraunces text-3xl sm:text-4xl font-bold text-ink dark:text-ink-dark">
             Accessibility Dashboard
           </h1>
-          <p className="text-base text-ink-muted dark:text-ink-light mt-1">
+          <p className="text-base text-ink-muted dark:text-ink-light mt-1.5">
             Overview of evaluated public Karnataka portals and compliance distributions.
           </p>
         </div>
@@ -64,7 +63,7 @@ export const Dashboard: React.FC = () => {
         {/* Card 1: Portals Evaluated */}
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">Portals Audited</span>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Portals Audited</h2>
             <Badge variant="demo" label="DEMO_DATA" />
           </div>
           <div className="mt-3">
@@ -80,13 +79,13 @@ export const Dashboard: React.FC = () => {
         {/* Card 2: Average Score */}
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">Average Score</span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Average Score</h2>
+            <span className="text-sm font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               score-v1
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-fraunces text-4xl font-bold text-amber-600">
+            <span className="font-fraunces text-4xl font-bold text-amber-700 dark:text-amber-400">
               {summary?.average_score || 54.4}
             </span>
             <span className="text-sm text-ink-muted">/ 100</span>
@@ -99,8 +98,8 @@ export const Dashboard: React.FC = () => {
         {/* Card 3: Total Violations */}
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">Total Violations</span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-softfill text-ink">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Total Violations</h2>
+            <span className="text-sm font-semibold px-2 py-0.5 rounded bg-softfill text-ink">
               axe-core
             </span>
           </div>
@@ -117,7 +116,7 @@ export const Dashboard: React.FC = () => {
         {/* Card 4: Critical Violations */}
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-terracotta">Critical Violations</span>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-terracotta">Critical Violations</h2>
             <Badge variant="critical" label="Critical" />
           </div>
           <div className="mt-3">
@@ -133,7 +132,7 @@ export const Dashboard: React.FC = () => {
         {/* Card 5: Field Survey Sites */}
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">Field Survey Sites</span>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Field Survey Sites</h2>
             <Badge variant="field" label="Hassan" />
           </div>
           <div className="mt-3">
@@ -149,8 +148,8 @@ export const Dashboard: React.FC = () => {
         {/* Card 6: Autonomy Gap */}
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">Autonomy Baseline</span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-terracotta-light text-terracotta">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">Autonomy Baseline</h2>
+            <span className="text-sm font-semibold px-2.5 py-0.5 rounded bg-terracotta-light text-terracotta">
               0% Deaf Autonomy
             </span>
           </div>
@@ -166,17 +165,17 @@ export const Dashboard: React.FC = () => {
       </div>
 
       {/* Evaluated Portals List */}
-      <div className="space-y-4">
+      <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="font-fraunces text-2xl font-bold text-ink dark:text-ink-dark">
             Evaluated Public Portals
           </h2>
-          <Link to="/scorecard" className="text-sm font-semibold text-peepal-600 dark:text-peepal-100 hover:underline inline-flex items-center gap-1">
-            View full transparency scorecard <ArrowRight className="w-4 h-4" />
+          <Link to="/scorecard" className="text-sm font-semibold text-peepal-600 dark:text-peepal-100 hover:underline inline-flex items-center gap-1.5 touch-target">
+            View full transparency scorecard <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {portals.map((portal) => (
             <div
               key={portal.id}
@@ -184,17 +183,17 @@ export const Dashboard: React.FC = () => {
             >
               <div className="space-y-1.5 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-fraunces text-lg font-bold text-ink dark:text-ink-dark">
+                  <h3 className="font-fraunces text-xl font-bold text-ink dark:text-ink-dark">
                     {portal.name}
                   </h3>
                   <Badge variant="demo" label="DEMO_DATA" />
                 </div>
-                <p className="text-xs text-ink-muted dark:text-ink-light flex items-center gap-1">
+                <p className="text-sm text-ink-muted dark:text-ink-light flex items-center gap-2">
                   <span className="font-semibold text-peepal-600 dark:text-peepal-100">{portal.sector}</span>
                   <span>•</span>
                   <span>{portal.url}</span>
                 </p>
-                <p className="text-sm text-ink dark:text-ink-dark">
+                <p className="text-base text-ink dark:text-ink-dark">
                   {portal.description}
                 </p>
               </div>
@@ -216,14 +215,14 @@ export const Dashboard: React.FC = () => {
                       label={portal.status}
                     />
                   </div>
-                  <span className="text-xs text-ink-muted">
-                    Crit: {portal.critical_violations} | Ser: {portal.serious_violations} | Mod: {portal.moderate_violations}
+                  <span className="text-sm text-ink-muted block mt-1">
+                    {portal.critical_violations} Critical • {portal.serious_violations} Serious • {portal.moderate_violations} Moderate
                   </span>
                 </div>
 
                 <Link to={`/auditor?url=${encodeURIComponent(portal.url)}`}>
-                  <Button variant="secondary" size="sm" className="gap-1.5 whitespace-nowrap">
-                    <Search className="w-4 h-4" />
+                  <Button variant="secondary" size="sm" className="gap-2 whitespace-nowrap">
+                    <Search className="w-4 h-4" aria-hidden="true" />
                     <span>Audit Now</span>
                   </Button>
                 </Link>
@@ -231,7 +230,7 @@ export const Dashboard: React.FC = () => {
             </div>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 };
