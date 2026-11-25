@@ -46,6 +46,7 @@ class PersonaItem(BaseModel):
 class AuditRequest(BaseModel):
     url: str
     scan_depth: Optional[int] = 1
+    live_scan: Optional[bool] = True
 
 class ViolationItem(BaseModel):
     id: str
@@ -64,6 +65,7 @@ class AuditResponse(BaseModel):
     id: str
     url: str
     final_url: str
+    page_title: Optional[str] = None
     timestamp: str
     status: str  # queued, scanning, completed, failed
     scoring_version: str = "score-v1"
@@ -75,7 +77,10 @@ class AuditResponse(BaseModel):
     moderate_count: int
     minor_count: int
     total_violations: int
+    passes_count: Optional[int] = 0
     violations: List[ViolationItem] = []
+    sanitized_html: Optional[str] = None
+    screenshot: Optional[str] = None
     error_message: Optional[str] = None
 
 class RemediationRequest(BaseModel):

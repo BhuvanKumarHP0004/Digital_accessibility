@@ -41,6 +41,7 @@ def init_db():
         id TEXT PRIMARY KEY,
         url TEXT NOT NULL,
         final_url TEXT NOT NULL,
+        page_title TEXT,
         timestamp TEXT NOT NULL,
         status TEXT NOT NULL,
         scoring_version TEXT DEFAULT 'score-v1',
@@ -52,6 +53,9 @@ def init_db():
         moderate_count INTEGER DEFAULT 0,
         minor_count INTEGER DEFAULT 0,
         total_violations INTEGER DEFAULT 0,
+        passes_count INTEGER DEFAULT 0,
+        sanitized_html TEXT,
+        screenshot TEXT,
         error_message TEXT
     );
 
@@ -99,6 +103,18 @@ def init_db():
         value TEXT NOT NULL
     );
     """)
+
+    # Safe column migrations for audits
+    cursor.execute("PRAGMA table_info(audits)")
+    columns = [row[1] for row in cursor.fetchall()]
+    if "page_title" not in columns:
+        cursor.execute("ALTER TABLE audits ADD COLUMN page_title TEXT")
+    if "passes_count" not in columns:
+        cursor.execute("ALTER TABLE audits ADD COLUMN passes_count INTEGER DEFAULT 0")
+    if "sanitized_html" not in columns:
+        cursor.execute("ALTER TABLE audits ADD COLUMN sanitized_html TEXT")
+    if "screenshot" not in columns:
+        cursor.execute("ALTER TABLE audits ADD COLUMN screenshot TEXT")
 
     conn.commit()
 
@@ -160,6 +176,65 @@ def get_all_observations() -> List[Dict[str, Any]]:
         rows.append(d)
     conn.close()
     return rows
+
+def save_audit_result(audit_data: Dict[str, Any], violations: List[Dict[str, Any]]) -> str:
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+    INSERT OR REPLACE INTO audits (
+        id, url, final_url, page_title, timestamp, status, scoring_version, score, status_label,
+        tag, critical_count, serious_count, moderate_count, minor_count, total_violations,
+        passes_count, sanitized_html, screenshot, error_message
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (
+        audit_data["id"],
+        audit_data["url"],
+        audit_data.get("final_url", audit_data["url"]),
+        audit_data.get("page_title"),
+        audit_data["timestamp"],
+        audit_data["status"],
+        audit_data.get("scoring_version", "score-v1"),
+        audit_data["score"],
+        audit_data["status_label"],
+        audit_data.get("tag", "LIVE_AUDIT"),
+        audit_data["critical_count"],
+        audit_data["serious_count"],
+        audit_data["moderate_count"],
+        audit_data["minor_count"],
+        audit_data["total_violations"],
+        audit_data.get("passes_count", 0),
+        audit_data.get("sanitized_html"),
+        audit_data.get("screenshot"),
+        audit_data.get("error_message")
+    ))
+
+    # Remove existing violations for this audit
+    cursor.execute("DELETE FROM violations WHERE audit_id = ?", (audit_data["id"],))
+
+    for v in violations:
+        cursor.execute("""
+        INSERT INTO violations (
+            id, audit_id, rule_id, impact, wcag_criterion, description, help_url,
+            selector, html_target, recommended_fix, remediation_status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            v["id"],
+            audit_data["id"],
+            v.get("rule_id", "wcag-rule"),
+            v.get("impact", "minor"),
+            v.get("wcag_criterion", "WCAG 2.2 AA"),
+            v.get("description", ""),
+            v.get("help_url", ""),
+            v.get("selector", "body"),
+            v.get("html_target", ""),
+            v.get("recommended_fix", ""),
+            v.get("remediation_status", "pending")
+        ))
+
+    conn.commit()
+    conn.close()
+    return audit_data["id"]
 
 def get_audit_by_id(audit_id: str) -> Optional[Dict[str, Any]]:
     conn = get_db_connection()

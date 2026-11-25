@@ -82,20 +82,29 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
-          {/* Logo & Brand Topic */}
+          {/* Logo & Brand Topic with Institutional Badges */}
           <Link
             to="/"
             aria-label="Digital Accessibility and Evaluation of Public Websites - Home"
             className="flex items-center gap-3 text-ink dark:text-ink-dark focus:rounded-friendly shrink-0"
           >
-            <div className="w-11 h-11 rounded-friendly bg-peepal-500 text-white flex items-center justify-center shadow-warm border-2 border-peepal-600 shrink-0">
-              <Accessibility className="w-6 h-6" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 shrink-0 bg-surface dark:bg-surface-dark p-1 rounded-friendly border border-borderfriendly dark:border-borderfriendly-dark shadow-xs">
+              <img
+                src="/assets/navkis-logo.png"
+                alt="Navkis College of Engineering, Hassan Logo"
+                className="w-9 h-9 object-contain"
+              />
+              <img
+                src="/assets/vtu-logo.jpg"
+                alt="VTU Belagavi Logo"
+                className="w-9 h-9 object-contain rounded-full"
+              />
             </div>
             <div className="leading-tight text-left">
-              <span className="font-fraunces text-xl sm:text-2xl font-bold tracking-tight block text-ink dark:text-ink-dark">
+              <span className="font-fraunces text-lg sm:text-xl font-bold tracking-tight block text-ink dark:text-ink-dark">
                 Digital Accessibility
               </span>
-              <span className="text-sm font-semibold text-peepal-600 dark:text-peepal-100 tracking-normal block">
+              <span className="text-xs sm:text-sm font-semibold text-peepal-600 dark:text-peepal-100 tracking-normal block">
                 Evaluation of Public Websites
               </span>
             </div>

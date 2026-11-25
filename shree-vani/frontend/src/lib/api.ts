@@ -64,6 +64,7 @@ export interface AuditData {
   id: string;
   url: string;
   final_url: string;
+  page_title?: string;
   timestamp: string;
   status: string;
   scoring_version: string;
@@ -75,6 +76,9 @@ export interface AuditData {
   moderate_count: number;
   minor_count: number;
   total_violations: number;
+  passes_count?: number;
+  sanitized_html?: string;
+  screenshot?: string;
   violations: Array<{
     id: string;
     audit_id: string;
