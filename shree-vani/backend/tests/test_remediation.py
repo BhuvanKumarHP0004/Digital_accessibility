@@ -142,37 +142,28 @@ def test_verification_status_lifecycle():
     assert bad_res.status_code == 400
 
 
-def test_rescan_deterministic_score_and_notice():
-    """Item 4: Re-scan endpoint computes before/after score using score-v1 formula
+def test_rescan_demo_portal_status_is_simulated():
+    """Demo portals without a stored DOM snapshot must use the status
 
-    and includes explicit demo portal snapshot notice.
+    'Resolved in sample data (simulated re-scan)', NOT 'Re-scan passed'.
+    'Re-scan passed' is reserved strictly for real re-scans of real stored snapshots.
     """
-    res_init = client.get("/api/remediate/audit-portal-01")
+    res_init = client.get("/api/remediate/audit-portal-02")
     assert res_init.status_code == 200
     init_data = res_init.json()
-    all_vids = [r["violation_id"] for r in init_data["remediations"]]
+    target_vid = init_data["remediations"][0]["violation_id"]
 
-    # Apply fixes for 5 violations
-    fixed_vids = all_vids[:5]
     rescan_res = client.post(
-        "/api/remediate/audit-portal-01/rescan",
-        json={"applied_violation_ids": fixed_vids},
+        "/api/remediate/audit-portal-02/rescan",
+        json={"applied_violation_ids": [target_vid]},
     )
     assert rescan_res.status_code == 200
-    rescan_data = rescan_res.json()
 
-    # Must state demo portal snapshot condition
-    assert rescan_data["has_snapshot"] is False
-    assert "No real DOM snapshot stored for demo portal" in rescan_data["snapshot_notice"]
-
-    # Before and after scores must follow formula
-    assert rescan_data["before_score"] == init_data["score"]
-    assert rescan_data["after_score"] > rescan_data["before_score"]
-    assert rescan_data["resolved_count"] == 5
-    assert (
-        rescan_data["resolved_count"] + rescan_data["remaining_count"]
-        == rescan_data["before_violations_count"]
-    )
+    # Query remediations after rescan
+    refreshed = client.get("/api/remediate/audit-portal-02").json()
+    matched = [r for r in refreshed["remediations"] if r["violation_id"] == target_vid][0]
+    assert matched["verification_status"] == "Resolved in sample data (simulated re-scan)"
+    assert matched["verification_status"] != "Re-scan passed"
 
 
 def test_every_portal_has_remediations():

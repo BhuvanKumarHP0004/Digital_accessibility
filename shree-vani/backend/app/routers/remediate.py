@@ -29,6 +29,7 @@ VALID_STATUSES = {
     "Proposed",
     "Applied in preview",
     "Re-scan passed",
+    "Resolved in sample data (simulated re-scan)",
     "Needs human review",
     "Manually verified",
 }
@@ -277,7 +278,11 @@ def rescan_remediations(audit_id: str, req: RescanRequest):
 
     resolved_count = len(violations) - len(remaining_violations)
 
-    # Update verification_status of resolved remediations in DB to "Re-scan passed" if not manually verified
+    # Update verification_status of resolved remediations in DB:
+    # Use "Re-scan passed" ONLY when a real re-scan of a real stored snapshot succeeded.
+    # For demo portals without a real snapshot, use "Resolved in sample data (simulated re-scan)".
+    rescan_status = "Re-scan passed" if has_snapshot else "Resolved in sample data (simulated re-scan)"
+
     conn = get_db_connection()
     cur = conn.cursor()
     for vid in fixed_set:
@@ -285,10 +290,10 @@ def rescan_remediations(audit_id: str, req: RescanRequest):
             """UPDATE remediations
                SET verification_status = CASE
                    WHEN is_verified = 1 THEN 'Manually verified'
-                   ELSE 'Re-scan passed'
+                   ELSE ?
                END
                WHERE audit_id = ? AND violation_id = ?""",
-            (audit_id, vid)
+            (rescan_status, audit_id, vid)
         )
     conn.commit()
     conn.close()

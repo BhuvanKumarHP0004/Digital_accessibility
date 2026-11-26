@@ -58,6 +58,14 @@ const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
       </span>
     );
   }
+  if (status === "Resolved in sample data (simulated re-scan)") {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100/80 text-amber-900 border border-amber-300">
+        <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+        Resolved in sample data (simulated re-scan)
+      </span>
+    );
+  }
   if (status === "Applied in preview") {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-300">
@@ -751,6 +759,7 @@ export const Remediation: React.FC = () => {
               <option value="Proposed">Proposed</option>
               <option value="Applied in preview">Applied in preview</option>
               <option value="Re-scan passed">Re-scan passed</option>
+              <option value="Resolved in sample data (simulated re-scan)">Resolved in sample data (simulated re-scan)</option>
               <option value="Manually verified">Manually verified</option>
             </select>
           </div>

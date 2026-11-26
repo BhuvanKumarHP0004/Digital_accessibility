@@ -37,8 +37,8 @@ export const Assistant: React.FC = () => {
   const [currentGesture, setCurrentGesture] = useState("Namaskara");
   const [isAudioEnabled, setIsAudioEnabled] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [privacyBadge, setPrivacyBadge] = useState("Local PII Filter Active (Aadhaar & OTP Masked)");
-  const [modelStatus, setModelStatus] = useState("On-Device Quantized LLaMA 3 Agent");
+  const [privacyBadge, setPrivacyBadge] = useState("Typed text is sent to Google Gemini after personal numbers are hidden on-device");
+  const [modelStatus, setModelStatus] = useState("Demo agent (no API key)");
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -251,10 +251,10 @@ export const Assistant: React.FC = () => {
           )}
 
           {/* Persona Context Card */}
-          <div className="p-4 bg-warm-light border border-warm rounded-2xl text-xs space-y-1">
-            <div className="font-bold text-ink">Zero Cloud Transmission Guarantee:</div>
+          <div className="p-4 bg-warm-light border border-warm rounded-2xl text-xs space-y-1.5">
+            <div className="font-bold text-ink">Civic Privacy Guarantee:</div>
             <div className="text-ink-muted leading-relaxed">
-              In accordance with research specifications, all vision processing and quantized LLM reasoning execute entirely within the citizen&apos;s local browser environment. Sensitive Indian identity tokens (Aadhaar, OTP, Ration Card numbers) are redacted before processing.
+              Typed text is sent to Google Gemini only after personal numbers (such as 12-digit Aadhaar and 6-digit OTPs) are hidden on-device. Camera frames, raw audio recordings, and biometric landmarks are never transmitted.
             </div>
           </div>
         </div>
@@ -284,7 +284,20 @@ export const Assistant: React.FC = () => {
                   {isAudioEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
                   <span>{isAudioEnabled ? "Voice Readout ON" : "Voice Readout OFF"}</span>
                 </button>
-                <span className="text-xs font-mono text-ink-muted hidden sm:inline">{modelStatus}</span>
+                <span
+                  className={`text-xs px-2.5 py-1 rounded-full font-mono font-bold flex items-center gap-1.5 border ${
+                    modelStatus.includes("Gemini connected")
+                      ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                      : modelStatus.includes("error")
+                      ? "bg-rose-100 text-rose-800 border-rose-300"
+                      : "bg-amber-100 text-amber-900 border-amber-300"
+                  }`}
+                  role="status"
+                  aria-label={`Model status: ${modelStatus}`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{modelStatus}</span>
+                </span>
               </div>
             </div>
 
@@ -363,26 +376,31 @@ export const Assistant: React.FC = () => {
                 ))}
               </div>
 
-              {/* Message Input Box */}
-              <div className="flex items-center gap-2">
+              {/* Message Input Box: multi-line textarea with Enter to send and Shift+Enter for newline */}
+              <div className="flex items-end gap-2">
                 <label htmlFor="chat-message-input" className="sr-only">
-                  Type your message to the civic helpdesk assistant
+                  Type your message to the civic helpdesk assistant. Press Enter to send, Shift+Enter for new line.
                 </label>
-                <input
+                <textarea
                   id="chat-message-input"
-                  type="text"
-                  placeholder="Ask about Karnataka schemes, bus passes, or accessibility rights..."
+                  rows={2}
+                  placeholder="Ask about Karnataka schemes, bus passes, or accessibility rights... (Enter to send, Shift+Enter for new line)"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
-                  className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-warm text-ink text-sm focus:outline-hidden focus:ring-2 focus:ring-terracotta"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSendMessage();
+                    }
+                  }}
+                  className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-warm text-ink text-sm resize-none focus:outline-hidden focus:ring-2 focus:ring-terracotta leading-relaxed"
                 />
 
                 <Button
                   onClick={() => handleSendMessage()}
                   disabled={loading || !inputText.trim()}
                   aria-label="Send message"
-                  className="gap-2 shrink-0 bg-ink text-white"
+                  className="gap-2 shrink-0 bg-ink text-white h-[46px] mb-0.5"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Send</span>
