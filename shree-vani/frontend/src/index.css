@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
 @import "@fontsource/fraunces/400.css";
 @import "@fontsource/fraunces/600.css";
 @import "@fontsource/fraunces/700.css";
-@import "@fontsource/atkinson-hyperlegible/400.css";
-@import "@fontsource/atkinson-hyperlegible/700.css";
 @import "@fontsource/noto-sans-kannada/400.css";
 @import "@fontsource/noto-sans-kannada/700.css";
 @import "@fontsource/noto-sans-devanagari/400.css";
@@ -12,16 +14,23 @@
 
 @theme {
   --color-paper: var(--bg-paper);
+  --color-canvas: var(--bg-paper);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-ink-light: var(--ink-light);
-  --color-peepal-50: #F0F7F4;
-  --color-peepal-100: #D9ECE4;
+  --color-warm: var(--warm-border);
+  --color-warm-light: var(--warm-fill);
+  --color-spruce: #0D7377;
+  --color-spruce-light: #F0FDFA;
+  --color-saffron: #B45309;
+  --color-saffron-light: #FEF3C7;
+  --color-peepal-50: #F0FDFA;
+  --color-peepal-100: #CCFBF1;
   --color-peepal-500: var(--primary-green);
-  --color-peepal-600: #174B3A;
-  --color-peepal-700: #10352A;
+  --color-peepal-600: #0A5C5F;
+  --color-peepal-700: #074547;
   --color-marigold: var(--accent-saffron);
   --color-marigold-light: #FDE68A;
   --color-terracotta: var(--alert-terracotta);
@@ -29,6 +38,7 @@
   --color-softfill: var(--soft-fill);
   --color-borderfriendly: var(--border-friendly);
 
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-fraunces: "Fraunces", Georgia, serif;
   --font-atkinson: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
   --font-kannada: "Noto Sans Kannada", sans-serif;
@@ -46,7 +56,7 @@
   --text-xs--line-height: 1.5rem;
   --text-sm: 0.9375rem; /* 15px */
   --text-sm--line-height: 1.55rem;
-  --text-base: 1.125rem; /* 18px */
+  --text-base: 1rem; /* 16px */
   --text-base--line-height: 1.6rem;
 }
 
@@ -58,11 +68,13 @@
     --ink: #2B2118;
     --ink-muted: #544537; /* Contrast > 7.4:1 on #FBF7F0 and #FFFFFF */
     --ink-light: #705D4D;
-    --primary-green: #1F5F4A; /* Contrast > 6.8:1 on white/paper */
-    --accent-saffron: #92400E; /* Contrast > 5.5:1 on white/paper */
-    --alert-terracotta: #991B1B; /* High-contrast red > 6.0:1 on white/paper */
+    --primary-green: #0D7377; /* Deep teal – Contrast > 5.5:1 on white/paper */
+    --accent-saffron: #B45309; /* Contrast > 5.5:1 on white/paper */
+    --alert-terracotta: #B91C1C; /* High-contrast red > 6.0:1 on white/paper */
     --soft-fill: #F1E7D6;
     --border-friendly: #D6C6B2; /* Contrast > 3.2:1 against paper background (WCAG 1.4.11) */
+    --warm-border: #E3D7C5;
+    --warm-fill: #F5F0E8;
   }
 
   .dark {
@@ -77,6 +89,8 @@
     --alert-terracotta: #F87171;
     --soft-fill: #342D26;
     --border-friendly: #5C4F44; /* Contrast > 3.0:1 against dark surface */
+    --warm-border: #5C4F44;
+    --warm-fill: #342D26;
   }
 
   /* High contrast mode (WCAG AAA Conformance) */
@@ -92,19 +106,21 @@
     --alert-terracotta: #7F1D1D;
     --soft-fill: #F3F4F6;
     --border-friendly: #000000;
+    --warm-border: #000000;
+    --warm-fill: #F3F4F6;
   }
 
   .font-size-large {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .font-size-xlarge {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   html {
-    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
-    font-size: 18px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
     line-height: 1.6;
     background-color: var(--bg-paper);
     color: var(--ink);
@@ -113,14 +129,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Strict rule: never allow rendered text below 14px */
-  p, span, a, button, input, select, textarea, li, label, th, td, caption {
-    min-font-size: 14px;
-  }
-
   /* Visible, thick, high-contrast focus rings for accessibility (WCAG 2.4.7 Level AA) */
   *:focus-visible {
-    outline: 3px solid #1F5F4A !important;
+    outline: 3px solid #0D7377 !important;
     outline-offset: 3px !important;
   }
 

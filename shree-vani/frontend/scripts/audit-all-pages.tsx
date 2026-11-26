@@ -13,6 +13,7 @@ import { Assistant } from "../src/pages/Assistant";
 import { Scorecard } from "../src/pages/Scorecard";
 import { Reports } from "../src/pages/Reports";
 import { Settings } from "../src/pages/Settings";
+import { About } from "../src/pages/About";
 import { Navbar } from "../src/components/layout/Navbar";
 import { Footer } from "../src/components/layout/Footer";
 
@@ -24,6 +25,7 @@ const pages = [
   { name: "Assistant", component: <Assistant /> },
   { name: "Scorecard", component: <Scorecard /> },
   { name: "Reports", component: <Reports /> },
+  { name: "About", component: <About /> },
   {
     name: "Settings",
     component: (
@@ -34,6 +36,8 @@ const pages = [
         onChangeFontSize={() => {}}
         isDark={false}
         onToggleDark={() => {}}
+        language="en"
+        onChangeLanguage={() => {}}
       />
     ),
   },
@@ -55,9 +59,11 @@ async function runAudit() {
               highContrast={false}
               onToggleHighContrast={() => {}}
               fontSize="normal"
-              onCycleFontSize={() => {}}
+              onChangeFontSize={() => {}}
               isDark={false}
               onToggleDark={() => {}}
+              language="en"
+              onChangeLanguage={() => {}}
             />
             <main id="main-content">
               {page.component}
@@ -96,7 +102,7 @@ async function runAudit() {
   }
 
   console.log(`\n========================================`);
-  console.log(`Total Accessibility Violations Across All 8 Pages: ${totalViolations}`);
+  console.log(`Total Accessibility Violations Across All ${pages.length} Pages: ${totalViolations}`);
   if (totalViolations > 0) {
     process.exit(1);
   }

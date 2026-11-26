@@ -10,6 +10,7 @@ const pageTitles: Record<string, string> = {
   "/scorecard": "Civic Transparency Scorecard - Digital Accessibility and Evaluation of Public Websites",
   "/reports": "Audit Reports - Digital Accessibility and Evaluation of Public Websites",
   "/settings": "Accessibility Settings - Digital Accessibility and Evaluation of Public Websites",
+  "/about": "About - Digital Accessibility and Evaluation of Public Websites",
 };
 
 export function usePageTitle() {

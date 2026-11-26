@@ -18,6 +18,8 @@ interface SettingsProps {
   onChangeFontSize: (size: "normal" | "large" | "xlarge") => void;
   isDark: boolean;
   onToggleDark: () => void;
+  language: "en" | "kn" | "hi";
+  onChangeLanguage: (lang: "en" | "kn" | "hi") => void;
 }
 
 export const Settings: React.FC<SettingsProps> = ({
@@ -25,8 +27,9 @@ export const Settings: React.FC<SettingsProps> = ({
   onToggleHighContrast,
   fontSize,
   onChangeFontSize,
+  language,
+  onChangeLanguage,
 }) => {
-  const [language, setLanguage] = useState("en");
   const [simpleMode, setSimpleMode] = useState(false);
   const [ttsSpeed, setTtsSpeed] = useState(1.0);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -43,7 +46,7 @@ export const Settings: React.FC<SettingsProps> = ({
       {/* Header */}
       <div>
         <h1 className="font-fraunces text-3xl sm:text-4xl font-bold text-ink dark:text-ink-dark">
-          Accessibility & System Settings
+          Accessibility &amp; System Settings
         </h1>
         <p className="text-base text-ink-muted dark:text-ink-light mt-1.5">
           Customize language, visual presentation, voice speeds, and on-device privacy rules.
@@ -68,9 +71,9 @@ export const Settings: React.FC<SettingsProps> = ({
         <fieldset className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <legend className="sr-only">Choose your preferred interface language</legend>
           {[
-            { id: "en", label: "English", sub: "Default" },
-            { id: "kn", label: "ಕನ್ನಡ (Kannada)", sub: "Regional First" },
-            { id: "hi", label: "हिन्दी (Hindi)", sub: "National" },
+            { id: "en" as const, label: "English", sub: "Default" },
+            { id: "kn" as const, label: "ಕನ್ನಡ (Kannada)", sub: "Regional First" },
+            { id: "hi" as const, label: "हिन्दी (Hindi)", sub: "National" },
           ].map((lang) => (
             <button
               key={lang.id}
@@ -78,12 +81,12 @@ export const Settings: React.FC<SettingsProps> = ({
               role="radio"
               aria-checked={language === lang.id}
               onClick={() => {
-                setLanguage(lang.id);
+                onChangeLanguage(lang.id);
                 announce(`Language set to ${lang.label}`);
               }}
               className={`p-4 rounded-friendly border-2 text-left transition-colors touch-target cursor-pointer ${
                 language === lang.id
-                  ? "bg-surface dark:bg-surface-dark border-peepal-500 shadow-warm font-bold text-peepal-700 dark:text-peepal-100"
+                  ? "bg-white dark:bg-surface-dark border-peepal-500 shadow-warm font-bold text-peepal-700 dark:text-peepal-100"
                   : "bg-softfill dark:bg-softfill-dark border-borderfriendly text-ink dark:text-ink-dark hover:bg-surface-hover"
               }`}
             >
@@ -99,14 +102,14 @@ export const Settings: React.FC<SettingsProps> = ({
         <div className="flex items-center gap-2 border-b border-borderfriendly dark:border-borderfriendly-dark pb-3">
           <Type className="w-5 h-5 text-peepal-500" aria-hidden="true" />
           <h2 className="font-fraunces text-xl font-bold text-ink dark:text-ink-dark">
-            Visual & Reading Preferences
+            Visual &amp; Reading Preferences
           </h2>
         </div>
 
         <div className="space-y-5">
           <div>
             <span id="font-size-label" className="block text-base font-semibold text-ink dark:text-ink-dark mb-2">
-              Base Font Size (Atkinson Hyperlegible)
+              Base Font Size (Plus Jakarta Sans)
             </span>
             <div
               role="radiogroup"
@@ -114,9 +117,9 @@ export const Settings: React.FC<SettingsProps> = ({
               className="grid grid-cols-3 gap-3"
             >
               {[
-                { id: "normal", label: "Normal (18px)" },
-                { id: "large", label: "Large (20px)" },
-                { id: "xlarge", label: "Extra Large (22px)" },
+                { id: "normal" as const, label: "Normal (16px)" },
+                { id: "large" as const, label: "Large (18px)" },
+                { id: "xlarge" as const, label: "Extra Large (20px)" },
               ].map((size) => (
                 <button
                   key={size.id}
@@ -124,7 +127,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   role="radio"
                   aria-checked={fontSize === size.id}
                   onClick={() => {
-                    onChangeFontSize(size.id as any);
+                    onChangeFontSize(size.id);
                     announce(`Font size set to ${size.label}`);
                   }}
                   className={`p-3 rounded-friendly border-2 text-center text-sm font-semibold touch-target cursor-pointer ${
@@ -145,7 +148,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 High Contrast Mode (WCAG AAA)
               </span>
               <span className="text-sm text-ink-muted">
-                Enhances text and border contrast to maximum black & white ratio.
+                Enhances text and border contrast to maximum black &amp; white ratio.
               </span>
             </div>
             <button
@@ -202,7 +205,7 @@ export const Settings: React.FC<SettingsProps> = ({
         <div className="flex items-center gap-2 border-b border-borderfriendly dark:border-borderfriendly-dark pb-3">
           <Shield className="w-5 h-5 text-peepal-500" aria-hidden="true" />
           <h2 className="font-fraunces text-xl font-bold text-ink dark:text-ink-dark">
-            Privacy & Speech Engine
+            Privacy &amp; Speech Engine
           </h2>
         </div>
 

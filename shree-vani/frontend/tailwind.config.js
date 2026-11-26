@@ -12,6 +12,27 @@ export default {
           DEFAULT: '#FBF7F0',
           dark: '#1E1A16',
         },
+        canvas: '#FBF7F0',
+        warm: {
+          DEFAULT: '#E3D7C5',
+          light: '#F5F0E8',
+        },
+        spruce: {
+          DEFAULT: '#0D7377',
+          light: '#F0FDFA',
+        },
+        saffron: {
+          DEFAULT: '#B45309',
+          light: '#FEF3C7',
+          hover: '#92400E',
+        },
+        teal: {
+          50: '#F0FDFA',
+          100: '#CCFBF1',
+          500: '#0D7377',
+          600: '#0A5C5F',
+          700: '#074547',
+        },
         surface: {
           DEFAULT: '#FFFFFF',
           dark: '#28231D',
@@ -24,11 +45,11 @@ export default {
           dark: '#F5EFE6',
         },
         peepal: {
-          50: '#F0F7F4',
-          100: '#D9ECE4',
-          500: '#1F5F4A',
-          600: '#174B3A',
-          700: '#10352A',
+          50: '#F0FDFA',
+          100: '#CCFBF1',
+          500: '#0D7377',
+          600: '#0A5C5F',
+          700: '#074547',
         },
         marigold: {
           DEFAULT: '#B45309',
@@ -36,9 +57,9 @@ export default {
           hover: '#92400E',
         },
         terracotta: {
-          DEFAULT: '#A8432A',
+          DEFAULT: '#B91C1C',
           light: '#FEE2E2',
-          hover: '#873520',
+          hover: '#991B1B',
         },
         softfill: {
           DEFAULT: '#F1E7D6',
@@ -50,7 +71,8 @@ export default {
         }
       },
       fontFamily: {
-        fraunces: ['"Fraunces"', 'serif'],
+        jakarta: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        fraunces: ['"Fraunces"', 'Georgia', 'serif'],
         atkinson: ['"Atkinson Hyperlegible"', 'sans-serif'],
         kannada: ['"Noto Sans Kannada"', 'sans-serif'],
         devanagari: ['"Noto Sans Devanagari"', 'sans-serif'],

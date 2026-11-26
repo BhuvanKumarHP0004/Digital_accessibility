@@ -10,6 +10,7 @@ import { Assistant } from "./pages/Assistant";
 import { Scorecard } from "./pages/Scorecard";
 import { Reports } from "./pages/Reports";
 import { Settings } from "./pages/Settings";
+import { About } from "./pages/About";
 import { usePageTitle } from "./lib/usePageTitle";
 import { LiveAnnouncerProvider } from "./components/ui/LiveAnnouncer";
 
@@ -17,15 +18,10 @@ const AppContent: React.FC = () => {
   const [highContrast, setHighContrast] = useState(false);
   const [fontSize, setFontSize] = useState<"normal" | "large" | "xlarge">("normal");
   const [isDark, setIsDark] = useState(false);
+  const [language, setLanguage] = useState<"en" | "kn" | "hi">("en");
 
   // Updates document.title and focuses main landmark on route change (WCAG 2.4.2)
   usePageTitle();
-
-  const cycleFontSize = () => {
-    if (fontSize === "normal") setFontSize("large");
-    else if (fontSize === "large") setFontSize("xlarge");
-    else setFontSize("normal");
-  };
 
   return (
     <div
@@ -33,15 +29,17 @@ const AppContent: React.FC = () => {
         isDark ? "dark" : ""
       } ${highContrast ? "high-contrast" : ""} ${
         fontSize === "large" ? "font-size-large" : fontSize === "xlarge" ? "font-size-xlarge" : ""
-      } bg-paper dark:bg-paper-dark text-ink dark:text-ink-dark font-atkinson`}
+      } bg-paper dark:bg-paper-dark text-ink dark:text-ink-dark font-jakarta`}
     >
       <Navbar
         highContrast={highContrast}
         onToggleHighContrast={() => setHighContrast(!highContrast)}
         fontSize={fontSize}
-        onCycleFontSize={cycleFontSize}
+        onChangeFontSize={setFontSize}
         isDark={isDark}
         onToggleDark={() => setIsDark(!isDark)}
+        language={language}
+        onChangeLanguage={setLanguage}
       />
 
       <main
@@ -58,6 +56,7 @@ const AppContent: React.FC = () => {
           <Route path="/assistant" element={<Assistant />} />
           <Route path="/scorecard" element={<Scorecard />} />
           <Route path="/reports" element={<Reports />} />
+          <Route path="/about" element={<About />} />
           <Route
             path="/settings"
             element={
@@ -68,6 +67,8 @@ const AppContent: React.FC = () => {
                 onChangeFontSize={setFontSize}
                 isDark={isDark}
                 onToggleDark={() => setIsDark(!isDark)}
+                language={language}
+                onChangeLanguage={setLanguage}
               />
             }
           />
