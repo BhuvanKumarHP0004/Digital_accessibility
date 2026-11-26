@@ -2,8 +2,10 @@
 import os
 import json
 import sqlite3
+import uuid
 from pathlib import Path
 from typing import List, Dict, Any, Optional
+from collections import Counter
 
 DB_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 DB_PATH = DB_DIR / "accessibility.db"
@@ -24,6 +26,7 @@ def init_db():
     CREATE TABLE IF NOT EXISTS portals (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
+        display_name TEXT,
         url TEXT NOT NULL,
         sector TEXT NOT NULL,
         tag TEXT DEFAULT 'DEMO_DATA',
@@ -34,7 +37,8 @@ def init_db():
         serious_violations INTEGER DEFAULT 0,
         moderate_violations INTEGER DEFAULT 0,
         minor_violations INTEGER DEFAULT 0,
-        last_audited TEXT
+        last_audited TEXT,
+        audit_id TEXT
     );
 
     CREATE TABLE IF NOT EXISTS audits (
@@ -116,6 +120,14 @@ def init_db():
     if "screenshot" not in columns:
         cursor.execute("ALTER TABLE audits ADD COLUMN screenshot TEXT")
 
+    # Safe column migrations for portals (F2: add display_name, audit_id)
+    cursor.execute("PRAGMA table_info(portals)")
+    portal_columns = [row[1] for row in cursor.fetchall()]
+    if "display_name" not in portal_columns:
+        cursor.execute("ALTER TABLE portals ADD COLUMN display_name TEXT")
+    if "audit_id" not in portal_columns:
+        cursor.execute("ALTER TABLE portals ADD COLUMN audit_id TEXT")
+
     conn.commit()
 
     # Check if portals table has data; if empty, seed from demo_seed.json
@@ -123,35 +135,107 @@ def init_db():
     count = cursor.fetchone()[0]
 
     if count == 0 and SEED_FILE.exists():
-        with open(SEED_FILE, "r", encoding="utf-8") as f:
-            seed_data = json.load(f)
-
-        for portal in seed_data.get("portals", []):
-            cursor.execute("""
-            INSERT INTO portals (id, name, url, sector, tag, description, score, status,
-                                critical_violations, serious_violations, moderate_violations, minor_violations, last_audited)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, (
-                portal["id"], portal["name"], portal["url"], portal["sector"], portal.get("tag", "DEMO_DATA"),
-                portal["description"], portal["score"], portal["status"], portal["critical_violations"],
-                portal["serious_violations"], portal["moderate_violations"], portal["minor_violations"],
-                portal["last_audited"]
-            ))
-
-        for obs in seed_data.get("field_observations", []):
-            cursor.execute("""
-            INSERT INTO field_observations (id, location_name, address, gps_latitude, gps_longitude,
-                                            visit_date, visit_time, observation, evaluation_focus, institution_privacy_note)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, (
-                obs["id"], obs["location_name"], obs["address"], obs["gps_latitude"], obs["gps_longitude"],
-                obs["visit_date"], obs["visit_time"], obs["observation"], json.dumps(obs["evaluation_focus"]),
-                obs["institution_privacy_note"]
-            ))
-
-        conn.commit()
+        _seed_demo_data(cursor, conn)
 
     conn.close()
+
+
+def _seed_demo_data(cursor: sqlite3.Cursor, conn: sqlite3.Connection):
+    """Seed portals, audits, violations, and observations from demo_seed.json.
+
+    Scores are COMPUTED from violation rows using the documented formula,
+    never read from pre-typed values in the JSON.
+    """
+    from .scoring import calculate_accessibility_score, SCORING_VERSION
+
+    with open(SEED_FILE, "r", encoding="utf-8") as f:
+        seed_data = json.load(f)
+
+    for portal in seed_data.get("portals", []):
+        violations = portal.get("violations", [])
+
+        # Count violations by impact level
+        impact_counts: Counter = Counter()
+        for v in violations:
+            impact_counts[v.get("impact", "minor")] += 1
+
+        crit = impact_counts.get("critical", 0)
+        serious = impact_counts.get("serious", 0)
+        moderate = impact_counts.get("moderate", 0)
+        minor = impact_counts.get("minor", 0)
+        total = len(violations)
+
+        # Compute score from violation rows
+        score, status_label = calculate_accessibility_score(crit, serious, moderate, minor)
+
+        # Create a demo audit record for this portal
+        audit_id = f"audit-{portal['id']}"
+        cursor.execute("""
+        INSERT INTO audits (id, url, final_url, page_title, timestamp, status, scoring_version,
+                            score, status_label, tag, critical_count, serious_count,
+                            moderate_count, minor_count, total_violations, passes_count)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            audit_id, portal["url"], portal["url"],
+            portal.get("display_name", portal["name"]),
+            portal.get("last_audited", "2026-11-20T10:00:00+05:30"),
+            "completed", SCORING_VERSION,
+            score, status_label, "DEMO_DATA",
+            crit, serious, moderate, minor, total, 0
+        ))
+
+        # Insert each violation row linked to the audit
+        for idx, v in enumerate(violations, start=1):
+            vid = f"v-{portal['id']}-{idx:03d}"
+            cursor.execute("""
+            INSERT INTO violations (id, audit_id, rule_id, impact, wcag_criterion,
+                                    description, help_url, selector, html_target,
+                                    recommended_fix, remediation_status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                vid, audit_id,
+                v.get("rule_id", "wcag-rule"),
+                v.get("impact", "minor"),
+                v.get("wcag_criterion", "WCAG 2.2 AA"),
+                v.get("description", ""),
+                v.get("help_url", ""),
+                v.get("selector", "body"),
+                v.get("html_target", ""),
+                v.get("recommended_fix", ""),
+                "pending"
+            ))
+
+        # Insert portal with computed score
+        cursor.execute("""
+        INSERT INTO portals (id, name, display_name, url, sector, tag, description,
+                            score, status, critical_violations, serious_violations,
+                            moderate_violations, minor_violations, last_audited, audit_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            portal["id"], portal["name"],
+            portal.get("display_name", portal["name"]),
+            portal["url"], portal["sector"],
+            portal.get("tag", "DEMO_DATA"),
+            portal["description"],
+            score, status_label,
+            crit, serious, moderate, minor,
+            portal.get("last_audited", "2026-11-20T10:00:00+05:30"),
+            audit_id
+        ))
+
+    # Seed field observations
+    for obs in seed_data.get("field_observations", []):
+        cursor.execute("""
+        INSERT INTO field_observations (id, location_name, address, gps_latitude, gps_longitude,
+                                        visit_date, visit_time, observation, evaluation_focus, institution_privacy_note)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            obs["id"], obs["location_name"], obs["address"], obs["gps_latitude"], obs["gps_longitude"],
+            obs["visit_date"], obs["visit_time"], obs["observation"], json.dumps(obs["evaluation_focus"]),
+            obs["institution_privacy_note"]
+        ))
+
+    conn.commit()
 
 def get_all_portals() -> List[Dict[str, Any]]:
     conn = get_db_connection()

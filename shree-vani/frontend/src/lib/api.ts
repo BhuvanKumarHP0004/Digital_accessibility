@@ -4,9 +4,24 @@
 
 const API_BASE = (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE) || "http://localhost:8000/api";
 
+export interface ScoreBreakdown {
+  critical_count: number;
+  serious_count: number;
+  moderate_count: number;
+  minor_count: number;
+  critical_deduction: number;
+  serious_deduction: number;
+  moderate_deduction: number;
+  minor_deduction: number;
+  total_deduction: number;
+  raw_score: number;
+  formula: string;
+}
+
 export interface Portal {
   id: string;
   name: string;
+  display_name?: string;
   url: string;
   sector: string;
   tag: string;
@@ -18,6 +33,8 @@ export interface Portal {
   moderate_violations: number;
   minor_violations: number;
   last_audited: string;
+  audit_id?: string;
+  score_breakdown?: ScoreBreakdown;
 }
 
 export interface FieldObservation {

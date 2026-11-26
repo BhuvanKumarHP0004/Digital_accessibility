@@ -48,3 +48,68 @@ def test_scoring_formula():
     score, status = calculate_accessibility_score(5, 5, 4, 0)
     assert score == 0
     assert status == "Inaccessible"
+
+
+def test_demo_seed_scores_match_database():
+    """Every portal score stored in the database must equal the value
+    computed from its violation rows.  If any value differs, the test fails.
+
+    This guarantees NO typed-in scores: all numbers have a visible basis.
+    """
+    import json
+    import sqlite3
+    from pathlib import Path
+    from collections import Counter
+    from app.services.database import DB_DIR, DB_PATH, SEED_FILE, init_db
+
+    # Ensure database is seeded
+    init_db()
+
+    # Load seed file
+    with open(SEED_FILE, "r", encoding="utf-8") as f:
+        seed_data = json.load(f)
+
+    # Connect to seeded database
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+
+    for portal_seed in seed_data.get("portals", []):
+        portal_id = portal_seed["id"]
+        violations = portal_seed.get("violations", [])
+
+        # Count violations by impact from seed JSON
+        impact_counts: Counter = Counter()
+        for v in violations:
+            impact_counts[v.get("impact", "minor")] += 1
+
+        crit = impact_counts.get("critical", 0)
+        serious = impact_counts.get("serious", 0)
+        moderate = impact_counts.get("moderate", 0)
+        minor = impact_counts.get("minor", 0)
+
+        # Compute expected score
+        expected_score, expected_status = calculate_accessibility_score(crit, serious, moderate, minor)
+
+        # Fetch stored portal
+        row = conn.execute("SELECT score, status, critical_violations, serious_violations, moderate_violations, minor_violations FROM portals WHERE id = ?", (portal_id,)).fetchone()
+        assert row is not None, f"Portal {portal_id} not found in database"
+
+        stored = dict(row)
+
+        # Assert violation counts match
+        assert stored["critical_violations"] == crit, \
+            f"{portal_id}: critical_violations {stored['critical_violations']} != {crit}"
+        assert stored["serious_violations"] == serious, \
+            f"{portal_id}: serious_violations {stored['serious_violations']} != {serious}"
+        assert stored["moderate_violations"] == moderate, \
+            f"{portal_id}: moderate_violations {stored['moderate_violations']} != {moderate}"
+        assert stored["minor_violations"] == minor, \
+            f"{portal_id}: minor_violations {stored['minor_violations']} != {minor}"
+
+        # Assert score matches
+        assert stored["score"] == expected_score, \
+            f"{portal_id}: stored score {stored['score']} != computed score {expected_score}"
+        assert stored["status"] == expected_status, \
+            f"{portal_id}: stored status '{stored['status']}' != computed status '{expected_status}'"
+
+    conn.close()

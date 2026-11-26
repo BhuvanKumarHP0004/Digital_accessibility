@@ -2,9 +2,23 @@
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 
+class ScoreBreakdown(BaseModel):
+    critical_count: int
+    serious_count: int
+    moderate_count: int
+    minor_count: int
+    critical_deduction: int
+    serious_deduction: int
+    moderate_deduction: int
+    minor_deduction: int
+    total_deduction: int
+    raw_score: int
+    formula: str = "Score = max(0, round(100 - (Critical × 12 + Serious × 6 + Moderate × 3 + Minor × 1)))"
+
 class PortalItem(BaseModel):
     id: str
     name: str
+    display_name: Optional[str] = None
     url: str
     sector: str
     tag: str = "DEMO_DATA"
@@ -16,6 +30,8 @@ class PortalItem(BaseModel):
     moderate_violations: int
     minor_violations: int
     last_audited: str
+    audit_id: Optional[str] = None
+    score_breakdown: Optional[ScoreBreakdown] = None
 
 class FieldObservationItem(BaseModel):
     id: str
