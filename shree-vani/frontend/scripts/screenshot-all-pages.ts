@@ -59,6 +59,9 @@ const pages = [
   { name: "reports", path: "/reports" },
   { name: "about", path: "/about" },
   { name: "settings", path: "/settings" },
+  { name: "remediation-portal01", path: "/remediation?audit_id=audit-portal-01" },
+  { name: "remediation-portal03", path: "/remediation?audit_id=audit-portal-03" },
+  { name: "remediation-portal06", path: "/remediation?audit_id=audit-portal-06" },
 ];
 
 const viewports = [

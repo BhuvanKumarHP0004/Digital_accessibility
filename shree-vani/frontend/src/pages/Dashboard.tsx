@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronUp,
   Info,
+  Wrench,
 } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
@@ -301,12 +302,22 @@ export const Dashboard: React.FC = () => {
                     </span>
                   </div>
 
-                  <Link to={`/auditor?url=${encodeURIComponent(portal.url)}`}>
-                    <Button variant="secondary" size="sm" className="gap-2 whitespace-nowrap">
-                      <Search className="w-4 h-4" aria-hidden="true" />
-                      <span>Audit Now</span>
-                    </Button>
-                  </Link>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {portal.audit_id && (
+                      <Link to={`/remediation?audit_id=${portal.audit_id}`}>
+                        <Button variant="outline" size="sm" className="gap-1.5 whitespace-nowrap">
+                          <Wrench className="w-4 h-4 text-terracotta" aria-hidden="true" />
+                          <span>Remediation</span>
+                        </Button>
+                      </Link>
+                    )}
+                    <Link to={`/auditor?url=${encodeURIComponent(portal.url)}`}>
+                      <Button variant="secondary" size="sm" className="gap-2 whitespace-nowrap">
+                        <Search className="w-4 h-4" aria-hidden="true" />
+                        <span>Audit Now</span>
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </div>
 

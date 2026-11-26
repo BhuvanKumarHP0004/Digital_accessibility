@@ -185,5 +185,35 @@ export const api = {
     const res = await fetch(`${API_BASE}/reports/${id}?format=${format}`);
     if (!res.ok) throw new Error("Report not found");
     return format === "csv" ? res.text() : res.json();
-  }
+  },
+
+  async getRemediations(auditId: string): Promise<RemediationListResponse> {
+    const res = await fetch(`${API_BASE}/remediate/${auditId}`);
+    if (!res.ok) throw new Error("Failed to load remediations");
+    return res.json();
+  },
 };
+
+/* ---------- Remediation types ---------- */
+
+export interface RemediationItem {
+  id: string;
+  audit_id: string;
+  violation_id: string;
+  original_html: string;
+  proposed_html: string;
+  explanation: string;
+  is_verified: boolean;
+  verification_status: string;
+}
+
+export interface RemediationListResponse {
+  audit_id: string;
+  portal_name: string;
+  url: string;
+  total_violations: number;
+  score: number;
+  status_label: string;
+  tag: string;
+  remediations: RemediationItem[];
+}

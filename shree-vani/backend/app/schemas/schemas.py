@@ -114,6 +114,18 @@ class RemediationResult(BaseModel):
     is_verified: bool = False
     verification_status: str = "Remediation Preview"
 
+
+class RemediationListResponse(BaseModel):
+    """All remediations for a single audit, with audit context."""
+    audit_id: str
+    portal_name: str = ""
+    url: str = ""
+    total_violations: int = 0
+    score: int = 0
+    status_label: str = ""
+    tag: str = "DEMO_DATA"
+    remediations: List[RemediationResult] = []
+
 class AssistantChatRequest(BaseModel):
     message: str
     input_channel: str = "text"  # text, voice, isl

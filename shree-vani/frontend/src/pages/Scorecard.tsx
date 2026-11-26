@@ -5,6 +5,7 @@ import {
   Info,
   ChevronDown,
   ChevronUp,
+  Wrench,
 } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
@@ -222,12 +223,22 @@ export const Scorecard: React.FC = () => {
                   {new Date(portal.last_audited).toLocaleDateString()}
                 </td>
                 <td className="px-6 py-4 text-right">
-                  <Link to={`/auditor?url=${encodeURIComponent(portal.url)}`}>
-                    <Button variant="outline" size="sm" className="gap-1.5 whitespace-nowrap">
-                      <Search className="w-4 h-4" aria-hidden="true" />
-                      <span>Audit</span>
-                    </Button>
-                  </Link>
+                  <div className="flex items-center justify-end gap-2">
+                    {portal.audit_id && (
+                      <Link to={`/remediation?audit_id=${portal.audit_id}`}>
+                        <Button variant="outline" size="sm" className="gap-1.5 whitespace-nowrap">
+                          <Wrench className="w-4 h-4 text-terracotta" aria-hidden="true" />
+                          <span>Fix</span>
+                        </Button>
+                      </Link>
+                    )}
+                    <Link to={`/auditor?url=${encodeURIComponent(portal.url)}`}>
+                      <Button variant="outline" size="sm" className="gap-1.5 whitespace-nowrap">
+                        <Search className="w-4 h-4" aria-hidden="true" />
+                        <span>Audit</span>
+                      </Button>
+                    </Link>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -292,16 +303,26 @@ export const Scorecard: React.FC = () => {
             <ScoreExplainer portal={portal} />
 
             {/* Last audited + action */}
-            <div className="flex items-center justify-between pt-2 border-t border-borderfriendly">
+            <div className="flex items-center justify-between pt-2 border-t border-borderfriendly gap-2 flex-wrap">
               <span className="text-sm text-ink-muted">
                 {new Date(portal.last_audited).toLocaleDateString()}
               </span>
-              <Link to={`/auditor?url=${encodeURIComponent(portal.url)}`}>
-                <Button variant="outline" size="sm" className="gap-1.5">
-                  <Search className="w-4 h-4" aria-hidden="true" />
-                  <span>Audit</span>
-                </Button>
-              </Link>
+              <div className="flex items-center gap-2">
+                {portal.audit_id && (
+                  <Link to={`/remediation?audit_id=${portal.audit_id}`}>
+                    <Button variant="outline" size="sm" className="gap-1.5">
+                      <Wrench className="w-4 h-4 text-terracotta" aria-hidden="true" />
+                      <span>Fix</span>
+                    </Button>
+                  </Link>
+                )}
+                <Link to={`/auditor?url=${encodeURIComponent(portal.url)}`}>
+                  <Button variant="outline" size="sm" className="gap-1.5">
+                    <Search className="w-4 h-4" aria-hidden="true" />
+                    <span>Audit</span>
+                  </Button>
+                </Link>
+              </div>
             </div>
           </Card>
         ))}
