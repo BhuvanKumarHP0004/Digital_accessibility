@@ -192,6 +192,38 @@ export const api = {
     if (!res.ok) throw new Error("Failed to load remediations");
     return res.json();
   },
+
+  async updateRemediation(
+    auditId: string,
+    violationId: string,
+    payload: {
+      user_input_text?: string;
+      proposed_html?: string;
+      verification_status?: string;
+      is_verified?: boolean;
+    }
+  ): Promise<RemediationItem> {
+    const res = await fetch(`${API_BASE}/remediate/${auditId}/${violationId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error("Failed to update remediation");
+    return res.json();
+  },
+
+  async rescanRemediations(
+    auditId: string,
+    appliedViolationIds: string[]
+  ): Promise<RescanResponse> {
+    const res = await fetch(`${API_BASE}/remediate/${auditId}/rescan`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ applied_violation_ids: appliedViolationIds }),
+    });
+    if (!res.ok) throw new Error("Failed to execute re-scan");
+    return res.json();
+  },
 };
 
 /* ---------- Remediation types ---------- */
@@ -204,7 +236,17 @@ export interface RemediationItem {
   proposed_html: string;
   explanation: string;
   is_verified: boolean;
-  verification_status: string;
+  verification_status: "Proposed" | "Applied in preview" | "Re-scan passed" | "Needs human review" | "Manually verified" | string;
+  needs_human_input?: boolean;
+  input_field_label?: string;
+  placeholder_value?: string;
+  suggested_text?: string;
+  suggestion_source?: string;
+  contrast_ratio_before?: string;
+  contrast_ratio_after?: string;
+  contrast_before?: number;
+  contrast_after?: number;
+  contrast_passes_aa?: boolean;
 }
 
 export interface RemediationListResponse {
@@ -215,5 +257,30 @@ export interface RemediationListResponse {
   score: number;
   status_label: string;
   tag: string;
+  has_snapshot: boolean;
+  snapshot_notice: string;
   remediations: RemediationItem[];
+}
+
+export interface RescanResponse {
+  audit_id: string;
+  has_snapshot: boolean;
+  snapshot_notice: string;
+  before_score: number;
+  after_score: number;
+  before_status: string;
+  after_status: string;
+  before_critical: number;
+  after_critical: number;
+  before_serious: number;
+  after_serious: number;
+  before_moderate: number;
+  after_moderate: number;
+  before_minor: number;
+  after_minor: number;
+  before_violations_count: number;
+  after_violations_count: number;
+  resolved_count: number;
+  remaining_count: number;
+  formula: string;
 }

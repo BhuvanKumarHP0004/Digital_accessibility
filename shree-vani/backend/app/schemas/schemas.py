@@ -112,7 +112,17 @@ class RemediationResult(BaseModel):
     proposed_html: str
     explanation: str
     is_verified: bool = False
-    verification_status: str = "Remediation Preview"
+    verification_status: str = "Proposed"  # Proposed, Applied in preview, Re-scan passed, Needs human review, Manually verified
+    needs_human_input: bool = False
+    input_field_label: Optional[str] = None
+    placeholder_value: Optional[str] = None
+    suggested_text: Optional[str] = None
+    suggestion_source: Optional[str] = None
+    contrast_ratio_before: Optional[str] = None
+    contrast_ratio_after: Optional[str] = None
+    contrast_before: Optional[float] = None
+    contrast_after: Optional[float] = None
+    contrast_passes_aa: Optional[bool] = None
 
 
 class RemediationListResponse(BaseModel):
@@ -124,7 +134,36 @@ class RemediationListResponse(BaseModel):
     score: int = 0
     status_label: str = ""
     tag: str = "DEMO_DATA"
+    has_snapshot: bool = False
+    snapshot_notice: str = ""
     remediations: List[RemediationResult] = []
+
+
+class RescanRequest(BaseModel):
+    applied_violation_ids: List[str] = []
+
+
+class RescanResponse(BaseModel):
+    audit_id: str
+    has_snapshot: bool
+    snapshot_notice: str
+    before_score: int
+    after_score: int
+    before_status: str
+    after_status: str
+    before_critical: int
+    after_critical: int
+    before_serious: int
+    after_serious: int
+    before_moderate: int
+    after_moderate: int
+    before_minor: int
+    after_minor: int
+    before_violations_count: int
+    after_violations_count: int
+    resolved_count: int
+    remaining_count: int
+    formula: str = "Score = max(0, round(100 - (Critical × 12 + Serious × 6 + Moderate × 3 + Minor × 1)))"
 
 class AssistantChatRequest(BaseModel):
     message: str
