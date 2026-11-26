@@ -196,7 +196,7 @@ export const Scorecard: React.FC = () => {
               <tr key={portal.id} className="hover:bg-surface-hover transition-colors">
                 <th scope="row" className="px-6 py-4 font-normal">
                   <div className="font-bold text-base text-ink dark:text-ink-dark">{portal.display_name || portal.name}</div>
-                  <div className="text-sm text-ink-muted">Sample portal (demo data)</div>
+                  <div className="text-sm text-ink-muted">Illustrative sample. Not an audit of any real website.</div>
                   <div className="text-sm text-ink-muted">{portal.sector} • {portal.url}</div>
                 </th>
                 <td className="px-6 py-4">
@@ -245,7 +245,7 @@ export const Scorecard: React.FC = () => {
                 <h3 className="font-fraunces text-lg font-bold text-ink dark:text-ink-dark">
                   {portal.display_name || portal.name}
                 </h3>
-                <p className="text-sm text-ink-muted">Sample portal (demo data)</p>
+                <p className="text-sm text-ink-muted">Illustrative sample. Not an audit of any real website.</p>
               </div>
               <Badge variant="demo" label="DEMO_DATA" />
             </div>
@@ -316,6 +316,11 @@ export const Scorecard: React.FC = () => {
           Automated auditing is conducted via headless Playwright browser with injected axe-core 4.10 ruleset.
           Automated scans evaluate approximately 30–40% of WCAG criteria; complementary manual assistive testing (NVDA/Orca/Keyboard) is conducted in Phase F.
         </p>
+      </div>
+
+      {/* Live audit prompt */}
+      <div className="p-4 rounded-friendly bg-peepal-50 dark:bg-peepal-900/20 border border-peepal-200 dark:border-peepal-700 text-sm text-ink dark:text-ink-dark text-center">
+        Scores are calculated from sample violations. <strong><a href="/auditor" className="text-peepal-600 dark:text-peepal-100 underline hover:no-underline">Run a live audit</a></strong> to score a real site.
       </div>
 
       {/* Source caption */}

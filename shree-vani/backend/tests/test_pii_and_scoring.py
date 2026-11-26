@@ -113,3 +113,29 @@ def test_demo_seed_scores_match_database():
             f"{portal_id}: stored status '{stored['status']}' != computed status '{expected_status}'"
 
     conn.close()
+
+
+def test_field_observations_have_no_score():
+    """Field observation records must NEVER have a score, status, or
+    violation count.  They are qualitative notes, not scored audits.
+
+    This test fails if any field_observation entry in the seed JSON
+    contains score, status, critical_violations, or similar keys.
+    """
+    import json
+    from app.services.database import SEED_FILE
+
+    with open(SEED_FILE, "r", encoding="utf-8") as f:
+        seed_data = json.load(f)
+
+    forbidden_keys = {
+        "score", "status", "critical_violations", "serious_violations",
+        "moderate_violations", "minor_violations", "violations",
+    }
+
+    for obs in seed_data.get("field_observations", []):
+        present = forbidden_keys & set(obs.keys())
+        assert len(present) == 0, (
+            f"Field observation {obs['id']} must not have scoring keys, "
+            f"but found: {present}"
+        )

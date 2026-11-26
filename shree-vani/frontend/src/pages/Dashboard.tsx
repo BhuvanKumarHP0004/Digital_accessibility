@@ -266,7 +266,7 @@ export const Dashboard: React.FC = () => {
                     <Badge variant="demo" label="DEMO_DATA" />
                   </div>
                   <p className="text-sm text-ink-muted dark:text-ink-light">
-                    Sample portal (demo data)
+                    Illustrative sample. Not an audit of any real website.
                   </p>
                   <p className="text-sm text-ink-muted dark:text-ink-light flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="font-semibold text-peepal-600 dark:text-peepal-100">{portal.sector}</span>
@@ -316,6 +316,11 @@ export const Dashboard: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Live audit prompt */}
+      <div className="p-4 rounded-friendly bg-peepal-50 dark:bg-peepal-900/20 border border-peepal-200 dark:border-peepal-700 text-sm text-ink dark:text-ink-dark text-center">
+        Scores are calculated from sample violations. <strong><a href="/auditor" className="text-peepal-600 dark:text-peepal-100 underline hover:no-underline">Run a live audit</a></strong> to score a real site.
+      </div>
 
       {/* Source caption */}
       <p className="text-xs text-ink-muted dark:text-ink-light text-center italic">

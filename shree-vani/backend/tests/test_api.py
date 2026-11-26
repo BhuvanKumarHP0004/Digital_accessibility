@@ -19,7 +19,7 @@ def test_portals_endpoint():
     data = res.json()
     assert "summary" in data
     assert "portals" in data
-    assert data["summary"]["total_portals"] == 10
+    assert data["summary"]["total_portals"] == 7
     # Every portal must carry DEMO_DATA tag
     for portal in data["portals"]:
         assert portal["tag"] == "DEMO_DATA"
