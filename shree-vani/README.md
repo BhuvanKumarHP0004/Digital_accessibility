@@ -205,3 +205,4 @@ npm run dev
    - High contrast mode: **> 8:1 contrast** on all text
    - Minimum typography size: **$\ge 14\text{px}$** enforced globally
    - Focus visible indicators: **3px solid outline with offset**
+# Digital_accessibility

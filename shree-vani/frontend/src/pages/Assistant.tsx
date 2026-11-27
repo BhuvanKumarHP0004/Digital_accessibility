@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   HandMetal,
   Mic,
+  MicOff,
   Keyboard,
   Send,
   Volume2,
@@ -35,10 +36,87 @@ export const Assistant: React.FC = () => {
   const [inputText, setInputText] = useState("");
   const { announce } = useAnnounce();
   const [currentGesture, setCurrentGesture] = useState("Namaskara");
-  const [isAudioEnabled, setIsAudioEnabled] = useState(false);
+  const [activeTextToSign, setActiveTextToSign] = useState<string>("Namaskara! Welcome to Shree Vani multimodal civic assistant.");
+  const [isAudioEnabled, setIsAudioEnabled] = useState<boolean>(() => {
+    return localStorage.getItem("shree_vani_always_read_aloud") === "true";
+  });
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef<any>(null);
   const [loading, setLoading] = useState(false);
   const [privacyBadge, setPrivacyBadge] = useState("Typed text is sent to Google Gemini after personal numbers are hidden on-device");
   const [modelStatus, setModelStatus] = useState("Demo agent (no API key)");
+
+  // Persist "Always Read Aloud" preference in localStorage
+  const handleToggleAudio = (enabled: boolean) => {
+    setIsAudioEnabled(enabled);
+    localStorage.setItem("shree_vani_always_read_aloud", enabled.toString());
+    if (!enabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    announce(enabled ? "Always read aloud turned ON." : "Voice readout turned OFF.");
+  };
+
+  // Initialize Speech-to-Text SpeechRecognition
+  useEffect(() => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = "en-IN";
+
+      recognition.onstart = () => {
+        setIsListening(true);
+        announce("Microphone active. Listening for speech...");
+      };
+
+      recognition.onresult = (event: any) => {
+        const transcript = Array.from(event.results)
+          .map((res: any) => res[0].transcript)
+          .join("");
+        setInputText(transcript);
+      };
+
+      recognition.onerror = (event: any) => {
+        console.warn("Speech recognition error:", event.error);
+        setIsListening(false);
+        announce(`Voice input notice: ${event.error}`);
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+      };
+
+      recognitionRef.current = recognition;
+    }
+
+    return () => {
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.abort();
+        } catch {}
+      }
+    };
+  }, []);
+
+  const toggleListening = () => {
+    if (!recognitionRef.current) {
+      // Fallback for browsers without Web Speech API
+      alert("Speech recognition is not supported in this browser. Please use Chrome, Edge, or an equivalent modern browser.");
+      return;
+    }
+
+    if (isListening) {
+      recognitionRef.current.stop();
+      setIsListening(false);
+    } else {
+      try {
+        recognitionRef.current.start();
+      } catch (e) {
+        console.warn("Speech start failed:", e);
+      }
+    }
+  };
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -87,7 +165,7 @@ export const Assistant: React.FC = () => {
     setLoading(true);
     announce("Processing citizen inquiry with local PII filter...");
 
-    // Update avatar gesture based on keywords
+    // Update avatar gesture indicator based on keywords
     const lower = textToSend.toLowerCase();
     if (lower.includes("aadhaar")) setCurrentGesture("Aadhaar Card");
     else if (lower.includes("pension")) setCurrentGesture("Pension Scheme");
@@ -110,18 +188,22 @@ export const Assistant: React.FC = () => {
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
+      // Trigger 3D avatar translation of the chatbot response
+      setActiveTextToSign(res.response_text);
       speakText(res.response_text);
       announce(`Assistant replied: ${res.response_text}`);
     } catch {
+      const fallbackText = "Under the RPwD Act 2016 Sections 42 & 46 and GIGW 3.0, public government portals are legally mandated to offer accessible, barrier-free electronic access. Never surrender your Aadhaar number or OTP at an unvetted cyber-café. Please use official Kiosk assisted counters.";
       const fallbackMsg: ChatMessage = {
         id: `ast-${Date.now()}`,
         sender: "assistant",
         senderName: "Civic Multimodal Assistant",
-        text: "Under the RPwD Act 2016 Sections 42 & 46 and GIGW 3.0, public government portals are legally mandated to offer accessible, barrier-free electronic access. Never surrender your Aadhaar number or OTP at an unvetted cyber-café. Please use official Kiosk assisted counters.",
+        text: fallbackText,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         suggestedActions: ["Tell me about Karnataka One kiosk services", "Report an inaccessible government portal"],
       };
       setMessages((prev) => [...prev, fallbackMsg]);
+      setActiveTextToSign(fallbackText);
       speakText(fallbackMsg.text);
     } finally {
       setLoading(false);
@@ -131,6 +213,11 @@ export const Assistant: React.FC = () => {
   const handleGestureDetected = (gesturePhrase: string) => {
     announce(`Recognized Indian Sign Language gesture: ${gesturePhrase}`);
     handleSendMessage(`Inquiry regarding ${gesturePhrase}`);
+  };
+
+  const handleTranslateMessageToISL = (msgText: string) => {
+    setActiveTextToSign(msgText);
+    announce("Translating selected message to 3D Indian Sign Language avatar.");
   };
 
   return (
@@ -242,9 +329,13 @@ export const Assistant: React.FC = () => {
 
       {/* Main Interaction Layout: 3D Avatar & Dialog */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column: Multimodal Avatar & Gesture Recognition */}
+        {/* Left Column: Multimodal 3D Avatar & Gesture Recognition */}
         <div className="lg:col-span-5 space-y-6">
-          <SignAvatar phrase={currentGesture} />
+          <SignAvatar
+            phrase={currentGesture}
+            textToSign={activeTextToSign}
+            autoPlay={true}
+          />
 
           {activeMode === "sign" && (
             <GestureCamera onGestureDetected={handleGestureDetected} />
@@ -273,16 +364,17 @@ export const Assistant: React.FC = () => {
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setIsAudioEnabled(!isAudioEnabled)}
-                  className={`p-1.5 rounded-lg border text-xs flex items-center gap-1 transition-colors ${
+                  onClick={() => handleToggleAudio(!isAudioEnabled)}
+                  className={`p-1.5 px-2.5 rounded-lg border text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                     isAudioEnabled
-                      ? "bg-spruce-light text-spruce border-spruce/40 font-semibold"
-                      : "bg-surface text-ink-muted border-warm"
+                      ? "bg-spruce-light text-spruce border-spruce/40 font-bold"
+                      : "bg-surface text-ink-muted border-warm hover:text-ink"
                   }`}
-                  aria-label={isAudioEnabled ? "Mute voice readout" : "Enable voice readout"}
+                  aria-label={isAudioEnabled ? "Turn off always read aloud" : "Turn on always read aloud"}
+                  title={isAudioEnabled ? "Always read aloud is active" : "Enable automatic audio readout"}
                 >
-                  {isAudioEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                  <span>{isAudioEnabled ? "Voice Readout ON" : "Voice Readout OFF"}</span>
+                  {isAudioEnabled ? <Volume2 className="w-4 h-4 text-spruce" /> : <VolumeX className="w-4 h-4" />}
+                  <span>{isAudioEnabled ? "Always Read Aloud: ON" : "Always Read Aloud: OFF"}</span>
                 </button>
                 <span
                   className={`text-xs px-2.5 py-1 rounded-full font-mono font-bold flex items-center gap-1.5 border ${
@@ -334,6 +426,41 @@ export const Assistant: React.FC = () => {
                     {msg.text}
                   </p>
 
+                  {/* Actions for Assistant Responses */}
+                  {msg.sender === "assistant" && (
+                    <div className="pt-1 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleTranslateMessageToISL(msg.text)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-lg bg-spruce-light text-spruce hover:bg-spruce/20 border border-spruce/30 font-medium transition-colors cursor-pointer"
+                        title="Translate and sign this response in 3D ISL avatar"
+                      >
+                        <HandMetal className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Sign in 3D ISL</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if ("speechSynthesis" in window) {
+                            window.speechSynthesis.cancel();
+                            const u = new SpeechSynthesisUtterance(msg.text);
+                            u.lang = "en-IN";
+                            u.rate = 0.9;
+                            window.speechSynthesis.speak(u);
+                            announce("Reading response aloud.");
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-lg bg-warm-light text-ink hover:bg-warm border border-warm font-medium transition-colors cursor-pointer"
+                        title="Read this response aloud using speech synthesis"
+                        aria-label="Read this response aloud"
+                      >
+                        <Volume2 className="w-3.5 h-3.5 text-terracotta" aria-hidden="true" />
+                        <span>Read Aloud</span>
+                      </button>
+                    </div>
+                  )}
+
                   {/* Suggested Quick Actions */}
                   {msg.suggestedActions && msg.suggestedActions.length > 0 && (
                     <div className="pt-2 flex flex-wrap gap-1.5">
@@ -378,6 +505,30 @@ export const Assistant: React.FC = () => {
 
               {/* Message Input Box: multi-line textarea with Enter to send and Shift+Enter for newline */}
               <div className="flex items-end gap-2">
+                <button
+                  type="button"
+                  onClick={toggleListening}
+                  className={`h-[46px] px-3.5 rounded-xl border flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 mb-0.5 ${
+                    isListening
+                      ? "bg-rose-600 text-white border-rose-700 animate-pulse"
+                      : "bg-surface hover:bg-warm-light text-ink border-warm"
+                  }`}
+                  aria-label={isListening ? "Stop voice listening" : "Start voice speech-to-text input"}
+                  title={isListening ? "Listening... click to stop" : "Click to speak your message"}
+                >
+                  {isListening ? (
+                    <>
+                      <MicOff className="w-5 h-5 text-white" aria-hidden="true" />
+                      <span className="text-xs font-bold hidden sm:inline">Listening...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Mic className="w-5 h-5 text-terracotta" aria-hidden="true" />
+                      <span className="text-xs font-semibold hidden sm:inline">Voice</span>
+                    </>
+                  )}
+                </button>
+
                 <label htmlFor="chat-message-input" className="sr-only">
                   Type your message to the civic helpdesk assistant. Press Enter to send, Shift+Enter for new line.
                 </label>

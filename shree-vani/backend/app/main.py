@@ -1,13 +1,15 @@
 """FastAPI backend application for Digital Accessibility and Evaluation of Public Websites."""
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 import logging
 import time
+import os
 
 from .services.database import init_db
 from .services.pii_redaction import redact_sensitive_text
-from .routers import health, portals, observations, audit, remediate, assistant, reports, settings
+from .routers import health, portals, observations, audit, remediate, assistant, reports, settings, resources
 
 # Configure logger with redaction
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -62,6 +64,17 @@ app.include_router(remediate.router, prefix="/api")
 app.include_router(assistant.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
 app.include_router(settings.router, prefix="/api")
+app.include_router(resources.router, prefix="/api")
+
+# Mount static files for local resources & resolved website copies with full CSS & assets
+RESOURCES_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "resourcees"))
+RESOLVED_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "resolved_websites"))
+
+if os.path.exists(RESOURCES_DIR):
+    app.mount("/resources/raw", StaticFiles(directory=RESOURCES_DIR, html=True), name="resources_raw")
+
+if os.path.exists(RESOLVED_DIR):
+    app.mount("/resources/resolved", StaticFiles(directory=RESOLVED_DIR, html=True), name="resources_resolved")
 
 @app.get("/")
 def root():

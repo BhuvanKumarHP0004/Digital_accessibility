@@ -1,0 +1,61 @@
+.session-timer-container {
+    position: absolute;
+    top: 50px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    border-radius: 4px;
+    z-index: 1050;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.session-timer-container .fa-clock {
+    color: #28a745;
+    margin-right: 5px;
+}
+
+#sessionTimer {
+    font-weight: bold;
+    color: #28a745;
+}
+
+#sessionTimer.warning {
+    color: #ffc107;
+}
+
+#sessionTimer.danger {
+    color: #dc3545;
+}
+
+.Session__timeout__popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1060;
+    width: 350px;
+    text-align: center;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.Session__timeout__popup .button-block {
+    margin-top: 15px;
+}
+
+.Session__timeout__popup button {
+    margin: 0 5px;
+    min-width: 80px;
+}
+
+.session-info {
+    margin: 10px 0;
+    padding: 8px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+.session-info>div {
+    margin: 4px 0;
+}

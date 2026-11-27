@@ -1,358 +1,493 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
-import { Play, Pause, RotateCcw, Volume2, Sparkles, CheckCircle2 } from "lucide-react";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  Sparkles,
+  Info,
+  CheckCircle2,
+  Volume2,
+  Sliders,
+  Bot,
+  User,
+} from "lucide-react";
+import { cn } from "../../lib/utils";
+import {
+  words,
+  alphabets,
+  defaultPose,
+  SIGNKIT_MODELS,
+  type SignKitRef,
+} from "../../lib/isl/signkit";
 
 interface SignAvatarProps {
   phrase?: string;
+  textToSign?: string;
   autoPlay?: boolean;
+  className?: string;
 }
 
 export const SignAvatar: React.FC<SignAvatarProps> = ({
   phrase = "Namaskara",
+  textToSign,
   autoPlay = true,
+  className = "",
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
-  const [isPlaying, setIsPlaying] = useState(autoPlay);
-  const [currentGesture, setCurrentGesture] = useState(phrase);
-  const [speed, setSpeed] = useState<number>(1);
-  const animFrameId = useRef<number | null>(null);
 
-  // Animation refs
-  const leftArmRef = useRef<THREE.Group | null>(null);
-  const rightArmRef = useRef<THREE.Group | null>(null);
-  const headRef = useRef<THREE.Mesh | null>(null);
+  // Sign-Kit State & Configuration
+  const [selectedBot, setSelectedBot] = useState<"ybot" | "xbot">("ybot");
+  const [modelLoading, setModelLoading] = useState<boolean>(true);
+  const [currentDisplayWord, setCurrentDisplayWord] = useState<string>("");
+  const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay);
+  const [speed, setSpeed] = useState<number>(0.12);
+  const [pause, setPause] = useState<number>(600);
+  const [webglSupported, setWebglSupported] = useState<boolean>(true);
+  const [showControls, setShowControls] = useState<boolean>(false);
+
+  // SignKit Component Ref (Three.js state & animation queue)
+  const signRef = useRef<SignKitRef>({
+    animations: [],
+    characters: [],
+    flag: false,
+    pending: false,
+    animate: () => {},
+  });
+
+  const speedRef = useRef<number>(speed);
+  const pauseRef = useRef<number>(pause);
+  const isPlayingRef = useRef<boolean>(isPlaying);
 
   useEffect(() => {
-    setCurrentGesture(phrase);
-  }, [phrase]);
+    speedRef.current = speed;
+  }, [speed]);
 
+  useEffect(() => {
+    pauseRef.current = pause;
+  }, [pause]);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  // Three.js Mount Setup with Sign-Kit Prototype
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 320;
-    const height = 280;
+    // Check WebGL availability
+    try {
+      const testCanvas = document.createElement("canvas");
+      const gl = testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
+      if (!gl) {
+        setWebglSupported(false);
+        return;
+      }
+    } catch {
+      setWebglSupported(false);
+      return;
+    }
 
-    // Three.js Scene Setup
+    const ref = signRef.current;
+    ref.flag = false;
+    ref.pending = false;
+    ref.animations = [];
+    ref.characters = [];
+
+    const width = container.clientWidth || 380;
+    const height = 340;
+
+    // 1. Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1F1914); // Ink dark warm background
+    scene.background = new THREE.Color(0xF9F6F0); // Warm paper background
+    ref.scene = scene;
 
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 1.4, 3.2);
+    // 2. Camera: Positioned to frame upper body, chest, head, and hands
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 1000);
+    camera.position.set(0, 1.40, 1.75);
+    camera.lookAt(0, 1.30, 0);
+    ref.camera = camera;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // 3. Renderer with antialiasing
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
+    ref.renderer = renderer;
 
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xfff5ea, 1.2);
+    // 4. Lighting matching Sign-Kit prototype with added rim
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
-    dirLight.position.set(2, 4, 3);
-    dirLight.castShadow = true;
-    scene.add(dirLight);
+    const spotLight = new THREE.SpotLight(0xffffff, 2.0);
+    spotLight.position.set(0, 5, 5);
+    scene.add(spotLight);
 
-    const rimLight = new THREE.DirectionalLight(0xC2542D, 1.0); // Warm terracotta rim
-    rimLight.position.set(-2, 2, -2);
+    const rimLight = new THREE.DirectionalLight(0xC2542D, 0.8); // Terracotta rim for accessibility
+    rimLight.position.set(-2, 3, -2);
     scene.add(rimLight);
 
-    // Avatar Model Hierarchy
-    const avatarGroup = new THREE.Group();
-    avatarGroup.position.set(0, -0.2, 0);
-    scene.add(avatarGroup);
+    // 5. Sign-Kit Frame Animation Loop
+    ref.animate = () => {
+      if (!ref.animations || ref.animations.length === 0) {
+        ref.pending = false;
+        return;
+      }
 
-    // Material definitions
-    const skinMat = new THREE.MeshStandardMaterial({
-      color: 0xE8A87C,
-      roughness: 0.6,
-      metalness: 0.1,
-    });
-    const hairMat = new THREE.MeshStandardMaterial({
-      color: 0x2A1B14,
-      roughness: 0.8,
-    });
-    const clothMat = new THREE.MeshStandardMaterial({
-      color: 0x1F5F4A, // Deep spruce green tunic
-      roughness: 0.7,
-    });
-    const jointMat = new THREE.MeshStandardMaterial({
-      color: 0xC2542D, // Terracotta joint markers
-      roughness: 0.4,
-    });
+      requestAnimationFrame(ref.animate);
 
-    // Torso
-    const torsoGeo = new THREE.CylinderGeometry(0.38, 0.32, 0.85, 16);
-    const torso = new THREE.Mesh(torsoGeo, clothMat);
-    torso.position.y = 1.0;
-    torso.castShadow = true;
-    avatarGroup.add(torso);
+      if (!isPlayingRef.current) {
+        renderer.render(scene, camera);
+        return;
+      }
 
-    // Collar detail
-    const collarGeo = new THREE.TorusGeometry(0.22, 0.04, 8, 24);
-    const collar = new THREE.Mesh(collarGeo, skinMat);
-    collar.rotation.x = Math.PI / 2;
-    collar.position.y = 1.42;
-    avatarGroup.add(collar);
+      if (ref.animations[0] && ref.animations[0].length) {
+        if (!ref.flag) {
+          if (ref.animations[0][0] === "add-text") {
+            const token = ref.animations[0][1];
+            setCurrentDisplayWord((prev) => (token.endsWith(" ") ? token.trim() : prev + token));
+            ref.animations.shift();
+          } else {
+            const currentSpeed = speedRef.current;
+            for (let i = 0; i < ref.animations[0].length; ) {
+              const [boneName, action, axis, limit, sign] = ref.animations[0][i];
+              const boneObj = ref.avatar?.getObjectByName(boneName);
+              if (!boneObj) {
+                i++;
+                continue;
+              }
 
-    // Neck
-    const neckGeo = new THREE.CylinderGeometry(0.12, 0.14, 0.22, 16);
-    const neck = new THREE.Mesh(neckGeo, skinMat);
-    neck.position.y = 1.48;
-    avatarGroup.add(neck);
-
-    // Head
-    const headGeo = new THREE.SphereGeometry(0.24, 24, 24);
-    headGeo.scale(1, 1.15, 0.95);
-    const head = new THREE.Mesh(headGeo, skinMat);
-    head.position.y = 1.76;
-    head.castShadow = true;
-    avatarGroup.add(head);
-    headRef.current = head;
-
-    // Hair
-    const hairGeo = new THREE.SphereGeometry(0.25, 16, 16);
-    hairGeo.scale(1.02, 0.9, 1.05);
-    const hair = new THREE.Mesh(hairGeo, hairMat);
-    hair.position.set(0, 1.86, -0.04);
-    avatarGroup.add(hair);
-
-    // Right Arm Group (Signer's Right)
-    const rightArm = new THREE.Group();
-    rightArm.position.set(0.46, 1.35, 0);
-    avatarGroup.add(rightArm);
-    rightArmRef.current = rightArm;
-
-    const rShoulderJoint = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), jointMat);
-    rightArm.add(rShoulderJoint);
-
-    const rUpperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.38, 12), clothMat);
-    rUpperArm.position.set(0.05, -0.19, 0);
-    rightArm.add(rUpperArm);
-
-    const rElbow = new THREE.Group();
-    rElbow.position.set(0.08, -0.38, 0);
-    rightArm.add(rElbow);
-
-    const rElbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), jointMat);
-    rElbow.add(rElbowJoint);
-
-    const rForearm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.35, 12), skinMat);
-    rForearm.position.set(0, -0.18, 0);
-    rElbow.add(rForearm);
-
-    // Right Hand
-    const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.04), skinMat);
-    rHand.position.set(0, -0.38, 0);
-    rElbow.add(rHand);
-
-    // Left Arm Group (Signer's Left)
-    const leftArm = new THREE.Group();
-    leftArm.position.set(-0.46, 1.35, 0);
-    avatarGroup.add(leftArm);
-    leftArmRef.current = leftArm;
-
-    const lShoulderJoint = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), jointMat);
-    leftArm.add(lShoulderJoint);
-
-    const lUpperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.38, 12), clothMat);
-    lUpperArm.position.set(-0.05, -0.19, 0);
-    leftArm.add(lUpperArm);
-
-    const lElbow = new THREE.Group();
-    lElbow.position.set(-0.08, -0.38, 0);
-    leftArm.add(lElbow);
-
-    const lElbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), jointMat);
-    lElbow.add(lElbowJoint);
-
-    const lForearm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.35, 12), skinMat);
-    lForearm.position.set(0, -0.18, 0);
-    lElbow.add(lForearm);
-
-    // Left Hand
-    const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.04), skinMat);
-    lHand.position.set(0, -0.38, 0);
-    lElbow.add(lHand);
-
-    // Animation Loop
-    let clock = new THREE.Clock();
-
-    const animate = () => {
-      animFrameId.current = requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime() * speed;
-
-      if (isPlaying) {
-        // Natural subtle breathing
-        torso.scale.y = 1 + Math.sin(elapsed * 2) * 0.015;
-
-        // Head tracking gesture rhythm
-        if (headRef.current) {
-          headRef.current.rotation.y = Math.sin(elapsed * 1.5) * 0.08;
-          headRef.current.rotation.x = Math.sin(elapsed * 2.5) * 0.05;
+              if (sign === "+" && boneObj[action][axis] < limit) {
+                boneObj[action][axis] += currentSpeed;
+                boneObj[action][axis] = Math.min(boneObj[action][axis], limit);
+                i++;
+              } else if (sign === "-" && boneObj[action][axis] > limit) {
+                boneObj[action][axis] -= currentSpeed;
+                boneObj[action][axis] = Math.max(boneObj[action][axis], limit);
+                i++;
+              } else {
+                ref.animations[0].splice(i, 1);
+              }
+            }
+          }
         }
-
-        // ISL Phrase kinematics
-        if (currentGesture.toLowerCase().includes("namaskara") || currentGesture.toLowerCase().includes("hello")) {
-          // Namaskara / Anjali Mudra: Both hands joined at chest level
-          const t = Math.sin(elapsed * 3);
-          rightArm.rotation.z = -0.7 + t * 0.1;
-          rightArm.rotation.x = 0.5 + t * 0.15;
-          rElbow.rotation.x = -1.2 + t * 0.2;
-          rElbow.rotation.z = -0.4;
-
-          leftArm.rotation.z = 0.7 - t * 0.1;
-          leftArm.rotation.x = 0.5 + t * 0.15;
-          lElbow.rotation.x = -1.2 + t * 0.2;
-          lElbow.rotation.z = 0.4;
-        } else if (currentGesture.toLowerCase().includes("aadhaar") || currentGesture.toLowerCase().includes("id")) {
-          // Card presentation gesture
-          rightArm.rotation.x = 0.8 + Math.sin(elapsed * 2.5) * 0.2;
-          rightArm.rotation.z = -0.4;
-          rElbow.rotation.x = -1.4;
-          leftArm.rotation.x = 0.2;
-          leftArm.rotation.z = 0.3;
-        } else if (currentGesture.toLowerCase().includes("pension") || currentGesture.toLowerCase().includes("welfare")) {
-          // Circular giving / protection sign
-          const angle = elapsed * 2.5;
-          rightArm.rotation.x = 0.6 + Math.cos(angle) * 0.3;
-          rightArm.rotation.y = Math.sin(angle) * 0.2;
-          rElbow.rotation.x = -1.0 + Math.sin(angle) * 0.2;
-          leftArm.rotation.x = 0.6 - Math.cos(angle) * 0.3;
-          lElbow.rotation.x = -1.0;
-        } else {
-          // General active conversational signing
-          const t = elapsed * 3;
-          rightArm.rotation.x = 0.7 + Math.sin(t) * 0.4;
-          rightArm.rotation.y = Math.cos(t * 0.8) * 0.3;
-          rElbow.rotation.x = -1.1 + Math.sin(t * 1.2) * 0.3;
-
-          leftArm.rotation.x = 0.5 + Math.cos(t) * 0.3;
-          leftArm.rotation.y = -Math.sin(t * 0.8) * 0.2;
-          lElbow.rotation.x = -0.9 + Math.cos(t * 1.1) * 0.2;
-        }
+      } else {
+        ref.flag = true;
+        setTimeout(() => {
+          ref.flag = false;
+        }, pauseRef.current);
+        ref.animations.shift();
       }
 
       renderer.render(scene, camera);
     };
 
-    animate();
+    // 6. Load Sign-Kit GLB Model (ybot or xbot)
+    setModelLoading(true);
+    const modelUrl = SIGNKIT_MODELS[selectedBot].glbPath;
+    const loader = new GLTFLoader();
 
+    loader.load(
+      modelUrl,
+      (gltf) => {
+        gltf.scene.traverse((child: any) => {
+          if (child.type === "SkinnedMesh") {
+            child.frustumCulled = false;
+          }
+        });
+
+        // Remove old avatar if switching
+        if (ref.avatar) {
+          scene.remove(ref.avatar);
+        }
+
+        ref.avatar = gltf.scene;
+        ref.avatar.position.set(0, 0, 0);
+        scene.add(ref.avatar);
+        setModelLoading(false);
+
+        // Reset to Sign-Kit default neutral pose
+        defaultPose(ref);
+
+        // Trigger sign for incoming phrase if ready
+        const targetText = (textToSign && textToSign.trim().length > 0) ? textToSign : phrase;
+        if (targetText && autoPlay) {
+          triggerSignSequence(targetText);
+        }
+      },
+      undefined,
+      (err) => {
+        console.error("Sign-Kit GLTF load error:", err);
+        setModelLoading(false);
+      }
+    );
+
+    // Handle container resize
     const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth;
-      camera.aspect = w / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, height);
+      if (!container || !ref.renderer || !ref.camera) return;
+      const w = container.clientWidth || 380;
+      const h = 340;
+      ref.camera.aspect = w / h;
+      ref.camera.updateProjectionMatrix();
+      ref.renderer.setSize(w, h);
     };
 
-    window.addEventListener("resize", handleResize);
+    const resizeObserver = new ResizeObserver(() => handleResize());
+    resizeObserver.observe(container);
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
+      resizeObserver.disconnect();
+      if (renderer.domElement && container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement);
+      }
       renderer.dispose();
-      if (container) container.innerHTML = "";
     };
-  }, [isPlaying, currentGesture, speed]);
+  }, [selectedBot]);
 
-  const presetGestures = [
-    { label: "Namaskara (Greeting)", val: "Namaskara" },
-    { label: "Aadhaar Card", val: "Aadhaar Card" },
-    { label: "Pension Scheme", val: "Pension Scheme" },
-    { label: "Bus Pass / Transit", val: "Bus Pass Transit" },
-    { label: "Complaint Lodged", val: "Complaint Lodged" },
-  ];
+  // Trigger Sign-Kit Animation Sequence for words and letters
+  const triggerSignSequence = useCallback((rawText: string) => {
+    const ref = signRef.current;
+    if (!ref.avatar) return;
+
+    ref.animations = [];
+    setCurrentDisplayWord("");
+    defaultPose(ref);
+
+    const clean = rawText.toUpperCase().trim();
+    if (!clean) return;
+
+    const wordsArr = clean.split(/\s+/);
+
+    for (const w of wordsArr) {
+      const cleanWord = w.replace(/[^A-Z]/g, "");
+      if (!cleanWord) continue;
+
+      if ((words as any)[cleanWord]) {
+        ref.animations.push(["add-text", cleanWord + " "]);
+        (words as any)[cleanWord](ref);
+      } else {
+        // Fallback to fingerspelling letters
+        const letters = cleanWord.split("");
+        for (let i = 0; i < letters.length; i++) {
+          const ch = letters[i];
+          if ((alphabets as any)[ch]) {
+            ref.animations.push(["add-text", i === letters.length - 1 ? ch + " " : ch]);
+            (alphabets as any)[ch](ref);
+          }
+        }
+      }
+    }
+
+    if (!ref.pending) {
+      ref.pending = true;
+      ref.animate();
+    }
+  }, []);
+
+  // Update whenever textToSign or phrase changes (e.g. from Gemini Chatbot)
+  useEffect(() => {
+    const targetText = (textToSign && textToSign.trim().length > 0) ? textToSign : phrase;
+    if (targetText && !modelLoading) {
+      setIsPlaying(true);
+      triggerSignSequence(targetText);
+    }
+  }, [textToSign, phrase, modelLoading, triggerSignSequence]);
+
+  const handleReplay = () => {
+    const targetText = (textToSign && textToSign.trim().length > 0) ? textToSign : phrase;
+    setIsPlaying(true);
+    triggerSignSequence(targetText);
+  };
+
+  const handleTogglePlay = () => {
+    const next = !isPlaying;
+    setIsPlaying(next);
+    if (next && signRef.current && !signRef.current.pending) {
+      signRef.current.pending = true;
+      signRef.current.animate();
+    }
+  };
 
   return (
-    <div className="bg-canvas border border-warm rounded-2xl overflow-hidden shadow-sm" role="region" aria-label="3D Sign Language Avatar Interface">
-      <div className="bg-ink text-white px-4 py-3 flex items-center justify-between">
+    <div
+      className={cn(
+        "rounded-2xl border border-warm bg-paper-card dark:bg-stone-900 shadow-sm overflow-hidden flex flex-col relative",
+        className
+      )}
+      role="region"
+      aria-label="3D Indian Sign Language (ISL) Avatar Viewport - Sign-Kit Prototype"
+    >
+      {/* Viewport Top Header */}
+      <div className="flex items-center justify-between px-4 py-2.5 bg-warm-light/60 dark:bg-stone-800/60 border-b border-warm text-xs">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-terracotta" aria-hidden="true" />
-          <h3 className="font-serif text-base font-semibold">3D Indian Sign Language Avatar</h3>
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="font-semibold text-ink uppercase tracking-wider font-mono">
+            3D ISL Sign-Kit Avatar
+          </span>
+          <span className="px-1.5 py-0.5 rounded bg-terracotta/10 text-terracotta font-mono font-medium text-[10px]">
+            {selectedBot.toUpperCase()}
+          </span>
         </div>
-        <span className="text-xs bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-700/60 font-mono">
-          WebGL / Three.js
-        </span>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setShowControls(!showControls)}
+            className="p-1 rounded text-ink-muted hover:text-ink hover:bg-warm/40 transition-colors"
+            title="Sign-Kit Controls & Avatar Selection"
+            aria-label="Toggle avatar controls"
+          >
+            <Sliders className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
-      <div className="relative">
-        {/* WebGL Canvas */}
-        <div ref={mountRef} className="w-full h-[280px] cursor-grab active:cursor-grabbing bg-ink" />
-
-        {/* Live caption overlay */}
-        <div className="absolute bottom-2 left-2 right-2 bg-ink/90 backdrop-blur-xs text-white px-3 py-2 rounded-lg border border-warm/20 text-xs flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-            <span>Signing: <strong>{currentGesture}</strong></span>
+      {/* Main 3D Canvas Container */}
+      <div className="relative w-full h-[340px] bg-[#F9F6F0] flex items-center justify-center overflow-hidden">
+        {!webglSupported ? (
+          <div className="p-6 text-center text-ink-muted space-y-2">
+            <Info className="w-8 h-8 mx-auto text-terracotta" />
+            <p className="text-sm font-semibold">WebGL Not Supported</p>
+            <p className="text-xs">Your browser environment does not support WebGL hardware acceleration.</p>
           </div>
-          <span className="text-[11px] text-warm font-mono">Continuous ISL Grammar</span>
-        </div>
+        ) : (
+          <div ref={mountRef} className="w-full h-full" id="canvas" />
+        )}
+
+        {/* Loading Overlay */}
+        {modelLoading && (
+          <div className="absolute inset-0 bg-[#F9F6F0]/80 backdrop-blur-xs flex flex-col items-center justify-center gap-2 text-ink">
+            <div className="w-7 h-7 border-3 border-terracotta border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-mono font-medium text-ink-muted">Loading Sign-Kit 3D Rig ({selectedBot})...</span>
+          </div>
+        )}
+
+        {/* Active Signing Word Indicator Banner */}
+        {currentDisplayWord && (
+          <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
+            <div className="bg-stone-900/80 backdrop-blur-md text-white px-3 py-1.5 rounded-xl shadow-lg border border-white/10 flex items-center justify-between text-xs">
+              <span className="font-mono text-amber-300 font-bold uppercase truncate">
+                ISL Sign: {currentDisplayWord}
+              </span>
+              <span className="text-[10px] text-stone-300 font-mono">Sign-Kit Active</span>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Control Bar */}
-      <div className="p-4 bg-warm-light space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+      {/* Controls Drawer: Avatar selection, Speed, Pause */}
+      {showControls && (
+        <div className="p-4 bg-warm-light dark:bg-stone-800/90 border-t border-warm text-xs space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-ink uppercase tracking-wider text-[11px]">Select Avatar Model</span>
+            <span className="text-[10px] text-ink-muted font-mono">Sign-Kit Mixamo Rig</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
             <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="p-2 rounded-lg bg-surface border border-warm text-ink hover:bg-canvas transition-colors focus:ring-2 focus:ring-terracotta"
-              aria-label={isPlaying ? "Pause 3D sign animation" : "Play 3D sign animation"}
+              onClick={() => setSelectedBot("ybot")}
+              className={cn(
+                "p-2 rounded-xl border flex items-center gap-2 transition-all text-left",
+                selectedBot === "ybot"
+                  ? "bg-terracotta/10 border-terracotta text-terracotta font-semibold"
+                  : "bg-paper dark:bg-stone-900 border-warm text-ink hover:border-warm-dark"
+              )}
             >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              <img src="/models/ybot.png" alt="YBOT Avatar" className="w-8 h-8 rounded-lg object-cover bg-stone-200" />
+              <div>
+                <div className="text-xs font-bold">YBOT</div>
+                <div className="text-[10px] text-ink-muted">Default ISL Rig</div>
+              </div>
             </button>
+
             <button
-              onClick={() => {
-                setIsPlaying(false);
-                setTimeout(() => setIsPlaying(true), 50);
-              }}
-              className="p-2 rounded-lg bg-surface border border-warm text-ink hover:bg-canvas transition-colors focus:ring-2 focus:ring-terracotta"
-              aria-label="Replay current gesture"
+              onClick={() => setSelectedBot("xbot")}
+              className={cn(
+                "p-2 rounded-xl border flex items-center gap-2 transition-all text-left",
+                selectedBot === "xbot"
+                  ? "bg-terracotta/10 border-terracotta text-terracotta font-semibold"
+                  : "bg-paper dark:bg-stone-900 border-warm text-ink hover:border-warm-dark"
+              )}
             >
-              <RotateCcw className="w-4 h-4" />
+              <img src="/models/xbot.png" alt="XBOT Avatar" className="w-8 h-8 rounded-lg object-cover bg-stone-200" />
+              <div>
+                <div className="text-xs font-bold">XBOT</div>
+                <div className="text-[10px] text-ink-muted">Alternate Rig</div>
+              </div>
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-ink-muted">
-            <span>Speed:</span>
-            {[0.75, 1, 1.25].map((s) => (
-              <button
-                key={s}
-                onClick={() => setSpeed(s)}
-                className={`px-2 py-1 rounded text-xs font-mono font-medium transition-colors ${
-                  speed === s ? "bg-ink text-white" : "bg-surface border border-warm text-ink"
-                }`}
-                aria-pressed={speed === s}
-              >
-                {s}x
-              </button>
-            ))}
+          {/* Speed & Pause Sliders */}
+          <div className="grid grid-cols-2 gap-4 pt-1">
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11px] text-ink-muted">
+                <span>Speed:</span>
+                <span className="font-mono font-bold text-ink">{speed.toFixed(2)}</span>
+              </div>
+              <input
+                type="range"
+                min="0.05"
+                max="0.30"
+                step="0.01"
+                value={speed}
+                onChange={(e) => setSpeed(parseFloat(e.target.value))}
+                className="w-full accent-terracotta cursor-pointer h-1.5 bg-warm rounded-lg"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11px] text-ink-muted">
+                <span>Pause:</span>
+                <span className="font-mono font-bold text-ink">{pause} ms</span>
+              </div>
+              <input
+                type="range"
+                min="200"
+                max="1500"
+                step="50"
+                value={pause}
+                onChange={(e) => setPause(parseInt(e.target.value, 10))}
+                className="w-full accent-terracotta cursor-pointer h-1.5 bg-warm rounded-lg"
+              />
+            </div>
           </div>
         </div>
+      )}
 
-        {/* Quick Gesture Selectors */}
-        <div>
-          <label className="block text-xs font-semibold text-ink-muted mb-1.5">
-            Switch ISL Output Phrase:
-          </label>
-          <div className="flex flex-wrap gap-1.5">
-            {presetGestures.map((g) => (
-              <button
-                key={g.val}
-                onClick={() => setCurrentGesture(g.val)}
-                className={`text-xs px-2.5 py-1.5 rounded-lg border transition-all ${
-                  currentGesture === g.val
-                    ? "bg-terracotta text-white border-terracotta font-medium shadow-xs"
-                    : "bg-surface text-ink border-warm hover:border-ink-muted"
-                }`}
-                aria-pressed={currentGesture === g.val}
-              >
-                {g.label}
-              </button>
-            ))}
+      {/* Viewport Playback Control Bar */}
+      <div className="p-3 bg-paper dark:bg-stone-900 border-t border-warm flex items-center justify-between text-xs">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleTogglePlay}
+            disabled={modelLoading}
+            className="p-2 rounded-xl bg-terracotta text-white hover:bg-terracotta-hover transition-colors shadow-xs disabled:opacity-50"
+            aria-label={isPlaying ? "Pause avatar signing" : "Play avatar signing"}
+          >
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+          </button>
+
+          <button
+            onClick={handleReplay}
+            disabled={modelLoading}
+            className="p-2 rounded-xl bg-warm-light dark:bg-stone-800 text-ink hover:text-terracotta border border-warm transition-colors disabled:opacity-50"
+            aria-label="Replay current sign"
+            title="Replay Sign"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="text-right">
+          <div className="text-[10px] text-ink-muted font-mono uppercase">Sync Engine</div>
+          <div className="text-xs font-semibold text-spruce flex items-center gap-1">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Chatbot &amp; Voice Synced</span>
           </div>
         </div>
       </div>

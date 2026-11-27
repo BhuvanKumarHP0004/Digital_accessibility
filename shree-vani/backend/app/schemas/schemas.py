@@ -171,6 +171,17 @@ class AssistantChatRequest(BaseModel):
     language: str = "en"
     session_id: Optional[str] = "default-session"
 
+class ISLLandmarkRequest(BaseModel):
+    landmarks: List[Dict[str, float]]
+    timestamp: Optional[float] = None
+
+class ISLLandmarkResponse(BaseModel):
+    sign: str
+    phrase: str
+    confidence: float
+    is_confident: bool
+    engine: str
+
 class AssistantChatResponse(BaseModel):
     response_text: str
     detected_intent: str

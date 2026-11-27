@@ -128,15 +128,42 @@ async def scan_url_with_playwright(url: str, timeout_seconds: int = 25) -> Dict[
             screenshot_bytes = await page.screenshot(type="jpeg", quality=60, full_page=False)
             screenshot_b64 = f"data:image/jpeg;base64,{base64.b64encode(screenshot_bytes).decode('utf-8')}"
 
-            # Inject axe-core and run evaluation
+            # Inject axe-core and run evaluation with exact client bounding box extraction
             await page.evaluate(axe_script)
             axe_results = await page.evaluate("""
-                axe.run(document, {
-                    runOnly: {
-                        type: 'tag',
-                        values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
+                async () => {
+                    const results = await axe.run(document, {
+                        runOnly: {
+                            type: 'tag',
+                            values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
+                        }
+                    });
+
+                    for (const v of results.violations) {
+                        for (const node of v.nodes) {
+                            let target = node.target;
+                            let sel = Array.isArray(target) ? target.join(' ') : String(target);
+                            try {
+                                const el = document.querySelector(sel);
+                                if (el) {
+                                    const rect = el.getBoundingClientRect();
+                                    node.bbox = {
+                                        x: Math.round(rect.left + window.scrollX),
+                                        y: Math.round(rect.top + window.scrollY),
+                                        width: Math.round(rect.width),
+                                        height: Math.round(rect.height),
+                                        visible: rect.width > 0 && rect.height > 0
+                                    };
+                                } else {
+                                    node.bbox = null;
+                                }
+                            } catch (e) {
+                                node.bbox = null;
+                            }
+                        }
                     }
-                })
+                    return results;
+                }
             """)
 
             # Sanitize snapshot
@@ -161,7 +188,8 @@ async def scan_url_with_playwright(url: str, timeout_seconds: int = 25) -> Dict[
                         {
                             "html": node.get("html", ""),
                             "target": node.get("target", []),
-                            "failure_summary": node.get("failureSummary", "")
+                            "failure_summary": node.get("failureSummary", ""),
+                            "bbox": node.get("bbox")
                         }
                         for node in v.get("nodes", [])[:5]  # cap to first 5 nodes
                     ]

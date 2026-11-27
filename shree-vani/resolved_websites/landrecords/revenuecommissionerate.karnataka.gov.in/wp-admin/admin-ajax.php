@@ -1,0 +1,1 @@
+No Content: https://revenuecommissionerate.karnataka.gov.in/wp-admin/admin-ajax.php

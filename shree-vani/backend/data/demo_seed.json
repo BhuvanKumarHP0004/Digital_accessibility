@@ -14,22 +14,150 @@
       "description": "Illustrative sample representing an integrated state portal providing delivery of G2C welfare schemes and services.",
       "last_audited": "2026-11-20T10:30:00+05:30",
       "violations": [
-        {"rule_id": "image-alt", "impact": "critical", "wcag_criterion": "WCAG 1.1.1", "description": "Images must have alternate text", "selector": "img.banner-logo", "html_target": "<img src=\"/logo.png\" class=\"banner-logo\">", "recommended_fix": "Add alt attribute: alt=\"Portal Logo\""},
-        {"rule_id": "label", "impact": "critical", "wcag_criterion": "WCAG 1.3.1", "description": "Form elements must have labels", "selector": "input#search-box", "html_target": "<input id=\"search-box\" type=\"text\" placeholder=\"Search\">", "recommended_fix": "Add <label for=\"search-box\">Search services</label>"},
-        {"rule_id": "color-contrast", "impact": "critical", "wcag_criterion": "WCAG 1.4.3", "description": "Elements must meet minimum color contrast ratio thresholds", "selector": "a.nav-link", "html_target": "<a class=\"nav-link\" style=\"color:#999\">Services</a>", "recommended_fix": "Change text color to meet 4.5:1 contrast ratio"},
-        {"rule_id": "keyboard-trap", "impact": "serious", "wcag_criterion": "WCAG 2.1.2", "description": "Keyboard focus must not be trapped in any component", "selector": "div.modal-overlay", "html_target": "<div class=\"modal-overlay\" tabindex=\"0\">", "recommended_fix": "Add Escape key handler to close modal and return focus"},
-        {"rule_id": "bypass", "impact": "serious", "wcag_criterion": "WCAG 2.4.1", "description": "Page must have means to bypass repeated blocks of content", "selector": "body", "html_target": "<body><nav>...</nav><main>...</main></body>", "recommended_fix": "Add skip navigation link: <a href=\"#main\">Skip to content</a>"},
-        {"rule_id": "link-name", "impact": "serious", "wcag_criterion": "WCAG 2.4.4", "description": "Links must have discernible text", "selector": "a.icon-link", "html_target": "<a class=\"icon-link\" href=\"/apply\"><i class=\"fa-arrow\"></i></a>", "recommended_fix": "Add aria-label or visible text to link"},
-        {"rule_id": "aria-hidden-focus", "impact": "serious", "wcag_criterion": "WCAG 4.1.2", "description": "aria-hidden elements must not be focusable", "selector": "button.close-btn[aria-hidden]", "html_target": "<button class=\"close-btn\" aria-hidden=\"true\">X</button>", "recommended_fix": "Remove aria-hidden or add tabindex=\"-1\""},
-        {"rule_id": "focus-order", "impact": "serious", "wcag_criterion": "WCAG 2.4.3", "description": "Focus order must be meaningful", "selector": "div.form-container", "html_target": "<div class=\"form-container\" tabindex=\"5\">", "recommended_fix": "Remove positive tabindex values; use natural DOM order"},
-        {"rule_id": "html-has-lang", "impact": "moderate", "wcag_criterion": "WCAG 3.1.1", "description": "HTML element must have a valid lang attribute", "selector": "html", "html_target": "<html>", "recommended_fix": "Add lang=\"en\" to <html> element"},
-        {"rule_id": "meta-viewport", "impact": "moderate", "wcag_criterion": "WCAG 1.4.4", "description": "Zooming and scaling must not be disabled", "selector": "meta[name=viewport]", "html_target": "<meta name=\"viewport\" content=\"width=device-width, maximum-scale=1.0, user-scalable=no\">", "recommended_fix": "Remove user-scalable=no and maximum-scale restrictions"},
-        {"rule_id": "heading-order", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Heading levels should increase by one", "selector": "h4.section-title", "html_target": "<h4 class=\"section-title\">Apply Now</h4>", "recommended_fix": "Use correct heading hierarchy (h1 > h2 > h3)"},
-        {"rule_id": "region", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "All page content should be contained by landmarks", "selector": "div.footer-content", "html_target": "<div class=\"footer-content\">© 2026</div>", "recommended_fix": "Wrap in <footer> landmark or add role=\"contentinfo\""},
-        {"rule_id": "document-title", "impact": "moderate", "wcag_criterion": "WCAG 2.4.2", "description": "Documents must have a descriptive title", "selector": "head", "html_target": "<title>Welcome</title>", "recommended_fix": "Use descriptive title: <title>State Services Portal</title>"},
-        {"rule_id": "tabindex", "impact": "minor", "wcag_criterion": "WCAG 2.4.3", "description": "Elements should not have tabindex greater than zero", "selector": "input.form-field", "html_target": "<input class=\"form-field\" tabindex=\"3\">", "recommended_fix": "Change tabindex to 0 or remove it"},
-        {"rule_id": "empty-heading", "impact": "minor", "wcag_criterion": "WCAG 1.3.1", "description": "Headings must not be empty", "selector": "h3.spacer", "html_target": "<h3 class=\"spacer\"></h3>", "recommended_fix": "Remove empty heading or add text content"},
-        {"rule_id": "duplicate-id", "impact": "minor", "wcag_criterion": "WCAG 4.1.1", "description": "ID attribute values must be unique", "selector": "#content", "html_target": "<div id=\"content\">...<div id=\"content\">", "recommended_fix": "Ensure each id is unique on the page"}
+        {
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.1.1",
+          "description": "Images must have alternate text",
+          "selector": "img.banner-logo",
+          "html_target": "<img src=\"/logo.png\" class=\"banner-logo\">",
+          "recommended_fix": "Add alt attribute: alt=\"Portal Logo\""
+        },
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Form elements must have labels",
+          "selector": "input#search-box",
+          "html_target": "<input id=\"search-box\" type=\"text\" placeholder=\"Search\">",
+          "recommended_fix": "Add <label for=\"search-box\">Search services</label>"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.4.3",
+          "description": "Elements must meet minimum color contrast ratio thresholds",
+          "selector": "a.nav-link",
+          "html_target": "<a class=\"nav-link\" style=\"color:#999\">Services</a>",
+          "recommended_fix": "Change text color to meet 4.5:1 contrast ratio"
+        },
+        {
+          "rule_id": "keyboard-trap",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.1.2",
+          "description": "Keyboard focus must not be trapped in any component",
+          "selector": "div.modal-overlay",
+          "html_target": "<div class=\"modal-overlay\" tabindex=\"0\">",
+          "recommended_fix": "Add Escape key handler to close modal and return focus"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.1",
+          "description": "Page must have means to bypass repeated blocks of content",
+          "selector": "body",
+          "html_target": "<body><nav>...</nav><main>...</main></body>",
+          "recommended_fix": "Add skip navigation link: <a href=\"#main\">Skip to content</a>"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.4",
+          "description": "Links must have discernible text",
+          "selector": "a.icon-link",
+          "html_target": "<a class=\"icon-link\" href=\"/apply\"><i class=\"fa-arrow\"></i></a>",
+          "recommended_fix": "Add aria-label or visible text to link"
+        },
+        {
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 4.1.2",
+          "description": "aria-hidden elements must not be focusable",
+          "selector": "button.close-btn[aria-hidden]",
+          "html_target": "<button class=\"close-btn\" aria-hidden=\"true\">X</button>",
+          "recommended_fix": "Remove aria-hidden or add tabindex=\"-1\""
+        },
+        {
+          "rule_id": "focus-order",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Focus order must be meaningful",
+          "selector": "div.form-container",
+          "html_target": "<div class=\"form-container\" tabindex=\"5\">",
+          "recommended_fix": "Remove positive tabindex values; use natural DOM order"
+        },
+        {
+          "rule_id": "html-has-lang",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 3.1.1",
+          "description": "HTML element must have a valid lang attribute",
+          "selector": "html",
+          "html_target": "<html>",
+          "recommended_fix": "Add lang=\"en\" to <html> element"
+        },
+        {
+          "rule_id": "meta-viewport",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.4.4",
+          "description": "Zooming and scaling must not be disabled",
+          "selector": "meta[name=viewport]",
+          "html_target": "<meta name=\"viewport\" content=\"width=device-width, maximum-scale=1.0, user-scalable=no\">",
+          "recommended_fix": "Remove user-scalable=no and maximum-scale restrictions"
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Heading levels should increase by one",
+          "selector": "h4.section-title",
+          "html_target": "<h4 class=\"section-title\">Apply Now</h4>",
+          "recommended_fix": "Use correct heading hierarchy (h1 > h2 > h3)"
+        },
+        {
+          "rule_id": "region",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "All page content should be contained by landmarks",
+          "selector": "div.footer-content",
+          "html_target": "<div class=\"footer-content\">\u00a9 2026</div>",
+          "recommended_fix": "Wrap in <footer> landmark or add role=\"contentinfo\""
+        },
+        {
+          "rule_id": "document-title",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 2.4.2",
+          "description": "Documents must have a descriptive title",
+          "selector": "head",
+          "html_target": "<title>Welcome</title>",
+          "recommended_fix": "Use descriptive title: <title>State Services Portal</title>"
+        },
+        {
+          "rule_id": "tabindex",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Elements should not have tabindex greater than zero",
+          "selector": "input.form-field",
+          "html_target": "<input class=\"form-field\" tabindex=\"3\">",
+          "recommended_fix": "Change tabindex to 0 or remove it"
+        },
+        {
+          "rule_id": "empty-heading",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Headings must not be empty",
+          "selector": "h3.spacer",
+          "html_target": "<h3 class=\"spacer\"></h3>",
+          "recommended_fix": "Remove empty heading or add text content"
+        },
+        {
+          "rule_id": "duplicate-id",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 4.1.1",
+          "description": "ID attribute values must be unique",
+          "selector": "#content",
+          "html_target": "<div id=\"content\">...<div id=\"content\">",
+          "recommended_fix": "Ensure each id is unique on the page"
+        }
       ]
     },
     {
@@ -42,22 +170,150 @@
       "description": "Illustrative sample representing a state road transport bus schedule and seat booking portal.",
       "last_audited": "2026-11-21T11:15:00+05:30",
       "violations": [
-        {"rule_id": "image-alt", "impact": "critical", "wcag_criterion": "WCAG 1.1.1", "description": "Images must have alternate text", "selector": "img.route-map", "html_target": "<img src=\"/route-map.png\" class=\"route-map\">", "recommended_fix": "Add alt=\"Route Map\""},
-        {"rule_id": "label", "impact": "critical", "wcag_criterion": "WCAG 1.3.1", "description": "Form elements must have labels", "selector": "select#from-city", "html_target": "<select id=\"from-city\"><option>Select</option></select>", "recommended_fix": "Add <label for=\"from-city\">From city</label>"},
-        {"rule_id": "color-contrast", "impact": "serious", "wcag_criterion": "WCAG 1.4.3", "description": "Elements must meet minimum color contrast ratio", "selector": "span.fare-display", "html_target": "<span class=\"fare-display\" style=\"color:#aaa\">₹450</span>", "recommended_fix": "Increase text contrast to 4.5:1 ratio"},
-        {"rule_id": "bypass", "impact": "serious", "wcag_criterion": "WCAG 2.4.1", "description": "Page must have means to bypass repeated blocks", "selector": "body", "html_target": "<body><header>...</header>", "recommended_fix": "Add skip navigation link"},
-        {"rule_id": "link-name", "impact": "serious", "wcag_criterion": "WCAG 2.4.4", "description": "Links must have discernible text", "selector": "a.book-btn", "html_target": "<a class=\"book-btn\" href=\"/book\"><img src=\"bus.png\"></a>", "recommended_fix": "Add aria-label=\"Book ticket\""},
-        {"rule_id": "keyboard-nav", "impact": "serious", "wcag_criterion": "WCAG 2.1.1", "description": "All functionality must be operable through keyboard", "selector": "div.seat-selector", "html_target": "<div class=\"seat-selector\" onclick=\"selectSeat()\">", "recommended_fix": "Add keyboard event handlers and role=\"button\""},
-        {"rule_id": "aria-valid-attr", "impact": "serious", "wcag_criterion": "WCAG 4.1.2", "description": "ARIA attributes must be valid", "selector": "div.schedule-panel", "html_target": "<div aria-role=\"table\" class=\"schedule-panel\">", "recommended_fix": "Change aria-role to role=\"table\""},
-        {"rule_id": "focus-visible", "impact": "serious", "wcag_criterion": "WCAG 2.4.7", "description": "Interactive elements must have visible focus indicator", "selector": "button.search-btn", "html_target": "<button class=\"search-btn\" style=\"outline:none\">Search</button>", "recommended_fix": "Remove outline:none or add visible focus style"},
-        {"rule_id": "html-has-lang", "impact": "moderate", "wcag_criterion": "WCAG 3.1.1", "description": "HTML element must have a valid lang attribute", "selector": "html", "html_target": "<html>", "recommended_fix": "Add lang=\"en\""},
-        {"rule_id": "meta-viewport", "impact": "moderate", "wcag_criterion": "WCAG 1.4.4", "description": "Zooming and scaling must not be disabled", "selector": "meta[name=viewport]", "html_target": "<meta name=\"viewport\" content=\"user-scalable=no\">", "recommended_fix": "Remove user-scalable=no"},
-        {"rule_id": "heading-order", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Heading levels should increase by one", "selector": "h3.trip-header", "html_target": "<h3 class=\"trip-header\">Select Trip</h3>", "recommended_fix": "Fix heading hierarchy"},
-        {"rule_id": "region", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Content should be contained by landmarks", "selector": "div.promo-banner", "html_target": "<div class=\"promo-banner\">Special Offer</div>", "recommended_fix": "Wrap in landmark region"},
-        {"rule_id": "table-scope", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Table headers should use scope attribute", "selector": "th.schedule-header", "html_target": "<th class=\"schedule-header\">Departure</th>", "recommended_fix": "Add scope=\"col\" to <th>"},
-        {"rule_id": "tabindex", "impact": "minor", "wcag_criterion": "WCAG 2.4.3", "description": "Elements should not have tabindex > 0", "selector": "input.date-picker", "html_target": "<input class=\"date-picker\" tabindex=\"2\">", "recommended_fix": "Remove positive tabindex"},
-        {"rule_id": "empty-heading", "impact": "minor", "wcag_criterion": "WCAG 1.3.1", "description": "Headings must not be empty", "selector": "h2.separator", "html_target": "<h2 class=\"separator\"></h2>", "recommended_fix": "Remove or add content"},
-        {"rule_id": "duplicate-id", "impact": "minor", "wcag_criterion": "WCAG 4.1.1", "description": "ID values must be unique", "selector": "#bus-list", "html_target": "<div id=\"bus-list\">...<div id=\"bus-list\">", "recommended_fix": "Make IDs unique"}
+        {
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.1.1",
+          "description": "Images must have alternate text",
+          "selector": "img.route-map",
+          "html_target": "<img src=\"/route-map.png\" class=\"route-map\">",
+          "recommended_fix": "Add alt=\"Route Map\""
+        },
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Form elements must have labels",
+          "selector": "select#from-city",
+          "html_target": "<select id=\"from-city\"><option>Select</option></select>",
+          "recommended_fix": "Add <label for=\"from-city\">From city</label>"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3",
+          "description": "Elements must meet minimum color contrast ratio",
+          "selector": "span.fare-display",
+          "html_target": "<span class=\"fare-display\" style=\"color:#aaa\">\u20b9450</span>",
+          "recommended_fix": "Increase text contrast to 4.5:1 ratio"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.1",
+          "description": "Page must have means to bypass repeated blocks",
+          "selector": "body",
+          "html_target": "<body><header>...</header>",
+          "recommended_fix": "Add skip navigation link"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.4",
+          "description": "Links must have discernible text",
+          "selector": "a.book-btn",
+          "html_target": "<a class=\"book-btn\" href=\"/book\"><img src=\"bus.png\"></a>",
+          "recommended_fix": "Add aria-label=\"Book ticket\""
+        },
+        {
+          "rule_id": "keyboard-nav",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.1.1",
+          "description": "All functionality must be operable through keyboard",
+          "selector": "div.seat-selector",
+          "html_target": "<div class=\"seat-selector\" onclick=\"selectSeat()\">",
+          "recommended_fix": "Add keyboard event handlers and role=\"button\""
+        },
+        {
+          "rule_id": "aria-valid-attr",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 4.1.2",
+          "description": "ARIA attributes must be valid",
+          "selector": "div.schedule-panel",
+          "html_target": "<div aria-role=\"table\" class=\"schedule-panel\">",
+          "recommended_fix": "Change aria-role to role=\"table\""
+        },
+        {
+          "rule_id": "focus-visible",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.7",
+          "description": "Interactive elements must have visible focus indicator",
+          "selector": "button.search-btn",
+          "html_target": "<button class=\"search-btn\" style=\"outline:none\">Search</button>",
+          "recommended_fix": "Remove outline:none or add visible focus style"
+        },
+        {
+          "rule_id": "html-has-lang",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 3.1.1",
+          "description": "HTML element must have a valid lang attribute",
+          "selector": "html",
+          "html_target": "<html>",
+          "recommended_fix": "Add lang=\"en\""
+        },
+        {
+          "rule_id": "meta-viewport",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.4.4",
+          "description": "Zooming and scaling must not be disabled",
+          "selector": "meta[name=viewport]",
+          "html_target": "<meta name=\"viewport\" content=\"user-scalable=no\">",
+          "recommended_fix": "Remove user-scalable=no"
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Heading levels should increase by one",
+          "selector": "h3.trip-header",
+          "html_target": "<h3 class=\"trip-header\">Select Trip</h3>",
+          "recommended_fix": "Fix heading hierarchy"
+        },
+        {
+          "rule_id": "region",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Content should be contained by landmarks",
+          "selector": "div.promo-banner",
+          "html_target": "<div class=\"promo-banner\">Special Offer</div>",
+          "recommended_fix": "Wrap in landmark region"
+        },
+        {
+          "rule_id": "table-scope",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Table headers should use scope attribute",
+          "selector": "th.schedule-header",
+          "html_target": "<th class=\"schedule-header\">Departure</th>",
+          "recommended_fix": "Add scope=\"col\" to <th>"
+        },
+        {
+          "rule_id": "tabindex",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Elements should not have tabindex > 0",
+          "selector": "input.date-picker",
+          "html_target": "<input class=\"date-picker\" tabindex=\"2\">",
+          "recommended_fix": "Remove positive tabindex"
+        },
+        {
+          "rule_id": "empty-heading",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Headings must not be empty",
+          "selector": "h2.separator",
+          "html_target": "<h2 class=\"separator\"></h2>",
+          "recommended_fix": "Remove or add content"
+        },
+        {
+          "rule_id": "duplicate-id",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 4.1.1",
+          "description": "ID values must be unique",
+          "selector": "#bus-list",
+          "html_target": "<div id=\"bus-list\">...<div id=\"bus-list\">",
+          "recommended_fix": "Make IDs unique"
+        }
       ]
     },
     {
@@ -70,15 +326,87 @@
       "description": "Illustrative sample representing a central government scholarship management portal.",
       "last_audited": "2026-11-22T14:00:00+05:30",
       "violations": [
-        {"rule_id": "label", "impact": "critical", "wcag_criterion": "WCAG 1.3.1", "description": "Form elements must have labels", "selector": "input#applicant-name", "html_target": "<input id=\"applicant-name\" type=\"text\">", "recommended_fix": "Add <label for=\"applicant-name\">Applicant Name</label>"},
-        {"rule_id": "color-contrast", "impact": "serious", "wcag_criterion": "WCAG 1.4.3", "description": "Elements must meet minimum color contrast", "selector": "p.info-text", "html_target": "<p class=\"info-text\" style=\"color:#bbb\">Important</p>", "recommended_fix": "Increase text contrast ratio to 4.5:1"},
-        {"rule_id": "bypass", "impact": "serious", "wcag_criterion": "WCAG 2.4.1", "description": "Page must have skip navigation", "selector": "body", "html_target": "<body><nav>...</nav>", "recommended_fix": "Add skip link"},
-        {"rule_id": "link-name", "impact": "serious", "wcag_criterion": "WCAG 2.4.4", "description": "Links must have discernible text", "selector": "a.download-link", "html_target": "<a class=\"download-link\" href=\"/doc.pdf\"><i class=\"icon\"></i></a>", "recommended_fix": "Add aria-label=\"Download document\""},
-        {"rule_id": "html-has-lang", "impact": "moderate", "wcag_criterion": "WCAG 3.1.1", "description": "HTML element must have lang attribute", "selector": "html", "html_target": "<html>", "recommended_fix": "Add lang=\"en\""},
-        {"rule_id": "heading-order", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Heading levels should increase by one", "selector": "h4.scheme-name", "html_target": "<h4 class=\"scheme-name\">Pre-Matric</h4>", "recommended_fix": "Fix heading hierarchy"},
-        {"rule_id": "region", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Content should be in landmarks", "selector": "div.sidebar", "html_target": "<div class=\"sidebar\">Quick Links</div>", "recommended_fix": "Add role=\"complementary\" or use <aside>"},
-        {"rule_id": "tabindex", "impact": "minor", "wcag_criterion": "WCAG 2.4.3", "description": "Elements should not have tabindex > 0", "selector": "button.submit", "html_target": "<button class=\"submit\" tabindex=\"5\">Submit</button>", "recommended_fix": "Remove positive tabindex"},
-        {"rule_id": "duplicate-id", "impact": "minor", "wcag_criterion": "WCAG 4.1.1", "description": "ID values must be unique", "selector": "#form-section", "html_target": "<div id=\"form-section\">", "recommended_fix": "Make IDs unique"}
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Form elements must have labels",
+          "selector": "input#applicant-name",
+          "html_target": "<input id=\"applicant-name\" type=\"text\">",
+          "recommended_fix": "Add <label for=\"applicant-name\">Applicant Name</label>"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3",
+          "description": "Elements must meet minimum color contrast",
+          "selector": "p.info-text",
+          "html_target": "<p class=\"info-text\" style=\"color:#bbb\">Important</p>",
+          "recommended_fix": "Increase text contrast ratio to 4.5:1"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.1",
+          "description": "Page must have skip navigation",
+          "selector": "body",
+          "html_target": "<body><nav>...</nav>",
+          "recommended_fix": "Add skip link"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.4",
+          "description": "Links must have discernible text",
+          "selector": "a.download-link",
+          "html_target": "<a class=\"download-link\" href=\"/doc.pdf\"><i class=\"icon\"></i></a>",
+          "recommended_fix": "Add aria-label=\"Download document\""
+        },
+        {
+          "rule_id": "html-has-lang",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 3.1.1",
+          "description": "HTML element must have lang attribute",
+          "selector": "html",
+          "html_target": "<html>",
+          "recommended_fix": "Add lang=\"en\""
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Heading levels should increase by one",
+          "selector": "h4.scheme-name",
+          "html_target": "<h4 class=\"scheme-name\">Pre-Matric</h4>",
+          "recommended_fix": "Fix heading hierarchy"
+        },
+        {
+          "rule_id": "region",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Content should be in landmarks",
+          "selector": "div.sidebar",
+          "html_target": "<div class=\"sidebar\">Quick Links</div>",
+          "recommended_fix": "Add role=\"complementary\" or use <aside>"
+        },
+        {
+          "rule_id": "tabindex",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Elements should not have tabindex > 0",
+          "selector": "button.submit",
+          "html_target": "<button class=\"submit\" tabindex=\"5\">Submit</button>",
+          "recommended_fix": "Remove positive tabindex"
+        },
+        {
+          "rule_id": "duplicate-id",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 4.1.1",
+          "description": "ID values must be unique",
+          "selector": "#form-section",
+          "html_target": "<div id=\"form-section\">",
+          "recommended_fix": "Make IDs unique"
+        }
       ]
     },
     {
@@ -91,17 +419,105 @@
       "description": "Illustrative sample representing a revenue department portal for land record inspection and mutation status.",
       "last_audited": "2026-11-23T16:10:00+05:30",
       "violations": [
-        {"rule_id": "image-alt", "impact": "critical", "wcag_criterion": "WCAG 1.1.1", "description": "Images must have alternate text", "selector": "img.map-preview", "html_target": "<img src=\"/map.png\" class=\"map-preview\">", "recommended_fix": "Add alt=\"Land record map preview\""},
-        {"rule_id": "label", "impact": "critical", "wcag_criterion": "WCAG 1.3.1", "description": "Form elements must have labels", "selector": "select#district", "html_target": "<select id=\"district\"><option>Choose</option></select>", "recommended_fix": "Add <label for=\"district\">District</label>"},
-        {"rule_id": "color-contrast", "impact": "serious", "wcag_criterion": "WCAG 1.4.3", "description": "Elements must meet contrast ratio", "selector": "td.record-data", "html_target": "<td class=\"record-data\" style=\"color:#bbb\">Survey No</td>", "recommended_fix": "Increase text contrast"},
-        {"rule_id": "bypass", "impact": "serious", "wcag_criterion": "WCAG 2.4.1", "description": "Page must have skip navigation", "selector": "body", "html_target": "<body><table>...</table>", "recommended_fix": "Add skip link"},
-        {"rule_id": "keyboard-nav", "impact": "serious", "wcag_criterion": "WCAG 2.1.1", "description": "All functionality must be keyboard operable", "selector": "div.map-container", "html_target": "<div class=\"map-container\" onclick=\"zoomMap()\">", "recommended_fix": "Add keyboard handlers"},
-        {"rule_id": "focus-visible", "impact": "serious", "wcag_criterion": "WCAG 2.4.7", "description": "Must have visible focus indicator", "selector": "button.search", "html_target": "<button class=\"search\" style=\"outline:0\">Search</button>", "recommended_fix": "Add visible focus style"},
-        {"rule_id": "html-has-lang", "impact": "moderate", "wcag_criterion": "WCAG 3.1.1", "description": "HTML must have lang attribute", "selector": "html", "html_target": "<html>", "recommended_fix": "Add lang=\"en\""},
-        {"rule_id": "heading-order", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Heading levels should increase by one", "selector": "h4.rtc-label", "html_target": "<h4>RTC Details</h4>", "recommended_fix": "Fix heading hierarchy"},
-        {"rule_id": "region", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Content should be in landmarks", "selector": "div.rtc-output", "html_target": "<div class=\"rtc-output\">Records</div>", "recommended_fix": "Add landmark role"},
-        {"rule_id": "tabindex", "impact": "minor", "wcag_criterion": "WCAG 2.4.3", "description": "Elements should not have tabindex > 0", "selector": "select.village", "html_target": "<select class=\"village\" tabindex=\"3\">", "recommended_fix": "Remove positive tabindex"},
-        {"rule_id": "duplicate-id", "impact": "minor", "wcag_criterion": "WCAG 4.1.1", "description": "ID values must be unique", "selector": "#search-form", "html_target": "<form id=\"search-form\">", "recommended_fix": "Make IDs unique"}
+        {
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.1.1",
+          "description": "Images must have alternate text",
+          "selector": "img.map-preview",
+          "html_target": "<img src=\"/map.png\" class=\"map-preview\">",
+          "recommended_fix": "Add alt=\"Land record map preview\""
+        },
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Form elements must have labels",
+          "selector": "select#district",
+          "html_target": "<select id=\"district\"><option>Choose</option></select>",
+          "recommended_fix": "Add <label for=\"district\">District</label>"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3",
+          "description": "Elements must meet contrast ratio",
+          "selector": "td.record-data",
+          "html_target": "<td class=\"record-data\" style=\"color:#bbb\">Survey No</td>",
+          "recommended_fix": "Increase text contrast"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.1",
+          "description": "Page must have skip navigation",
+          "selector": "body",
+          "html_target": "<body><table>...</table>",
+          "recommended_fix": "Add skip link"
+        },
+        {
+          "rule_id": "keyboard-nav",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.1.1",
+          "description": "All functionality must be keyboard operable",
+          "selector": "div.map-container",
+          "html_target": "<div class=\"map-container\" onclick=\"zoomMap()\">",
+          "recommended_fix": "Add keyboard handlers"
+        },
+        {
+          "rule_id": "focus-visible",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.7",
+          "description": "Must have visible focus indicator",
+          "selector": "button.search",
+          "html_target": "<button class=\"search\" style=\"outline:0\">Search</button>",
+          "recommended_fix": "Add visible focus style"
+        },
+        {
+          "rule_id": "html-has-lang",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 3.1.1",
+          "description": "HTML must have lang attribute",
+          "selector": "html",
+          "html_target": "<html>",
+          "recommended_fix": "Add lang=\"en\""
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Heading levels should increase by one",
+          "selector": "h4.rtc-label",
+          "html_target": "<h4>RTC Details</h4>",
+          "recommended_fix": "Fix heading hierarchy"
+        },
+        {
+          "rule_id": "region",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Content should be in landmarks",
+          "selector": "div.rtc-output",
+          "html_target": "<div class=\"rtc-output\">Records</div>",
+          "recommended_fix": "Add landmark role"
+        },
+        {
+          "rule_id": "tabindex",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Elements should not have tabindex > 0",
+          "selector": "select.village",
+          "html_target": "<select class=\"village\" tabindex=\"3\">",
+          "recommended_fix": "Remove positive tabindex"
+        },
+        {
+          "rule_id": "duplicate-id",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 4.1.1",
+          "description": "ID values must be unique",
+          "selector": "#search-form",
+          "html_target": "<form id=\"search-form\">",
+          "recommended_fix": "Make IDs unique"
+        }
       ]
     },
     {
@@ -114,15 +530,87 @@
       "description": "Illustrative sample representing a DBT welfare portal providing monthly financial assistance to eligible citizens.",
       "last_audited": "2026-11-24T10:15:00+05:30",
       "violations": [
-        {"rule_id": "label", "impact": "critical", "wcag_criterion": "WCAG 1.3.1", "description": "Form elements must have labels", "selector": "input#aadhaar-no", "html_target": "<input id=\"aadhaar-no\" type=\"text\" placeholder=\"ID Number\">", "recommended_fix": "Add <label for=\"aadhaar-no\">ID Number</label>"},
-        {"rule_id": "color-contrast", "impact": "serious", "wcag_criterion": "WCAG 1.4.3", "description": "Elements must meet contrast ratio", "selector": "span.status-text", "html_target": "<span class=\"status-text\" style=\"color:#ccc\">Pending</span>", "recommended_fix": "Increase contrast"},
-        {"rule_id": "bypass", "impact": "serious", "wcag_criterion": "WCAG 2.4.1", "description": "Page must have skip navigation", "selector": "body", "html_target": "<body><nav>...</nav>", "recommended_fix": "Add skip link"},
-        {"rule_id": "keyboard-nav", "impact": "serious", "wcag_criterion": "WCAG 2.1.1", "description": "All functionality must be keyboard operable", "selector": "div.captcha-refresh", "html_target": "<div onclick=\"refreshCaptcha()\">↻</div>", "recommended_fix": "Use <button> element"},
-        {"rule_id": "html-has-lang", "impact": "moderate", "wcag_criterion": "WCAG 3.1.1", "description": "HTML must have lang attribute", "selector": "html", "html_target": "<html>", "recommended_fix": "Add lang=\"en\""},
-        {"rule_id": "heading-order", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Heading levels should increase by one", "selector": "h3.form-title", "html_target": "<h3>Application Form</h3>", "recommended_fix": "Fix heading order"},
-        {"rule_id": "region", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Content should be in landmarks", "selector": "div.footer-links", "html_target": "<div class=\"footer-links\">Help</div>", "recommended_fix": "Wrap in <footer>"},
-        {"rule_id": "tabindex", "impact": "minor", "wcag_criterion": "WCAG 2.4.3", "description": "Elements should not have tabindex > 0", "selector": "input.captcha", "html_target": "<input class=\"captcha\" tabindex=\"4\">", "recommended_fix": "Remove positive tabindex"},
-        {"rule_id": "duplicate-id", "impact": "minor", "wcag_criterion": "WCAG 4.1.1", "description": "ID values must be unique", "selector": "#error-msg", "html_target": "<span id=\"error-msg\">", "recommended_fix": "Make IDs unique"}
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Form elements must have labels",
+          "selector": "input#aadhaar-no",
+          "html_target": "<input id=\"aadhaar-no\" type=\"text\" placeholder=\"ID Number\">",
+          "recommended_fix": "Add <label for=\"aadhaar-no\">ID Number</label>"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3",
+          "description": "Elements must meet contrast ratio",
+          "selector": "span.status-text",
+          "html_target": "<span class=\"status-text\" style=\"color:#ccc\">Pending</span>",
+          "recommended_fix": "Increase contrast"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.1",
+          "description": "Page must have skip navigation",
+          "selector": "body",
+          "html_target": "<body><nav>...</nav>",
+          "recommended_fix": "Add skip link"
+        },
+        {
+          "rule_id": "keyboard-nav",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.1.1",
+          "description": "All functionality must be keyboard operable",
+          "selector": "div.captcha-refresh",
+          "html_target": "<div onclick=\"refreshCaptcha()\">\u21bb</div>",
+          "recommended_fix": "Use <button> element"
+        },
+        {
+          "rule_id": "html-has-lang",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 3.1.1",
+          "description": "HTML must have lang attribute",
+          "selector": "html",
+          "html_target": "<html>",
+          "recommended_fix": "Add lang=\"en\""
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Heading levels should increase by one",
+          "selector": "h3.form-title",
+          "html_target": "<h3>Application Form</h3>",
+          "recommended_fix": "Fix heading order"
+        },
+        {
+          "rule_id": "region",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Content should be in landmarks",
+          "selector": "div.footer-links",
+          "html_target": "<div class=\"footer-links\">Help</div>",
+          "recommended_fix": "Wrap in <footer>"
+        },
+        {
+          "rule_id": "tabindex",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Elements should not have tabindex > 0",
+          "selector": "input.captcha",
+          "html_target": "<input class=\"captcha\" tabindex=\"4\">",
+          "recommended_fix": "Remove positive tabindex"
+        },
+        {
+          "rule_id": "duplicate-id",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 4.1.1",
+          "description": "ID values must be unique",
+          "selector": "#error-msg",
+          "html_target": "<span id=\"error-msg\">",
+          "recommended_fix": "Make IDs unique"
+        }
       ]
     },
     {
@@ -135,13 +623,69 @@
       "description": "Illustrative sample representing a district administration portal with tenders, gazettes, and public grievance links.",
       "last_audited": "2026-11-24T13:40:00+05:30",
       "violations": [
-        {"rule_id": "color-contrast", "impact": "serious", "wcag_criterion": "WCAG 1.4.3", "description": "Elements must meet contrast ratio", "selector": "a.sidebar-link", "html_target": "<a class=\"sidebar-link\" style=\"color:#aaa\">Tenders</a>", "recommended_fix": "Increase text contrast"},
-        {"rule_id": "bypass", "impact": "serious", "wcag_criterion": "WCAG 2.4.1", "description": "Page must have skip navigation", "selector": "body", "html_target": "<body><header>...</header>", "recommended_fix": "Add skip link"},
-        {"rule_id": "link-name", "impact": "serious", "wcag_criterion": "WCAG 2.4.4", "description": "Links must have discernible text", "selector": "a.pdf-icon", "html_target": "<a href=\"/gazette.pdf\"><img src=\"pdf.gif\"></a>", "recommended_fix": "Add alt text or aria-label"},
-        {"rule_id": "html-has-lang", "impact": "moderate", "wcag_criterion": "WCAG 3.1.1", "description": "HTML must have lang attribute", "selector": "html", "html_target": "<html>", "recommended_fix": "Add lang=\"en\""},
-        {"rule_id": "heading-order", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Heading levels should increase by one", "selector": "h4.dept-name", "html_target": "<h4>Revenue</h4>", "recommended_fix": "Fix heading hierarchy"},
-        {"rule_id": "tabindex", "impact": "minor", "wcag_criterion": "WCAG 2.4.3", "description": "Elements should not have tabindex > 0", "selector": "a.grievance-link", "html_target": "<a tabindex=\"3\" href=\"/grievance\">Grievance</a>", "recommended_fix": "Remove positive tabindex"},
-        {"rule_id": "duplicate-id", "impact": "minor", "wcag_criterion": "WCAG 4.1.1", "description": "ID values must be unique", "selector": "#dept-list", "html_target": "<div id=\"dept-list\">", "recommended_fix": "Make IDs unique"}
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3",
+          "description": "Elements must meet contrast ratio",
+          "selector": "a.sidebar-link",
+          "html_target": "<a class=\"sidebar-link\" style=\"color:#aaa\">Tenders</a>",
+          "recommended_fix": "Increase text contrast"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.1",
+          "description": "Page must have skip navigation",
+          "selector": "body",
+          "html_target": "<body><header>...</header>",
+          "recommended_fix": "Add skip link"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.4",
+          "description": "Links must have discernible text",
+          "selector": "a.pdf-icon",
+          "html_target": "<a href=\"/gazette.pdf\"><img src=\"pdf.gif\"></a>",
+          "recommended_fix": "Add alt text or aria-label"
+        },
+        {
+          "rule_id": "html-has-lang",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 3.1.1",
+          "description": "HTML must have lang attribute",
+          "selector": "html",
+          "html_target": "<html>",
+          "recommended_fix": "Add lang=\"en\""
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Heading levels should increase by one",
+          "selector": "h4.dept-name",
+          "html_target": "<h4>Revenue</h4>",
+          "recommended_fix": "Fix heading hierarchy"
+        },
+        {
+          "rule_id": "tabindex",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Elements should not have tabindex > 0",
+          "selector": "a.grievance-link",
+          "html_target": "<a tabindex=\"3\" href=\"/grievance\">Grievance</a>",
+          "recommended_fix": "Remove positive tabindex"
+        },
+        {
+          "rule_id": "duplicate-id",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 4.1.1",
+          "description": "ID values must be unique",
+          "selector": "#dept-list",
+          "html_target": "<div id=\"dept-list\">",
+          "recommended_fix": "Make IDs unique"
+        }
       ]
     },
     {
@@ -154,57 +698,432 @@
       "description": "Illustrative sample representing a citizen portal for caste certificates, income certificates, and resident affidavits.",
       "last_audited": "2026-11-24T15:20:00+05:30",
       "violations": [
-        {"rule_id": "image-alt", "impact": "critical", "wcag_criterion": "WCAG 1.1.1", "description": "Images must have alternate text", "selector": "img.header-logo", "html_target": "<img src=\"/portal-logo.png\">", "recommended_fix": "Add alt=\"Certificate Portal Logo\""},
-        {"rule_id": "label", "impact": "critical", "wcag_criterion": "WCAG 1.3.1", "description": "Form elements must have labels", "selector": "input#application-no", "html_target": "<input id=\"application-no\" type=\"text\">", "recommended_fix": "Add <label for=\"application-no\">Application Number</label>"},
-        {"rule_id": "color-contrast", "impact": "critical", "wcag_criterion": "WCAG 1.4.3", "description": "Elements must meet contrast ratio", "selector": "span.help-text", "html_target": "<span class=\"help-text\" style=\"color:#bbb\">Enter number</span>", "recommended_fix": "Increase contrast to 4.5:1"},
-        {"rule_id": "keyboard-nav", "impact": "serious", "wcag_criterion": "WCAG 2.1.1", "description": "All functionality must be keyboard operable", "selector": "div.captcha-box", "html_target": "<div class=\"captcha-box\" onclick=\"refresh()\">", "recommended_fix": "Use <button> element"},
-        {"rule_id": "bypass", "impact": "serious", "wcag_criterion": "WCAG 2.4.1", "description": "Page must have skip navigation", "selector": "body", "html_target": "<body><table>...</table>", "recommended_fix": "Add skip link"},
-        {"rule_id": "link-name", "impact": "serious", "wcag_criterion": "WCAG 2.4.4", "description": "Links must have discernible text", "selector": "a.track-link", "html_target": "<a href=\"/track\"><i class=\"icon-track\"></i></a>", "recommended_fix": "Add aria-label=\"Track application\""},
-        {"rule_id": "aria-hidden-focus", "impact": "serious", "wcag_criterion": "WCAG 4.1.2", "description": "aria-hidden must not be focusable", "selector": "button.old-nav[aria-hidden]", "html_target": "<button aria-hidden=\"true\">Old Nav</button>", "recommended_fix": "Remove aria-hidden or tabindex=\"-1\""},
-        {"rule_id": "focus-visible", "impact": "serious", "wcag_criterion": "WCAG 2.4.7", "description": "Must have visible focus indicator", "selector": "input.cert-type", "html_target": "<input class=\"cert-type\" style=\"outline:none\">", "recommended_fix": "Add visible focus styles"},
-        {"rule_id": "html-has-lang", "impact": "moderate", "wcag_criterion": "WCAG 3.1.1", "description": "HTML must have lang attribute", "selector": "html", "html_target": "<html>", "recommended_fix": "Add lang=\"en\""},
-        {"rule_id": "meta-viewport", "impact": "moderate", "wcag_criterion": "WCAG 1.4.4", "description": "Zooming must not be disabled", "selector": "meta[name=viewport]", "html_target": "<meta name=\"viewport\" content=\"user-scalable=no\">", "recommended_fix": "Allow user scaling"},
-        {"rule_id": "heading-order", "impact": "moderate", "wcag_criterion": "WCAG 1.3.1", "description": "Heading levels should increase by one", "selector": "h5.cert-label", "html_target": "<h5>Caste Certificate</h5>", "recommended_fix": "Fix heading hierarchy"},
-        {"rule_id": "tabindex", "impact": "minor", "wcag_criterion": "WCAG 2.4.3", "description": "Elements should not have tabindex > 0", "selector": "input.otp", "html_target": "<input class=\"otp\" tabindex=\"5\">", "recommended_fix": "Remove positive tabindex"},
-        {"rule_id": "duplicate-id", "impact": "minor", "wcag_criterion": "WCAG 4.1.1", "description": "ID values must be unique", "selector": "#cert-form", "html_target": "<form id=\"cert-form\">", "recommended_fix": "Make IDs unique"}
+        {
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.1.1",
+          "description": "Images must have alternate text",
+          "selector": "img.header-logo",
+          "html_target": "<img src=\"/portal-logo.png\">",
+          "recommended_fix": "Add alt=\"Certificate Portal Logo\""
+        },
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Form elements must have labels",
+          "selector": "input#application-no",
+          "html_target": "<input id=\"application-no\" type=\"text\">",
+          "recommended_fix": "Add <label for=\"application-no\">Application Number</label>"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.4.3",
+          "description": "Elements must meet contrast ratio",
+          "selector": "span.help-text",
+          "html_target": "<span class=\"help-text\" style=\"color:#bbb\">Enter number</span>",
+          "recommended_fix": "Increase contrast to 4.5:1"
+        },
+        {
+          "rule_id": "keyboard-nav",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.1.1",
+          "description": "All functionality must be keyboard operable",
+          "selector": "div.captcha-box",
+          "html_target": "<div class=\"captcha-box\" onclick=\"refresh()\">",
+          "recommended_fix": "Use <button> element"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.1",
+          "description": "Page must have skip navigation",
+          "selector": "body",
+          "html_target": "<body><table>...</table>",
+          "recommended_fix": "Add skip link"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.4",
+          "description": "Links must have discernible text",
+          "selector": "a.track-link",
+          "html_target": "<a href=\"/track\"><i class=\"icon-track\"></i></a>",
+          "recommended_fix": "Add aria-label=\"Track application\""
+        },
+        {
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 4.1.2",
+          "description": "aria-hidden must not be focusable",
+          "selector": "button.old-nav[aria-hidden]",
+          "html_target": "<button aria-hidden=\"true\">Old Nav</button>",
+          "recommended_fix": "Remove aria-hidden or tabindex=\"-1\""
+        },
+        {
+          "rule_id": "focus-visible",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 2.4.7",
+          "description": "Must have visible focus indicator",
+          "selector": "input.cert-type",
+          "html_target": "<input class=\"cert-type\" style=\"outline:none\">",
+          "recommended_fix": "Add visible focus styles"
+        },
+        {
+          "rule_id": "html-has-lang",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 3.1.1",
+          "description": "HTML must have lang attribute",
+          "selector": "html",
+          "html_target": "<html>",
+          "recommended_fix": "Add lang=\"en\""
+        },
+        {
+          "rule_id": "meta-viewport",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.4.4",
+          "description": "Zooming must not be disabled",
+          "selector": "meta[name=viewport]",
+          "html_target": "<meta name=\"viewport\" content=\"user-scalable=no\">",
+          "recommended_fix": "Allow user scaling"
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1",
+          "description": "Heading levels should increase by one",
+          "selector": "h5.cert-label",
+          "html_target": "<h5>Caste Certificate</h5>",
+          "recommended_fix": "Fix heading hierarchy"
+        },
+        {
+          "rule_id": "tabindex",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.3",
+          "description": "Elements should not have tabindex > 0",
+          "selector": "input.otp",
+          "html_target": "<input class=\"otp\" tabindex=\"5\">",
+          "recommended_fix": "Remove positive tabindex"
+        },
+        {
+          "rule_id": "duplicate-id",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 4.1.1",
+          "description": "ID values must be unique",
+          "selector": "#cert-form",
+          "html_target": "<form id=\"cert-form\">",
+          "recommended_fix": "Make IDs unique"
+        }
+      ]
+    },
+    {
+      "id": "portal-08",
+      "name": "Sample Public Healthcare & Ayushman Portal",
+      "display_name": "Sample Public Healthcare & Ayushman Portal",
+      "url": "https://example.com/healthcare-ayushman",
+      "sector": "Public Health & Medical Services",
+      "tag": "DEMO_DATA",
+      "description": "Representative sample of state health assurance, hospital bed availability, and health card portal.",
+      "score": null,
+      "status": "Partially Accessible",
+      "critical_violations": 2,
+      "serious_violations": 3,
+      "moderate_violations": 2,
+      "minor_violations": 1,
+      "last_audited": "2026-11-20T10:00:00+05:30",
+      "audit_id": "audit-portal-08",
+      "violations": [
+        {
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.1.1 Non-text Content (Level A)",
+          "description": "Hospital emergency emblem image has no alt attribute.",
+          "selector": "header.health-header img.emblem-health",
+          "html_target": "<img class=\"emblem-health\" src=\"/static/health-seal.png\">",
+          "recommended_fix": "<img class=\"emblem-health\" src=\"/static/health-seal.png\" alt=\"[describe this image]\">"
+        },
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1 Info and Relationships (Level A)",
+          "description": "Health ID ABHA number input field missing accessible label.",
+          "selector": "form#abha-login input#abha-id",
+          "html_target": "<input type=\"text\" id=\"abha-id\" placeholder=\"Enter 14-digit ABHA number\">",
+          "recommended_fix": "<label for=\"abha-id\">ABHA Health ID Number</label><input type=\"text\" id=\"abha-id\" placeholder=\"Enter 14-digit ABHA number\">"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3 Contrast (Minimum) (Level AA)",
+          "description": "Ambulance dispatch hotline link text has insufficient contrast.",
+          "selector": "div.emergency-hotline a.call-108",
+          "html_target": "<a class=\"call-108\" style=\"color: #94a3b8; background-color: #f8fafc;\">Call 108 Emergency</a>",
+          "recommended_fix": "<a class=\"call-108\" style=\"color: #1e3a8a; background-color: #f8fafc;\">Call 108 Emergency</a>"
+        },
+        {
+          "rule_id": "button-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 4.1.2 Name, Role, Value (Level A)",
+          "description": "OPD token booking submit button lacks accessible name.",
+          "selector": "button#btn-book-opd",
+          "html_target": "<button id=\"btn-book-opd\" class=\"btn-health\"><i class=\"icon-calendar\"></i></button>",
+          "recommended_fix": "<button id=\"btn-book-opd\" class=\"btn-health\" aria-label=\"[enter button label]\"><i class=\"icon-calendar\"></i></button>"
+        },
+        {
+          "rule_id": "aria-required-children",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.3.1 Info and Relationships (Level A)",
+          "description": "Speciality clinic department tablist missing required tab children roles.",
+          "selector": "div#dept-tabs[role=\"tablist\"]",
+          "html_target": "<div id=\"dept-tabs\" role=\"tablist\"><span class=\"tab-opt\">Cardiology</span><span class=\"tab-opt\">Neurology</span></div>",
+          "recommended_fix": "<div id=\"dept-tabs\" role=\"tablist\"><button role=\"tab\" class=\"tab-opt\">Cardiology</button><button role=\"tab\" class=\"tab-opt\">Neurology</button></div>"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 4.1.2 Name, Role, Value (Level A)",
+          "description": "Free medicine list PDF download anchor link is empty.",
+          "selector": "a.pdf-link-medicine",
+          "html_target": "<a class=\"pdf-link-medicine\" href=\"/docs/essential-medicines.pdf\"><i class=\"icon-download\"></i></a>",
+          "recommended_fix": "<a class=\"pdf-link-medicine\" href=\"/docs/essential-medicines.pdf\" aria-label=\"[enter link text]\"><i class=\"icon-download\"></i></a>"
+        },
+        {
+          "rule_id": "heading-order",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 1.3.1 Info and Relationships (Level A)",
+          "description": "Heading levels skip from h1 directly to h4 in Bed Availability status widget.",
+          "selector": "div.bed-status h4",
+          "html_target": "<h4 class=\"bed-heading\">ICU Bed Availability</h4>",
+          "recommended_fix": "<h2 class=\"bed-heading\">ICU Bed Availability</h2>"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.1 Bypass Blocks (Level A)",
+          "description": "Page does not provide a skip navigation link to hospital department listings.",
+          "selector": "body.health-theme",
+          "html_target": "<body class=\"health-theme\"><header class=\"hospital-nav\">Hospital Header</header>",
+          "recommended_fix": "<body class=\"health-theme\"><a href=\"#main-health\" class=\"skip-link\">Skip to hospital services</a><header class=\"hospital-nav\">Hospital Header</header>"
+        }
+      ]
+    },
+    {
+      "id": "portal-09",
+      "name": "Sample Electricity & Utility Billing Portal",
+      "display_name": "Sample Electricity & Utility Billing Portal",
+      "url": "https://example.com/utility-billing",
+      "sector": "Public Utilities & Energy",
+      "tag": "DEMO_DATA",
+      "description": "Representative sample of state electricity distribution (ESCOM) bill payment and consumer grievance portal.",
+      "score": null,
+      "status": "Partially Accessible",
+      "critical_violations": 2,
+      "serious_violations": 2,
+      "moderate_violations": 2,
+      "minor_violations": 1,
+      "last_audited": "2026-11-20T10:00:00+05:30",
+      "audit_id": "audit-portal-09",
+      "violations": [
+        {
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.1.1 Non-text Content (Level A)",
+          "description": "Electricity company energy conservation banner missing alternate text.",
+          "selector": "div.banner-energy img#conserve-banner",
+          "html_target": "<img id=\"conserve-banner\" src=\"/img/energy-efficiency.png\">",
+          "recommended_fix": "<img id=\"conserve-banner\" src=\"/img/energy-efficiency.png\" alt=\"[describe this image]\">"
+        },
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1 Info and Relationships (Level A)",
+          "description": "Electricity consumer Account ID (RR Number) input has no associated label.",
+          "selector": "input#consumer-rr-no",
+          "html_target": "<input type=\"text\" id=\"consumer-rr-no\" placeholder=\"Enter 10-digit RR Number\">",
+          "recommended_fix": "<label for=\"consumer-rr-no\">Consumer RR Number</label><input type=\"text\" id=\"consumer-rr-no\" placeholder=\"Enter 10-digit RR Number\">"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3 Contrast (Minimum) (Level AA)",
+          "description": "Bill due date reminder alert text has low contrast ratio.",
+          "selector": "span.due-date-alert",
+          "html_target": "<span class=\"due-date-alert\" style=\"color: #fb923c; background-color: #fff7ed;\">Due in 3 days</span>",
+          "recommended_fix": "<span class=\"due-date-alert\" style=\"color: #c2410c; background-color: #fff7ed;\">Due in 3 days</span>"
+        },
+        {
+          "rule_id": "button-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 4.1.2 Name, Role, Value (Level A)",
+          "description": "Instant bill pay icon button has no accessible name for screen readers.",
+          "selector": "button.quick-pay-icon",
+          "html_target": "<button class=\"quick-pay-icon\"><svg class=\"svg-wallet\"></svg></button>",
+          "recommended_fix": "<button class=\"quick-pay-icon\" aria-label=\"[enter button label]\"><svg class=\"svg-wallet\"></svg></button>"
+        },
+        {
+          "rule_id": "focus-order-semantics",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 2.4.3 Focus Order (Level A)",
+          "description": "Tariff calculator modal dialog does not trap keyboard focus when active.",
+          "selector": "dialog#tariff-calc-modal",
+          "html_target": "<div id=\"tariff-calc-modal\" class=\"custom-modal\"><h3>Tariff Estimator</h3></div>",
+          "recommended_fix": "<dialog id=\"tariff-calc-modal\" aria-modal=\"true\" aria-labelledby=\"tariff-title\"><h3 id=\"tariff-title\">Tariff Estimator</h3></dialog>"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 4.1.2 Name, Role, Value (Level A)",
+          "description": "Past tariff rate sheet PDF download anchor has no discernible text.",
+          "selector": "a.tariff-download-link",
+          "html_target": "<a class=\"tariff-download-link\" href=\"/files/tariff-schedule-2026.pdf\"><span class=\"icon-pdf\"></span></a>",
+          "recommended_fix": "<a class=\"tariff-download-link\" href=\"/files/tariff-schedule-2026.pdf\" aria-label=\"[enter link text]\"><span class=\"icon-pdf\"></span></a>"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.1 Bypass Blocks (Level A)",
+          "description": "Consumer portal lacks skip to bill payment content anchor.",
+          "selector": "body.escom-portal",
+          "html_target": "<body class=\"escom-portal\"><div class=\"top-bar-marquee\">Grid load normal</div>",
+          "recommended_fix": "<body class=\"escom-portal\"><a href=\"#main-utility\" class=\"skip-link\">Skip to billing</a><div class=\"top-bar-marquee\">Grid load normal</div>"
+        }
+      ]
+    },
+    {
+      "id": "portal-10",
+      "name": "Sample Public Grievance Redressal (IPGRS) Portal",
+      "display_name": "Sample Public Grievance Redressal (IPGRS) Portal",
+      "url": "https://example.com/grievance-redressal",
+      "sector": "Public Grievance & Citizen Rights",
+      "tag": "DEMO_DATA",
+      "description": "Representative sample of state integrated public grievance filing, tracking, and appellate authority portal.",
+      "score": null,
+      "status": "Partially Accessible",
+      "critical_violations": 2,
+      "serious_violations": 2,
+      "moderate_violations": 2,
+      "minor_violations": 1,
+      "last_audited": "2026-11-20T10:00:00+05:30",
+      "audit_id": "audit-portal-10",
+      "violations": [
+        {
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.1.1 Non-text Content (Level A)",
+          "description": "Ombudsman commission emblem missing alternate text.",
+          "selector": "div.ombudsman-emblem img.seal-pic",
+          "html_target": "<img class=\"seal-pic\" src=\"/assets/grievance-seal.png\">",
+          "recommended_fix": "<img class=\"seal-pic\" src=\"/assets/grievance-seal.png\" alt=\"[describe this image]\">"
+        },
+        {
+          "rule_id": "label",
+          "impact": "critical",
+          "wcag_criterion": "WCAG 1.3.1 Info and Relationships (Level A)",
+          "description": "Grievance complaint token tracking number input missing accessible label.",
+          "selector": "input#grievance-ack-no",
+          "html_target": "<input type=\"text\" id=\"grievance-ack-no\" placeholder=\"Enter grievance acknowledgment token\">",
+          "recommended_fix": "<label for=\"grievance-ack-no\">Grievance Acknowledgment Number</label><input type=\"text\" id=\"grievance-ack-no\" placeholder=\"Enter grievance acknowledgment token\">"
+        },
+        {
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 1.4.3 Contrast (Minimum) (Level AA)",
+          "description": "Pending escalation level indicator badge has low color contrast.",
+          "selector": "span.badge-escalation-stage",
+          "html_target": "<span class=\"badge-escalation-stage\" style=\"color: #a8a29e; background-color: #fafaf9;\">Stage 2: District Officer Review</span>",
+          "recommended_fix": "<span class=\"badge-escalation-stage\" style=\"color: #44403c; background-color: #fafaf9;\">Stage 2: District Officer Review</span>"
+        },
+        {
+          "rule_id": "button-name",
+          "impact": "serious",
+          "wcag_criterion": "WCAG 4.1.2 Name, Role, Value (Level A)",
+          "description": "Citizen evidence audio recording upload button has no accessible name.",
+          "selector": "button.audio-upload-btn",
+          "html_target": "<button class=\"audio-upload-btn\"><span class=\"mic-icon-svg\"></span></button>",
+          "recommended_fix": "<button class=\"audio-upload-btn\" aria-label=\"[enter button label]\"><span class=\"mic-icon-svg\"></span></button>"
+        },
+        {
+          "rule_id": "aria-allowed-role",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 4.1.2 Name, Role, Value (Level A)",
+          "description": "Grievance progress timeline steps container has non-standard ARIA role attribute.",
+          "selector": "div.timeline-stepper",
+          "html_target": "<div class=\"timeline-stepper\" role=\"stepper-indicator\"><div>Registered</div></div>",
+          "recommended_fix": "<ol class=\"timeline-stepper\" aria-label=\"Grievance resolution stages\"><li>Registered</li></ol>"
+        },
+        {
+          "rule_id": "link-name",
+          "impact": "moderate",
+          "wcag_criterion": "WCAG 4.1.2 Name, Role, Value (Level A)",
+          "description": "Citizen Charter rights pamphlet PDF link contains only an icon.",
+          "selector": "a.charter-pdf-anchor",
+          "html_target": "<a class=\"charter-pdf-anchor\" href=\"/charter/citizens-rights.pdf\"><i class=\"icon-file-pdf\"></i></a>",
+          "recommended_fix": "<a class=\"charter-pdf-anchor\" href=\"/charter/citizens-rights.pdf\" aria-label=\"[enter link text]\"><i class=\"icon-file-pdf\"></i></a>"
+        },
+        {
+          "rule_id": "bypass",
+          "impact": "minor",
+          "wcag_criterion": "WCAG 2.4.1 Bypass Blocks (Level A)",
+          "description": "Missing skip navigation link to grievance registration form.",
+          "selector": "body.ipgrs-portal",
+          "html_target": "<body class=\"ipgrs-portal\"><div class=\"helpline-banner\">Toll Free 1902</div>",
+          "recommended_fix": "<body class=\"ipgrs-portal\"><a href=\"#main-grievance\" class=\"skip-link\">Skip to complaint form</a><div class=\"helpline-banner\">Toll Free 1902</div>"
+        }
       ]
     }
   ],
   "field_observations": [
     {
       "id": "obs-01",
-      "location_name": "Karnataka One – Citizen Service Centre",
-      "address": "Ammeer Mohalla, Hassan – 573201",
+      "location_name": "Karnataka One \u2013 Citizen Service Centre",
+      "address": "Ammeer Mohalla, Hassan \u2013 573201",
       "gps_latitude": 12.999875,
       "gps_longitude": 76.094811,
       "visit_date": "2026-11-18",
       "visit_time": "16:49:00",
       "observation": "Public services are predominantly delivered through staff-assisted counters. Citizens with disabilities must depend on family members or service operators to navigate forms.",
-      "evaluation_focus": ["Self-service kiosk accessibility", "Font scaling and magnification options", "High contrast display modes", "Touch target sizing for motor disabilities", "Independent service completion without intermediary disclosure"],
+      "evaluation_focus": [
+        "Self-service kiosk accessibility",
+        "Font scaling and magnification options",
+        "High contrast display modes",
+        "Touch target sizing for motor disabilities",
+        "Independent service completion without intermediary disclosure"
+      ],
       "institution_privacy_note": "Field observation recorded strictly for civic accessibility research; no citizen biometric or personal records were accessed."
     },
     {
       "id": "obs-02",
       "location_name": "Hassan KSRTC Bus Stand",
-      "address": "Old Bus Stand Road, Rangoli Halla, Hassan – 573201",
+      "address": "Old Bus Stand Road, Rangoli Halla, Hassan \u2013 573201",
       "gps_latitude": 13.006157,
       "gps_longitude": 76.099309,
       "visit_date": "2026-11-18",
       "visit_time": "16:57:00",
       "observation": "Passenger transit information is delivered primarily through acoustic loudspeaker announcements and printed LED boards. Audio announcements lack visual synchronisation.",
-      "evaluation_focus": ["Schedule board visual readability and contrast", "Audio-only announcements lacking visual caption alternatives", "Screen reader compatibility for mobile ticket booking", "Platform navigation accessibility for low-vision travellers"],
+      "evaluation_focus": [
+        "Schedule board visual readability and contrast",
+        "Audio-only announcements lacking visual caption alternatives",
+        "Screen reader compatibility for mobile ticket booking",
+        "Platform navigation accessibility for low-vision travellers"
+      ],
       "institution_privacy_note": "Public transit observations conducted in public circulation concourse."
     },
     {
       "id": "obs-03",
       "location_name": "District Social Welfare Office, Hassan",
-      "address": "Rangoli Halla, Hassan – 573201",
+      "address": "Rangoli Halla, Hassan \u2013 573201",
       "gps_latitude": 13.008576,
       "gps_longitude": 76.100949,
       "visit_date": "2026-11-18",
       "visit_time": "17:10:00",
       "observation": "Physical notice boards display printed Kannada notices regarding welfare schemes, scholarship deadlines, and hostel admission lists in dense 10pt print.",
-      "evaluation_focus": ["Small-print readability on government circulars", "Need for accessible digital documents and tagged PDFs", "Screen-reader-friendly PDF structuring with proper heading tags", "Audio and high-contrast digital alternatives for low-vision beneficiaries"],
+      "evaluation_focus": [
+        "Small-print readability on government circulars",
+        "Need for accessible digital documents and tagged PDFs",
+        "Screen-reader-friendly PDF structuring with proper heading tags",
+        "Audio and high-contrast digital alternatives for low-vision beneficiaries"
+      ],
       "institution_privacy_note": "Notice board contents photographed and documented with administrative awareness."
     },
     {
@@ -216,18 +1135,56 @@
       "visit_date": "2026-11-18",
       "visit_time": "17:35:00",
       "observation": "Deaf students and educators communicate fluently through Indian Sign Language (ISL), visual cues, and written text. Government portals requiring phone OTP confirmations or IVR call verification create absolute barriers.",
-      "evaluation_focus": ["Captions and visual alternatives for all public announcements", "Text and visual alternatives to voice-based citizen verification", "Indian Sign Language (ISL) video guidance for scheme documentation", "Visual alerts replacing acoustic-only warnings", "Accessible civic interaction channels empowering autonomous participation"],
+      "evaluation_focus": [
+        "Captions and visual alternatives for all public announcements",
+        "Text and visual alternatives to voice-based citizen verification",
+        "Indian Sign Language (ISL) video guidance for scheme documentation",
+        "Visual alerts replacing acoustic-only warnings",
+        "Accessible civic interaction channels empowering autonomous participation"
+      ],
       "institution_privacy_note": "Strict privacy protocol maintained: no student names, faces, or identity records recorded. Evaluation focused exclusively on systemic accessibility requirements."
     }
   ],
   "legal_references": [
-    {"title": "Rights of Persons with Disabilities (RPwD) Act 2016 – Section 42", "authority": "Parliament of India", "mandate": "The appropriate Government shall take measures to ensure that all contents available in audio, print and electronic media are in accessible format."},
-    {"title": "Rights of Persons with Disabilities (RPwD) Act 2016 – Section 46", "authority": "Parliament of India", "mandate": "Service providers shall provide services in accordance with the rules on accessibility formulated by the Central Government."},
-    {"title": "Constitution of India – Article 21", "authority": "Supreme Court of India Jurisprudence", "mandate": "Right to Life with Dignity encompasses equal and autonomous access to public benefits."},
-    {"title": "Guidelines for Indian Government Websites (GIGW 3.0)", "authority": "Ministry of Electronics and IT (MeitY)", "mandate": "Mandatory WCAG 2.1 Level AA conformance, bilingual accessibility, accessible forms, skip navigation, and mobile responsiveness."}
+    {
+      "title": "Rights of Persons with Disabilities (RPwD) Act 2016 \u2013 Section 42",
+      "authority": "Parliament of India",
+      "mandate": "The appropriate Government shall take measures to ensure that all contents available in audio, print and electronic media are in accessible format."
+    },
+    {
+      "title": "Rights of Persons with Disabilities (RPwD) Act 2016 \u2013 Section 46",
+      "authority": "Parliament of India",
+      "mandate": "Service providers shall provide services in accordance with the rules on accessibility formulated by the Central Government."
+    },
+    {
+      "title": "Constitution of India \u2013 Article 21",
+      "authority": "Supreme Court of India Jurisprudence",
+      "mandate": "Right to Life with Dignity encompasses equal and autonomous access to public benefits."
+    },
+    {
+      "title": "Guidelines for Indian Government Websites (GIGW 3.0)",
+      "authority": "Ministry of Electronics and IT (MeitY)",
+      "mandate": "Mandatory WCAG 2.1 Level AA conformance, bilingual accessibility, accessible forms, skip navigation, and mobile responsiveness."
+    }
   ],
   "illustrative_personas": [
-    {"name": "Ramesh", "age": 62, "disability": "Complete Blindness", "location": "Rural Hassan District, Karnataka", "native_language": "Kannada", "civic_goal": "Apply for Old Age Pension under Sandhya Suraksha Scheme without disclosing his Aadhaar number or OTP to an unverified private cyber cafe operator.", "primary_barrier": "Portal requires an inaccessible audio-distorted CAPTCHA and has form inputs lacking screen-reader accessible names."},
-    {"name": "Priya", "age": 26, "disability": "Deaf Citizen", "location": "Urban Resident", "native_language": "Indian Sign Language (ISL) & Written English/Marathi", "civic_goal": "Submit a public transport concession grievance and follow up on concession card renewal independently.", "primary_barrier": "Grievance portal mandates a telephone call verification or audio OTP with no live ISL or visual chat alternative."}
+    {
+      "name": "Ramesh",
+      "age": 62,
+      "disability": "Complete Blindness",
+      "location": "Rural Hassan District, Karnataka",
+      "native_language": "Kannada",
+      "civic_goal": "Apply for Old Age Pension under Sandhya Suraksha Scheme without disclosing his Aadhaar number or OTP to an unverified private cyber cafe operator.",
+      "primary_barrier": "Portal requires an inaccessible audio-distorted CAPTCHA and has form inputs lacking screen-reader accessible names."
+    },
+    {
+      "name": "Priya",
+      "age": 26,
+      "disability": "Deaf Citizen",
+      "location": "Urban Resident",
+      "native_language": "Indian Sign Language (ISL) & Written English/Marathi",
+      "civic_goal": "Submit a public transport concession grievance and follow up on concession card renewal independently.",
+      "primary_barrier": "Grievance portal mandates a telephone call verification or audio OTP with no live ISL or visual chat alternative."
+    }
   ]
 }

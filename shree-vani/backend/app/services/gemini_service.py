@@ -28,7 +28,7 @@ except ImportError:
 
 from .pii_redaction import redact_sensitive_text
 
-DEFAULT_FALLBACK_MODEL = "gemini-2.5-flash"
+DEFAULT_FALLBACK_MODEL = "gemini-3.8-flash"
 
 
 def get_gemini_config() -> tuple[str, str]:

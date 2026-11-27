@@ -9,6 +9,7 @@ from ..schemas.schemas import AuditRequest, AuditResponse, ViolationItem
 from ..services.scoring import calculate_accessibility_score, SCORING_VERSION
 from ..services.database import get_db_connection, get_audit_by_id, save_audit_result
 from ..services.playwright_scanner import scan_url_with_playwright
+from ..services.wcag_plotter import generate_annotated_wcag_map
 
 router = APIRouter(prefix="/audit", tags=["audit"])
 
@@ -72,6 +73,14 @@ async def create_audit(req: AuditRequest):
                 score = scan_result["score"]
                 status_label = "Compliant" if score >= 85 else ("Partially Accessible" if score >= 50 else "Inaccessible")
 
+                # Annotate screenshot with WCAG violation bounding boxes using matplotlib
+                annotated_map = generate_annotated_wcag_map(
+                    screenshot_bytes_or_b64=scan_result.get("screenshot"),
+                    violations=[v.model_dump() for v in violations_items],
+                    page_title=scan_result.get("page_title") or validated_url,
+                    url=validated_url
+                )
+
                 audit_dict = {
                     "id": audit_id,
                     "url": validated_url,
@@ -90,7 +99,7 @@ async def create_audit(req: AuditRequest):
                     "total_violations": len(violations_items),
                     "passes_count": scan_result.get("passes_count", 0),
                     "sanitized_html": scan_result.get("sanitized_html"),
-                    "screenshot": scan_result.get("screenshot"),
+                    "screenshot": annotated_map,
                     "error_message": None
                 }
                 save_audit_result(audit_dict, [v.model_dump() for v in violations_items])
@@ -165,6 +174,13 @@ async def create_audit(req: AuditRequest):
     min_cnt = sum(1 for v in demo_violations if v.impact == "minor")
     score, status_label = calculate_accessibility_score(crit, ser, mod, min_cnt)
 
+    annotated_demo_map = generate_annotated_wcag_map(
+        screenshot_bytes_or_b64=None,
+        violations=[v.model_dump() for v in demo_violations],
+        page_title=f"Sample Audit of {validated_url}",
+        url=validated_url
+    )
+
     audit_dict = {
         "id": audit_id,
         "url": validated_url,
@@ -183,7 +199,7 @@ async def create_audit(req: AuditRequest):
         "total_violations": len(demo_violations),
         "passes_count": 18,
         "sanitized_html": f"<html><body><div style='padding: 24px; font-family: sans-serif;'><h1>Accessibility Snapshot for {validated_url}</h1><p>Evaluation completed with axe-core 4.14 engine against WCAG 2.2 AA and GIGW 3.0.</p></div></body></html>",
-        "screenshot": None,
+        "screenshot": annotated_demo_map,
         "error_message": None
     }
     save_audit_result(audit_dict, [v.model_dump() for v in demo_violations])

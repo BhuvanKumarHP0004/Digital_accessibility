@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISL Assist | Indian Sign Language Recognition & Live 3D Translation</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:,">
+  <style>
+    /* Additional Styles for Live 3D Avatar Viewport & Stream HUD */
+    .avatar-card {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    @media (min-width: 900px) {
+      .avatar-card-inner {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+    }
+    .avatar-viewport-container {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+    }
+    .avatar-viewport-container canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    .avatar-hud-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .avatar-hud-badge {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 6px 12px;
+      color: #fff;
+      font-size: 0.8rem;
+      pointer-events: auto;
+    }
+    .avatar-hud-specs {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-family: monospace;
+      text-align: right;
+      pointer-events: auto;
+    }
+    .avatar-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 10;
+    }
+    .avatar-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-cyan);
+      transition: width 0.2s ease;
+    }
+    .token-stream-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin-top: 10px;
+      scrollbar-width: thin;
+    }
+    .token-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-family: monospace;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .token-chip.active {
+      background: var(--accent-cyan);
+      color: #04121d;
+      font-weight: 700;
+      border-color: #38bdf8;
+      transform: scale(1.05);
+    }
+    .avatar-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(30, 41, 59, 0.4);
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    .speed-btn-group {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .speed-btn {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-family: monospace;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--accent-blue);
+      color: #fff;
+      font-weight: 700;
+      border-color: #3b82f6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-group">
+        <h1>
+          <span>🤟 ISL Assist</span>
+          <span class="logo-badge">PROTOTYPE 2.0</span>
+        </h1>
+        <p class="subtitle">Real-Time Indian Sign Language Recognition & Live 3D Character Translation</p>
+      </div>
+      <div class="header-status">
+        <span class="status-badge" id="system-status-pill">
+          <span class="status-dot"></span>
+          <span id="system-status-text">Model Ready: 35 Classes | 3D ISL Engine Active</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prototype Disclaimer Banner -->
+  <div class="disclaimer-banner">
+    ⚠️ <strong>Research & Assistive Notice:</strong> Dual-direction ISL communication platform. Left: Live Camera Hand Landmark Tracking. Right: Sentence Assembler. Bottom: <strong>Live Real-Time 3D ISL Avatar</strong> with 21-joint MediaPipe skeletal fingerspelling and bimanual signs.
+  </div>
+
+  <!-- Main Application Grid -->
+  <main>
+
+    <!-- LEFT COLUMN: Live Camera & Detection HUD -->
+    <section class="card">
+      <div class="card-title">
+        <span>📹 Live Camera Sign Recognition</span>
+        <span id="camera-status-label" style="font-size: 0.8rem; color: var(--text-muted);">Camera: Standby</span>
+      </div>
+
+      <!-- Video Feed & Landmark Canvas -->
+      <div class="video-wrapper">
+        <video id="webcam-video" autoplay playsinline muted></video>
+        <canvas id="landmark-canvas"></canvas>
+      </div>
+
+      <!-- Camera Action Controls -->
+      <div class="camera-controls">
+        <button id="toggle-camera-btn" class="btn btn-primary">
+          <span id="cam-icon">▶</span> <span id="cam-btn-text">Start Webcam</span>
+        </button>
+        <div style="font-size: 0.78rem; color: var(--text-muted);" id="stream-fps-label">
+          FPS: 0
+        </div>
+      </div>
+
+      <!-- Real-Time Detection HUD -->
+      <div class="detection-hud">
+        <div class="sign-display">
+          <div class="sign-letter" id="hud-sign-letter">-</div>
+          <div class="sign-label">RECOGNIZED SIGN</div>
+          <div id="hud-validation-badge" style="font-size: 0.65rem; font-weight: 700; margin-top: 4px; padding: 2px 6px; border-radius: 4px; background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan);">Standby</div>
+        </div>
+
+        <div class="meter-group">
+          <!-- Confidence Bar -->
+          <div>
+            <div class="meter-header">
+              <span>Confidence</span>
+              <span id="hud-conf-pct">0%</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill" id="hud-conf-fill"></div>
+            </div>
+          </div>
+
+          <!-- Stability / Hold Progress Bar -->
+          <div>
+            <div class="meter-header">
+              <span>Hold Steady to Type (Debounce Meter)</span>
+              <span id="hud-stability-pct">0%</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill meter-fill-stability" id="hud-stability-fill"></div>
+            </div>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: #94a3b8; margin-top: 6px; cursor: pointer;">
+              <input type="checkbox" id="auto-type-toggle" checked style="cursor: pointer; accent-color: var(--accent-cyan);" />
+              <span>Auto-type character on 2-second steady hold</span>
+            </label>
+          </div>
+
+          <!-- Top Candidates -->
+          <div class="top-candidates">
+            <span>Candidates:</span>
+            <span class="candidate-pill" id="candidate-1">-</span>
+            <span class="candidate-pill" id="candidate-2">-</span>
+            <span class="candidate-pill" id="candidate-3">-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Sentence Builder & Phrase Controls -->
+    <section class="card">
+      <div class="card-title">
+        <span>💬 Sentence Builder & Phrase Buffer</span>
+        <span class="active-word-tag" id="active-word-badge">Active: [None]</span>
+      </div>
+
+      <!-- Sentence Textbox -->
+      <textarea
+        id="sentence-textarea"
+        class="sentence-box"
+        placeholder="Type, stream, or hold hand signs steady. Press 'Translate to 3D ISL' or type in real time to sign continuously..."
+      ></textarea>
+
+      <!-- Sentence Editing Actions -->
+      <div class="sentence-actions">
+        <button id="btn-commit" class="btn btn-primary" title="Insert currently recognized sign">➕ Commit Sign</button>
+        <button id="btn-space" class="btn">␣ Space</button>
+        <button id="btn-backspace" class="btn">⌫ Undo / Backspace</button>
+        <button id="btn-clear" class="btn btn-danger">🗑 Clear</button>
+        <button id="btn-translate-isl" class="btn btn-primary" style="background: #0284c7; border-color: #38bdf8;">🤟 Translate to 3D ISL</button>
+        <button id="btn-speak" class="btn">🔊 Speak (TTS)</button>
+      </div>
+
+      <!-- Quick Everyday Needs & Courtesy Phrases -->
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 4px;">
+          ⚡ Communication Shortcuts (Instant Text & 3D Sign Insertion):
+        </div>
+        <div class="chips-container">
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('NAMASKARA')">Namaskara 🙏</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('HELLO')">Hello 👋</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('THANK YOU')">Thank you 🙏</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('PLEASE')">Please</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('SORRY')">Sorry</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('YES')">Yes 👍</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('NO')">No 👎</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('HELP ME')">Help me 🚨</span>
+          <span class="phrase-chip" onclick="app.insertAndSignPhrase('WATER')">Water 💧</span>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation (Reference vs History) -->
+      <div class="tabs-nav" style="margin-top: 12px;">
+        <button class="tab-btn active" id="tab-btn-ref" onclick="app.switchTab('ref')">📖 Visual Sign Guide</button>
+        <button class="tab-btn" id="tab-btn-history" onclick="app.switchTab('history')">📜 Recognition History</button>
+      </div>
+
+      <!-- Tab Content: Reverse Text-to-Sign Reference -->
+      <div id="tab-content-ref">
+        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+          <input
+            type="text"
+            id="ref-search-input"
+            placeholder="Search sign reference (e.g. A, B, C, WATER)..."
+            style="flex: 1; background: #0b0f19; border: 1px solid var(--border-color); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem;"
+          />
+          <button class="btn btn-primary" onclick="app.searchReference()">Search Guide</button>
+        </div>
+
+        <!-- Filter bar -->
+        <div style="display: flex; gap: 6px; margin-bottom: 10px; font-size: 0.75rem;">
+          <button class="btn" style="padding: 3px 8px;" onclick="app.filterGallery('all')">All 35 Signs</button>
+          <button class="btn" style="padding: 3px 8px; border-color: var(--accent-green);" onclick="app.filterGallery('validated')">🟢 Test-Validated (A, B, C)</button>
+          <button class="btn" style="padding: 3px 8px; border-color: var(--accent-blue);" onclick="app.filterGallery('reference')">🔵 Reference Guide (D-Z, 1-9)</button>
+        </div>
+
+        <!-- Reference Preview Box -->
+        <div id="ref-preview-box" style="display: none; background: #111827; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <img id="ref-preview-img" src="" alt="Sign Guide" style="width: 70px; height: 70px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color);" />
+            <div>
+              <div id="ref-preview-title" style="font-weight: 700; color: var(--accent-cyan); font-size: 1rem;"></div>
+              <div id="ref-preview-desc" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;"></div>
+              <button id="btn-sign-preview" class="btn btn-primary" style="margin-top: 6px; padding: 3px 8px; font-size: 0.72rem;">▶ Sign in 3D Avatar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 35 Signs Gallery Grid -->
+        <div class="reference-grid" id="reference-gallery-grid">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab Content: History Feed -->
+      <div id="tab-content-history" style="display: none;">
+        <div class="history-feed" id="history-feed-list">
+          <div class="history-entry">
+            <span>Session started</span>
+            <span class="time">Ready</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FULL WIDTH: Live 3D Indian Sign Language (ISL) Avatar Viewport -->
+    <section class="card avatar-card">
+      <div class="card-title">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 1.1rem;">👤</span>
+          <span>Live 3D Indian Sign Language (ISL) Character Interpreter</span>
+          <span style="font-size: 0.7rem; background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); padding: 2px 8px; border-radius: 9999px; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.4);">
+            21-Landmark Hand Articulation
+          </span>
+        </div>
+        <div style="font-size: 0.78rem; color: #94a3b8;" id="avatar-status-pill">
+          Live Interpreter: Active
+        </div>
+      </div>
+
+      <div class="avatar-card-inner">
+        <!-- 3D WebGL Viewport Container -->
+        <div>
+          <div class="avatar-viewport-container" id="avatar-viewport">
+            <!-- Three.js Canvas injected here -->
+
+            <!-- Active HUD Overlay -->
+            <div class="avatar-hud-overlay">
+              <div class="avatar-hud-badge" id="avatar-hud-badge">
+                <div style="font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">CURRENT SIGN:</div>
+                <div id="avatar-active-sign-label" style="font-weight: 700; color: #38bdf8; font-size: 0.95rem;">Namaskara</div>
+              </div>
+              <div class="avatar-hud-specs">
+                <div>MediaPipe 21 Landmarks</div>
+                <div style="color: #38bdf8;">5 Articulated Fingers</div>
+                <div id="avatar-token-progress" style="color: #f59e0b;">Sign 1 of 1</div>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="avatar-progress-bar">
+              <div class="avatar-progress-fill" id="avatar-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="avatar-controls-bar">
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button id="avatar-play-pause-btn" class="btn btn-primary" style="padding: 4px 10px; font-size: 0.8rem;">
+                <span id="avatar-play-icon">⏸</span> <span id="avatar-play-text">Pause</span>
+              </button>
+              <button id="avatar-replay-btn" class="btn" style="padding: 4px 8px; font-size: 0.8rem;" title="Replay sequence">
+                ↺ Replay
+              </button>
+              <button id="avatar-prev-btn" class="btn" style="padding: 4px 8px; font-size: 0.8rem;" title="Previous sign">
+                ⏮
+              </button>
+              <button id="avatar-next-btn" class="btn" style="padding: 4px 8px; font-size: 0.8rem;" title="Next sign">
+                ⏭
+              </button>
+            </div>
+
+            <!-- Speed Selector -->
+            <div class="speed-btn-group">
+              <span style="font-size: 0.72rem; color: #94a3b8; margin-right: 2px;">Speed:</span>
+              <button class="speed-btn" data-speed="0.5">0.5x</button>
+              <button class="speed-btn" data-speed="0.75">0.75x</button>
+              <button class="speed-btn active" data-speed="1.0">1.0x</button>
+              <button class="speed-btn" data-speed="1.25">1.25x</button>
+              <button class="speed-btn" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Streaming Input and Token Sequence View -->
+        <div style="display: flex; flex-col; flex-direction: column; height: 100%; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #fff; margin-bottom: 4px;">
+              Live Text-to-Gesture Streaming Interpreter:
+            </div>
+            <p style="font-size: 0.76rem; color: #94a3b8; line-height: 1.4; margin-bottom: 8px;">
+              Type in the box below to stream ISL gestures dynamically into the 3D interpreter. The avatar blends between signs in real time with continuous kinematic interpolation and natural breathing.
+            </p>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+              <input
+                type="text"
+                id="avatar-live-input"
+                placeholder="Type here to sign in real time (e.g. NAMASKARA, 123, HELLO WORLD)..."
+                style="flex: 1; background: #0b0f19; border: 1px solid var(--border-color); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem;"
+              />
+              <button id="avatar-live-sign-btn" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.85rem;">Sign</button>
+            </div>
+
+            <!-- Active Gesture Sequence Chips -->
+            <div style="font-size: 0.74rem; font-weight: 700; color: #94a3b8; margin-top: 10px; margin-bottom: 4px;">
+              Active Gesture Sequence (Click any token to jump):
+            </div>
+            <div class="token-stream-strip" id="avatar-token-strip">
+              <span class="token-chip active">NAMASKARA</span>
+            </div>
+          </div>
+
+          <!-- Anatomical Specifications Summary -->
+          <div style="background: rgba(30, 41, 59, 0.35); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; margin-top: 14px; font-size: 0.72rem; color: #94a3b8;">
+            <div style="font-weight: 700; color: #38bdf8; margin-bottom: 2px;">
+              MediaPipe 21-Landmark Rigging Architecture:
+            </div>
+            <div>
+              • <strong>Both Hands Articulated:</strong> Wrist anchor + Palm plate + 5 independent articulated digits per hand (Thumb, Index, Middle, Ring, Pinky with MCP, PIP, DIP flexion).
+            </div>
+            <div>
+              • <strong>Facial Markers:</strong> Sclera/pupils, eyelids (periodic 3.6s blinking), eyebrows (furrow/raise), 3D nose, lips (mouthing).
+            </div>
+            <div>
+              • <strong>Bimanual & Unimanual Signs:</strong> Seamlessly transitions between two-handed signs (A, B, D, F, G, H, K, M, N, P, Q, S, T, W, X, Z) and single-hand digits/gestures.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Vendor Three.js -->
+  <script src="/static/js/vendor/three.min.js"></script>
+  <!-- 3D Avatar Kinematics Engine -->
+  <script src="/static/js/avatar_engine.js?v=2"></script>
+  <!-- Main Application Controller -->
+  <script src="/static/js/app.js?v=4"></script>
+</body>
+</html>

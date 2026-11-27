@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Camera, CameraOff, Sparkles, ShieldCheck, Activity, RefreshCw } from "lucide-react";
+import { Camera, CameraOff, Sparkles, ShieldCheck, Activity, RefreshCw, AlertCircle } from "lucide-react";
+import { api } from "../../lib/api";
 
 interface GestureCameraProps {
   onGestureDetected?: (gesture: string) => void;
@@ -7,13 +8,16 @@ interface GestureCameraProps {
 
 export const GestureCamera: React.FC<GestureCameraProps> = ({ onGestureDetected }) => {
   const [cameraActive, setCameraActive] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
   const [detectedSign, setDetectedSign] = useState("Namaskara");
   const [confidence, setConfidence] = useState(98.4);
   const [latency, setLatency] = useState(12);
   const [isSimulated, setIsSimulated] = useState(true);
+  const [neuralEngine, setNeuralEngine] = useState("model.h5 Feedforward NN (35 classes)");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animFrameId = useRef<number | null>(null);
+  const lastInferenceTime = useRef<number>(0);
 
   // 21 landmark model simulation
   const landmarksRef = useRef<Array<{ x: number; y: number; z: number }>>([]);
@@ -37,18 +41,24 @@ export const GestureCamera: React.FC<GestureCameraProps> = ({ onGestureDetected 
   }, []);
 
   const startCamera = async () => {
+    setCameraError(null);
     try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Camera API (navigator.mediaDevices.getUserMedia) is not available in this browser context.");
+      }
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { width: 640, height: 480, facingMode: "user" },
       });
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        videoRef.current.play();
+        await videoRef.current.play();
         setCameraActive(true);
         setIsSimulated(false);
       }
-    } catch {
-      // If camera unavailable or permission denied, keep simulated mode running
+    } catch (err: any) {
+      console.warn("Camera access failed:", err);
+      setCameraError(err.message || "Camera permission denied or camera device in use. Operating in simulated MediaPipe mode.");
+      // Fallback cleanly to simulated landmark tracking
       setCameraActive(true);
       setIsSimulated(true);
     }
@@ -61,6 +71,28 @@ export const GestureCamera: React.FC<GestureCameraProps> = ({ onGestureDetected 
       videoRef.current.srcObject = null;
     }
     setCameraActive(false);
+    setCameraError(null);
+  };
+
+  // Run neural network classification on detected landmarks
+  const classifyCurrentLandmarks = async (pts: Array<{ x: number; y: number }>) => {
+    const now = Date.now();
+    if (now - lastInferenceTime.current < 800) return; // Throttled to ~1.2 Hz
+    lastInferenceTime.current = now;
+
+    try {
+      const t0 = performance.now();
+      const res = await api.recognizeGesture(pts);
+      const t1 = performance.now();
+      setLatency(Math.round(t1 - t0));
+      if (res.confidence > 50) {
+        setDetectedSign(res.phrase);
+        setConfidence(res.confidence);
+        setNeuralEngine(`ISL Model Engine (${res.engine})`);
+      }
+    } catch {
+      // Keep running locally
+    }
   };
 
   // Landmark canvas rendering loop
@@ -133,6 +165,9 @@ export const GestureCamera: React.FC<GestureCameraProps> = ({ onGestureDetected 
         ctx.font = "bold 9px sans-serif";
         ctx.fillText(i.toString(), p.x * w - 3, p.y * h + 3);
       }
+
+      // Periodically invoke model inference on live landmarks
+      classifyCurrentLandmarks(pts);
     };
 
     render();
@@ -184,12 +219,20 @@ export const GestureCamera: React.FC<GestureCameraProps> = ({ onGestureDetected 
         {/* Status banner */}
         <div className="absolute top-3 left-3 bg-ink/85 backdrop-blur-xs text-white px-3 py-1.5 rounded-lg border border-warm/20 text-xs flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-          <span>21 Landmarks (Holistic 3D)</span>
+          <span>{neuralEngine}</span>
         </div>
 
         <div className="absolute top-3 right-3 bg-ink/85 backdrop-blur-xs text-emerald-300 font-mono px-3 py-1.5 rounded-lg border border-emerald-700/30 text-xs">
           Latency: {latency}ms
         </div>
+
+        {/* Camera Notice/Error alert banner */}
+        {cameraError && (
+          <div className="absolute top-12 left-3 right-3 bg-amber-950/90 border border-amber-500/50 text-amber-200 text-xs p-2.5 rounded-lg flex items-center gap-2 backdrop-blur-xs">
+            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
+            <span className="text-[11px] leading-tight">{cameraError}</span>
+          </div>
+        )}
 
         {/* Classification result HUD */}
         <div className="absolute bottom-3 left-3 right-3 bg-ink/90 backdrop-blur-xs text-white p-3 rounded-xl border border-warm/20 flex flex-wrap items-center justify-between gap-2">

@@ -1,0 +1,193 @@
+.img-servies {
+    height: 70px;
+    margin-bottom: 30px;
+    width: 70px;
+}
+
+.back-to-top {
+    position: fixed;
+    display: none;
+    background: #3F51B5;
+    line-height: 1;
+    color: #fff;
+    padding: 7px 12px 13px 12px;
+    font-size: 16px;
+    border-radius: 2px;
+    right: 15px;
+    bottom: 15px;
+    transition: background 0.5s;
+}
+
+.feature-btn {
+    margin-left: 30px;
+}
+
+.feature-btn-support {
+    margin-left: 30px;
+    padding: 18px 35px;
+}
+
+.feature-btn-NK {
+    margin-left: 30px;
+    padding: 18px 35px;
+}
+
+#header_normal {
+    display: block;
+}
+
+#header_mobile {
+    display: none;
+}
+
+.padder-section {
+    padding-bottom: 100px;
+    padding-top: 100px;
+}
+
+#GOKstyle {
+    width: 450px;
+}
+
+/*@media (max-width: 992px) {
+        .padder-section {
+            padding-top: 287px;
+            padding-bottom: 40px;
+        }
+    }*/
+
+@media screen and (device-width: 360px) and (device-height: 640px) and (-webkit-device-pixel-ratio: 3) {
+    .feature-btn {
+        margin-left: 82px;
+    }
+    .feature-btn-support {
+        margin-left: 120px;
+    }
+    .padder-section {
+        padding-top: 324px;
+        padding-bottom: 40px;
+    }
+    .feature-btn-NK {
+        margin-left: 140px;
+    }
+    #kannadacurrent {
+        color: black;
+    }
+    #header_normal {
+        display: none;
+    }
+    #header_mobile {
+        display: block;
+    }
+    #head_clws_de {
+        padding-top: 2em;
+    }
+    #forCLWREl {
+        margin-left: 42px;
+    }
+    #GOKstyle {
+        width: 250px;
+    }
+}
+
+@media screen and (device-width: 411px) and (device-height: 731px) and (-webkit-device-pixel-ratio: 3) {
+    .feature-btn {
+        margin-left: 82px;
+    }
+    .feature-btn-support {
+        margin-left: 120px;
+    }
+    .padder-section {
+        padding-top: 300px;
+        padding-bottom: 40px;
+    }
+    .feature-btn-NK {
+        margin-left: 140px;
+    }
+    #kannadacurrent {
+        color: black;
+    }
+    #header_normal {
+        display: none;
+    }
+    #header_mobile {
+        display: block;
+    }
+    #head_clws_de {
+        padding-top: 2em;
+    }
+    #forCLWREl {
+        margin-left: 42px;
+    }
+    #GOKstyle {
+        width: 250px;
+    }
+}
+
+@media screen and (device-width: 375px) and (device-height: 812px) {
+    .feature-btn {
+        margin-left: 82px;
+    }
+    .feature-btn-support {
+        margin-left: 120px;
+    }
+    .padder-section {
+        padding-top: 240px;
+        padding-bottom: 40px;
+    }
+    .feature-btn-NK {
+        margin-left: 140px;
+    }
+    #kannadacurrent {
+        color: black;
+    }
+    #header_normal {
+        display: none;
+    }
+    #header_mobile {
+        display: block;
+    }
+    #head_clws_de {
+        padding-top: 2em;
+    }
+    #forCLWREl {
+        margin-left: 42px;
+    }
+    #GOKstyle {
+        width: 250px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .feature-btn {
+        margin-left: 82px;
+    }
+    .feature-btn-support {
+        margin-left: 120px;
+    }
+    .padder-section {
+        padding-top: 324px;
+        padding-bottom: 40px;
+    }
+    .feature-btn-NK {
+        margin-left: 140px;
+    }
+    #kannadacurrent {
+        color: black;
+    }
+    #header_normal {
+        display: none;
+    }
+    #header_mobile {
+        display: block;
+    }
+    #head_clws_de {
+        padding-top: 2em;
+    }
+    #forCLWREl {
+        margin-left: 42px;
+    }
+    #GOKstyle {
+        width: 250px;
+    }
+}

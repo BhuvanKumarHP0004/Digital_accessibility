@@ -13,6 +13,7 @@ import {
   Eye,
   Code,
   ShieldCheck,
+  ImageIcon,
 } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
@@ -33,7 +34,7 @@ export const Auditor: React.FC = () => {
   const [scanStep, setScanStep] = useState<string>("Initializing headless browser...");
   const [error, setError] = useState<string | null>(null);
   const [auditResult, setAuditResult] = useState<AuditData | null>(null);
-  const [activeTab, setActiveTab] = useState<"violations" | "snapshot" | "multimodal">("violations");
+  const [activeTab, setActiveTab] = useState<"violations" | "plot" | "snapshot" | "multimodal">("violations");
   const [filterSeverity, setFilterSeverity] = useState<string>("all");
   const { announce } = useAnnounce();
 
@@ -43,6 +44,11 @@ export const Auditor: React.FC = () => {
     { name: "KSRTC Booking", url: "https://ksrtc.in/oprs-web" },
     { name: "National Scholarship", url: "https://scholarships.gov.in" },
     { name: "Bhoomi Land Records", url: "https://landrecords.karnataka.gov.in" },
+    { name: "Karnataka State Portal", url: "https://karnataka.gov.in" },
+    { name: "Sakala Service Guarantee", url: "https://sakala.kar.nic.in" },
+    { name: "Nadakacheri (AJSK)", url: "https://nadakacheri.karnataka.gov.in" },
+    { name: "BESCOM Power Utility", url: "https://bescom.karnataka.gov.in" },
+    { name: "Karnataka State Police", url: "https://ksp.karnataka.gov.in" },
   ];
 
   const handleRunAudit = async (e?: React.FormEvent) => {
@@ -294,6 +300,19 @@ export const Auditor: React.FC = () => {
 
               <button
                 type="button"
+                onClick={() => setActiveTab("plot")}
+                className={`pb-2.5 px-3 font-serif text-sm font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
+                  activeTab === "plot"
+                    ? "border-terracotta text-terracotta"
+                    : "border-transparent text-ink-muted hover:text-ink"
+                }`}
+              >
+                <ImageIcon className="w-4 h-4" />
+                <span>WCAG Violation Map (Matplotlib Plot)</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setActiveTab("snapshot")}
                 className={`pb-2.5 px-3 font-serif text-sm font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
                   activeTab === "snapshot"
@@ -419,6 +438,68 @@ export const Auditor: React.FC = () => {
                 ))}
               </div>
             </div>
+          )}
+
+          {/* TAB: MATPLOTLIB WCAG VIOLATION OVERLAY MAP */}
+          {activeTab === "plot" && (
+            <Card className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-warm">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-ink flex items-center gap-2">
+                    <ImageIcon className="w-5 h-5 text-terracotta" aria-hidden="true" />
+                    <span>Matplotlib WCAG 2.2 AA Violation Overlay Map</span>
+                  </h3>
+                  <p className="text-xs text-ink-muted mt-1">
+                    Direct visual audit map showing bounding boxes, severity indicators (Critical/Serious/Moderate), and WCAG criteria tags plotted over the page layout.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs bg-terracotta-light text-terracotta px-2.5 py-1 rounded-full font-mono font-bold">
+                    Matplotlib Agg Engine
+                  </span>
+                </div>
+              </div>
+
+              {auditResult.screenshot ? (
+                <div className="space-y-4">
+                  <div className="border-2 border-warm rounded-2xl overflow-hidden bg-white shadow-sm flex items-center justify-center p-2">
+                    <img
+                      src={auditResult.screenshot}
+                      alt={`Visual WCAG 2.2 AA violation annotation map for ${auditResult.url}`}
+                      className="w-full h-auto max-h-[750px] object-contain rounded-xl"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-warm-light rounded-xl text-xs text-ink-muted">
+                    <div className="flex items-center gap-3">
+                      <span className="flex items-center gap-1 font-semibold text-rose-700">
+                        <span className="w-3 h-3 rounded-full bg-rose-600 inline-block" /> Critical
+                      </span>
+                      <span className="flex items-center gap-1 font-semibold text-orange-700">
+                        <span className="w-3 h-3 rounded-full bg-orange-600 inline-block" /> Serious
+                      </span>
+                      <span className="flex items-center gap-1 font-semibold text-amber-700">
+                        <span className="w-3 h-3 rounded-full bg-amber-600 inline-block" /> Moderate
+                      </span>
+                      <span className="flex items-center gap-1 font-semibold text-blue-700">
+                        <span className="w-3 h-3 rounded-full bg-blue-600 inline-block" /> Minor
+                      </span>
+                    </div>
+                    <a
+                      href={auditResult.screenshot}
+                      download={`wcag-audit-map-${auditResult.id}.png`}
+                      className="text-terracotta font-bold hover:underline inline-flex items-center gap-1"
+                    >
+                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Download High-Res Map</span>
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <div className="p-12 text-center text-ink-muted space-y-2">
+                  <p>No screenshot map available for this audit record.</p>
+                </div>
+              )}
+            </Card>
           )}
 
           {/* TAB 2: SANITIZED DOM SNAPSHOT PREVIEW */}

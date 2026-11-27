@@ -1,0 +1,370 @@
+@media (max-width:1280px) {
+    .arriv-left,
+    .arriv-right {
+        margin: 0 auto
+    }
+    .crt-btn a {
+        padding: 6px 14px
+    }
+    .main-menu .navbar-nav>li>a {
+        padding: 9px 1vw
+    }
+}
+
+@media (max-width:992px) {
+    .crt-btn a {
+        padding: 4px 6px;
+        font-size: 11px
+    }
+    .cust,
+    .abt,
+    .myac {
+        padding-bottom: 30px
+    }
+    .main-menu .navbar-nav>li>a {
+        padding: 8px .4vw;
+        font-size: 11px
+    }
+    .kar_govt {
+        width: 160px
+    }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+    .top_bg>.container-fluid {
+        padding: 0 3px
+    }
+    .header_top {
+        padding: 6px 0 1px
+    }
+    .top_left ul li a,
+    .top_right ul li a {
+        font-size: 11px
+    }
+    .top_left ul li,
+    .top_right ul li {
+        margin-right: 0px
+    }
+}
+
+@media (max-width:767px) {
+    .highlighted-text {
+        left: 12% !important;
+        width: 76% !important;
+        font-size: 12px !important;
+        top: 0 !important
+    }
+    #startButton {
+        width: 38px;
+        font-size: 11px
+    }
+    .service-logo {
+        height: auto !important
+    }
+    #switcher-wrapper {
+        padding-bottom: 5px;
+    }
+    .pay-opt {
+        border: 0
+    }
+    .main-menu {
+        min-height: 40px
+    }
+    .top_left ul li,
+    .top_right ul li {
+        margin-right: 2px
+    }
+    .logedin-page .panel-group .panel-heading,
+    .contact-page .panel-group .panel-heading {
+        font-size: 17px;
+    }
+    .col-xs-1,
+    .col-sm-1,
+    .col-md-1,
+    .col-lg-1,
+    .col-xs-2,
+    .col-sm-2,
+    .col-md-2,
+    .col-lg-2,
+    .col-xs-3,
+    .col-sm-3,
+    .col-md-3,
+    .col-lg-3,
+    .col-xs-4,
+    .col-sm-4,
+    .col-md-4,
+    .col-lg-4,
+    .col-xs-5,
+    .col-sm-5,
+    .col-md-5,
+    .col-lg-5,
+    .col-xs-6,
+    .col-sm-6,
+    .col-md-6,
+    .col-lg-6,
+    .col-xs-7,
+    .col-sm-7,
+    .col-md-7,
+    .col-lg-7,
+    .col-xs-8,
+    .col-sm-8,
+    .col-md-8,
+    .col-lg-8,
+    .col-xs-9,
+    .col-sm-9,
+    .col-md-9,
+    .col-lg-9,
+    .col-xs-10,
+    .col-sm-10,
+    .col-md-10,
+    .col-lg-10,
+    .col-xs-11,
+    .col-sm-11,
+    .col-md-11,
+    .col-lg-11,
+    .col-xs-12,
+    .col-sm-12,
+    .col-md-12,
+    .col-lg-12,
+    .container-fluid,
+    .container {
+        padding-right: 10px;
+        padding-left: 10px
+    }
+    .row,
+    .container>.navbar-header,
+    .container-fluid>.navbar-header,
+    .container>.navbar-collapse,
+    .container-fluid>.navbar-collapse {
+        margin-right: -10px;
+        margin-left: -10px
+    }
+    .rig {
+        float: left
+    }
+    .arriv-right {
+        padding: 30px 0
+    }
+    .arriv-middle,
+    .arriv-right2,
+    .arriv-left2,
+    .form-sec {
+        margin: 10px 0 15px
+    }
+    .well.login-box,
+    .ourpartners,
+    .gov-logo,
+    .error-page {
+        margin: 0 auto
+    }
+    .ourservices2 {
+        max-width: 400px
+    }
+    .arriv-left>div,
+    .arriv-right>div,
+    .brand-sec>div,
+    .sitemap-page h4 a {
+        margin: 0 auto;
+        padding: 10px
+    }
+    .loginsec .form-group {
+        margin-top: 25px !important
+    }
+    .ourservices2 {
+        margin-top: 30px;
+    }
+    .res-sec .form-sec,
+    .res-sec .into,
+    .key-contact,
+    .fullpage-menu li,
+    .arriv-left,
+    .brand-sec,
+    .top_left ul li a {
+        padding: 0
+    }
+    .fullpage-menu li {
+        padding-bottom: 5px
+    }
+    #close-switcher,
+    #open-switcher,
+    #switcher-color {
+        top: 104px
+    }
+    .arriv-top,
+    .help-page .help-list,
+    .arriv-top,
+    .mainlogo {
+        display: block
+    }
+    .logedin-page li,
+    .cities-wrap li,
+    .fullpage-menu li {
+        width: 100%;
+        border-left: none !important
+    }
+    .cities-list li {
+        width: 50%
+    }
+    .logoone,
+    .logothree,
+    .biglogo {
+        float: inherit;
+        display: none
+    }
+    .navbar-default .navbar-nav>li>a {
+        padding-left: 15px !important
+    }
+    .list-detail li span:nth-child(odd) {
+        background: #17c258;
+        color: #fff
+    }
+    .list-title {
+        display: none !important
+    }
+    .list-detail li {
+        margin: 20px 0;
+        border: 1px solid #ccc
+    }
+    .navbar-nav .open .dropdown-menu {
+        background: #fff
+    }
+    .legal-contents {
+        padding-left: 0;
+        padding-right: 0
+    }
+    .gender1>span,
+    .today-date {
+        padding: 10px 20px 0 0
+    }
+    .navbar-collapse {
+        max-height: 500px
+    }
+    #return-to-top {
+        bottom: 10px;
+        right: 10px
+    }
+    .top_left {
+        float: left;
+        padding: 8px 0 1px
+    }
+    .list-col5 li span .list-col7 li span,
+    .list-col8 li span,
+    .list-col9 li span,
+    .list-col10 li span,
+    .top_right,
+    .top_left {
+        width: 100%
+    }
+    .logo {
+        padding: 0 10px;
+        background: #fff
+    }
+    .top_bg>div {
+        padding: 0 5px
+    }
+    .carousel-indicators {
+        bottom: 0
+    }
+    .gov-logo a {
+        height: 110px
+    }
+    .flex-body {
+        margin-top: 20px;
+        display: block
+    }
+    .db-wrap {
+        display: block;
+        margin: 0
+    }
+    .logedin-page .panel-group {
+        padding: 15px 0 10px
+    }
+    .logedin-page,
+    .res-sec,
+    .contact-page {
+        margin: 10px auto;
+        border: none;
+        border-radius: 0
+    }
+    .content-page,
+    .help-page {
+        margin: 15px auto
+    }
+    .main-menu {
+        background: #fff
+    }
+    .user-name>ul>li>a {
+        padding: 6px
+    }
+    #districtWise,
+    #departmentWise,
+    #CenterWise {
+        max-width: 400px;
+        margin: auto
+    }
+    .carousel-control .icon-prev,
+    .carousel-control .icon-next,
+    .carousel-control .glyphicon-chevron-left,
+    .carousel-control .glyphicon-chevron-right {
+        top: 24%;
+        transform: scale(.6)
+    }
+}
+
+@media (min-width:768px) {
+    .nav-tabs>li {
+        width: 16.66667%;
+    }
+    .navbar-nav>li>a {
+        padding-top: 9px;
+        padding-bottom: 9px
+    }
+    .navbar {
+        min-height: 36px;
+        border-radius: 0
+    }
+    .navbar-nav>li {
+        display: table-cell;
+        float: inherit;
+        text-align: center
+    }
+    .navbar-nav {
+        display: table;
+        width: 100%;
+        float: inherit
+    }
+    .dropdown-menu li {
+        text-align: left
+    }
+    .header_bg .navbar .container-fluid,
+    .header_bg .navbar-collapse {
+        padding: 0
+    }
+    .lists-row>span:nth-child(odd) {
+        display: none
+    }
+    .carousel-indicators {
+        bottom: 10px
+    }
+    .colfund-tab {
+        display: flex !important
+    }
+    .colfund-tab span {
+        flex: 1
+    }
+}
+
+@media (max-width:420px) {
+    .nav-tabs .service-wrap {
+        float: inherit
+    }
+    .gov-logo img {
+        width: 100%
+    }
+    .top_right {
+        display: none
+    }
+    .header_top {
+        padding: 0
+    }
+}

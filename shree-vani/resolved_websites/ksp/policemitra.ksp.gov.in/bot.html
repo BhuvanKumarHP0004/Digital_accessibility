@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <script nonce="lAJzk5xRD5cXxh7aweOFHrH6Qg_tSsD8" src="/static/styles/UILib/jquery-3.6.0.min.js"></script>
+    <script nonce="lAJzk5xRD5cXxh7aweOFHrH6Qg_tSsD8" src="/static/assets/jquery-ui/1.13.3/jquery-ui.min.js"></script>
+    <link href="/static/assets/jquery-ui/1.13.3/jquery-ui.min.css" rel="stylesheet">
+    <link href="/static/assets/jquery-ui/1.13.3/jquery-ui.theme.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet">
+
+    <script nonce="lAJzk5xRD5cXxh7aweOFHrH6Qg_tSsD8" src="/static/styles/UILib/bootstrap-4.3.1-dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/styles/UILib/bootstrap-4.3.1-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="/static/styles/Bot.css" />
+    <link rel="stylesheet" type="text/css" href="/static/styles/indexsupport.css" />
+    <script nonce="lAJzk5xRD5cXxh7aweOFHrH6Qg_tSsD8" src="/static/styles/indexsupport.js"></script>
+    <title>Karnataka State Police online</title>
+</head>
+
+<style>
+</style>
+
+<body style="background:transparent !important">
+    <!-- <div class="container py-5" /*style="border: 2px solid red;"*/>
+  <div class="row d-flex justify-content-end">
+      <div class="col-md-8 col-lg-6 col-xl-4">   
+ -->
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+        <div class="card" style="border-radius: 15px; width:100%; height: 100%; border-color: #8D8392 ">
+            <div class="card-header border-bottom-0 bot_header" style="border-top-left-radius: 15px;border-top-right-radius: 15px;">
+                <div class="d-flex">
+                    <div>
+                        <img src="/static/images/kar_main_logo.png" alt="" style="width: 70px;" />
+                    </div>
+
+                    <div class="text-black mt-4">
+                        <h4 id="header1" style="color: whitesmoke; margin: -15px 0px 0px 4px; font-weight: 500; font-size: 17px;">
+                            Karnataka State Police
+                        </h4>
+                        <br />
+                        <h6 id="header2" style="color: whitesmoke; margin: -20px 0px 0px 4px; font-weight: 400; font-size: 11px;">
+                            Government of Karnataka
+                        </h6>
+                    </div>
+                    <div class="ml-auto d-flex flex-column">
+                        <div class="d-flex">
+                            <a id="clearConversationBtn">
+                  <img src="/static/images/refreshIcon.png" alt="" style="width: 10px;" />
+                </a>
+                            <a id="minimizeConversationBtn" class="ml-2  justify-content-end">
+                    <img src="/static/images/minimize.png" alt="" style="width: 10px;" />
+                  </a>
+                            <a id="closeConversationBtn" class="ml-2  justify-content-end">
+                <img src="/static/images/close.png" alt="" style="width: 10px;" />
+                
+                </a>
+                        </div>
+                        <div class="btn-group dropdown mt-4">
+                            <button type="button" id="langbtnid" class="langbutton dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Eng
+                  </button>
+                            <div class="dropdown-menu dropdown-menu-right langdropdown" id="langselectmenuid">
+                                <a class="dropdown-item langdropdownitem" href="#" value="en-IN">Eng</a>
+                                <a class="dropdown-item langdropdownitem" href="#" value="kn-IN">ಕನ್ನಡ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card-body bot_background" id="response" style="overflow-y: auto;height: 333px;  ">
+                <marquee class="bot-marquee" id="botMarquee" width="100%" direction="left" height="20px">
+                    <span id="botMarqueeText">
+          During emergency Dial 112 police helpline, 1098 women helpline, 1930 for Cybercrime
+		  </span>
+                </marquee>
+                <div class="d-flex flex-column">
+                    <div class="card border-0 bot_background" style="padding: 0px;">
+                        <div class="card-body text-center " style="padding: 0px;">
+                            <!-- <p class="card-text" id='welcometextid'> Namaste &#128591;</p> -->
+                            <!-- <img src="/static/images/Azadi-Ka-Amrit-Mahotsav-Logo.png" alt="" style="width: 140px;" /> -->
+                            <!-- iframe style = "border: none;" frameborder=0 width="300" height="200" src="https://youtube.com/embed/-J-8Dserp4w"></iframe -->
+                            <img src="/static/images/Azadi-Ka-Amrit-Mahotsav-Logo.png" alt="" style="width: 140px;" />
+                            <video id="banner_video" width="300" controls controlsList="nodownload" poster="/static/images/ksp-logo_300_168.jpg" preload="metadata">
+      <source src="/static/video/112_latest.mp4" type="video/mp4">
+    </video>
+                            <!-- <iframe style = "border: none;" frameborder=0 width="300" height="200" src="/static/images/Azadi-Ka-Amrit-Mahotsav-Logo.png"></iframe> -->
+                        </div>
+                    </div>
+
+                    <div class="mb-5" style="padding: 0px 15px;">
+                        <div class="icons-container">
+                            <div class="icon-white tabicon" id="idtraffic">
+                                <img src="/static/images/traffic.png" alt="" style="width: 35px;" />
+                                <p id="p_idtraffic" class="bot-generalfont">Traffic</p>
+                            </div>
+                            <div class="icon-white tabicon" id="idcybercrime">
+                                <img src="/static/images/cybercrime.png" alt="" style="width: 35px;" />
+                                <p id="p_idcybercrime" class="bot-generalfont">Cyber Crime</p>
+                            </div>
+                            <div class="icon-white tabicon" id="idwomen">
+                                <img src="/static/images/women.png" alt="" style="width: 28px;" />
+                                <p id="p_idwomen" class="bot-generalfont">Women & Children</p>
+                            </div>
+                            <div class="icon-white tabicon" id="idsrcitizen">
+                                <img src="/static/images/seniorcitizen.png" alt="" style="width: 32px;" />
+                                <p id="p_idsrcitizen" class="bot-generalfont">
+                                    Senior Citizen
+                                </p>
+                            </div>
+                            <div class="icon-white tabicon" id="idnuisance">
+                                <img src="/static/images/nuisance.png" alt="" style="width: 30px;" />
+                                <p id="p_idnuisance" class="bot-generalfont">
+                                    Public Nuisance
+                                </p>
+                            </div>
+                            <div class="icon-white tabicon" id="idfeedback">
+                                <img src="/static/images/feedback.png" alt="" style="width: 30px;" />
+                                <p id="p_idfeedback" class="bot-generalfont">Feedback</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer ">
+                <div id="submenuid" style="display:none;">
+                    <div class="d-flex justify-content-around flex-wrap align-content-center " style="margin: -13px 0px 8px 0px;" id="tab_submenu">
+                        <!--<div class="btn-group dropup icon-small-menu">
+              <img class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" src="/static/images/lang.png"
+                alt="" style="width: 25px;" />
+              <div class="dropdown-menu" id="langselectmenuid">
+                <a class="dropdown-item" href="#" value="en-IN">English</a>
+                <a class="dropdown-item" href="#" value="kn-IN">ಕನ್ನಡ</a>
+              </div>
+            </div>-->
+
+                        <div class="icon-small-menu" id="sm_idtraffic">
+                            <img src="/static/images/traffic.png" alt="" style="width: 25px;" />
+                        </div>
+                        <div class="icon-small-menu" id="sm_idcybercrime">
+                            <img src="/static/images/cybercrime.png" alt="" style="width: 25px;" />
+                        </div>
+                        <div class="icon-small-menu" id="sm_idwomen">
+                            <img src="/static/images/women.png" alt="" style="width: 25px;" />
+                        </div>
+                        <div class="icon-small-menu" id="sm_idsrcitizen">
+                            <img src="/static/images/seniorcitizen.png" alt="" style="width: 25px;" />
+                        </div>
+                        <div class="icon-small-menu" id="sm_idnuisance">
+                            <img src="/static/images/nuisance.png" alt="" style="width: 25px;" />
+                        </div>
+                        <div class="icon-small-menu" id="sm_idfeedback">
+                            <img src="/static/images/feedback.png" alt="" style="width: 25px;" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex px-0" style="position:relative">
+                    <div class="test"></div>
+                    <div class="d-flex speech flex-grow-1" style="border-color: #8D8392; border-radius: 5px;">
+                        <input type="text" class="form-control p-2 flex-grow-1" placeholder="Type message ..." aria-label="Recipient's username" aria-describedby="button-addon2" id="textAreaExample" />
+                        <img id="voicebtn" src="/static/images/mic.gif" />
+                    </div>
+                    <a href="#" id="submit-button">
+            <img src="/static/images/send.png" alt="" style="width: 40px;" />
+          </a>
+                </div>
+                <div class="d-flex px-0" style="position:relative">
+                    <p class="text-muted mt-1" style="text-align:center">⚡ <i>Powered by</i> Rezler Systems</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--</div>
+</div> -->
+
+    <script nonce="lAJzk5xRD5cXxh7aweOFHrH6Qg_tSsD8">
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123) {
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
+                return false;
+            }
+            if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
+                return false;
+            }
+        }
+    </script>
+
+    <script nonce="lAJzk5xRD5cXxh7aweOFHrH6Qg_tSsD8">
+        document.getElementById("voicebtn").addEventListener('click', startVoiceDictation);
+        document.getElementById("clearConversationBtn").addEventListener('click', clearConversation);
+        document.getElementById("minimizeConversationBtn").addEventListener('click', minimizeConversation);
+        document.getElementById("closeConversationBtn").addEventListener('click', closeConversation);
+        $("#response").on("click", '.likebtn, .dislikebtn, .autoSuggQn', function() {
+            if ($(this).hasClass("likebtn")) {
+                likeClick($(this).attr('id'))
+            } else if ($(this).hasClass("dislikebtn")) {
+                dislikeClick($(this).attr('id'))
+            } else if ($(this).hasClass("autoSuggQn")) {
+                let itemId = $(this).attr('id')
+                if (itemId) {
+                    submitQuestion(itemId.replace('_autoQ', ''));
+                }
+            }
+        });
+        var testJson = '{"locationReq": "no", "messageId": "IGXF3E3AA29A", "response": "hello , thank you for asking", "suggestion":[{"question":"Who are you ?","answer": "KPS Bot"},{"question":"How are you ?","answer": "I am fine"}]}';
+        var testJsonObj = JSON.parse(testJson);
+        var isVoiceMsg = false;
+
+        function submitForm() {
+            var str = $("#textAreaExample").val();
+            if (str.trim().length === 0) {
+                return;
+            }
+            str = str.trim();
+            str = str.replace(/['"]/g, "");
+            final_transcript = "";
+            //isVoiceMsg = false;
+            if (currentLanguage != "en-IN") {
+                fetchTranslatedData(str)
+            } else {
+                askQuestion(str, "");
+            }
+        }
+
+        function fetchTranslatedData(str) {
+            var sourcelang = "kn";
+            var targetLang = "en";
+            var url =
+                'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' +
+                sourcelang +
+                '&tl=' +
+                targetLang +
+                '&dt=t&q=' +
+                encodeURI(str);
+            console.log("google url : " + url);
+            let fetchRes = fetch(url);
+            fetchRes.then(res =>
+                res.json()).then(d => {
+                console.log("got this data " + (d[0][0][0]));
+                askQuestion(d[0][0][0], str);
+            });
+        }
+
+        function askQuestion(str, otherLang) {
+            var voiceStr = (isVoiceMsg == true ? "Voice" : "Text");
+            isVoiceMsg = false;
+            var appendText = ""
+            console.log("Current language : ", currentLanguage);
+            if (currentLanguage != "en-IN") {
+                appendText = otherLang;
+                console.log("Other language Question: ", appendText)
+                strtosend =
+                    '{ "querytype": "TEXT_SEARCH", "search_ques_id":"","question":"' +
+                    str + '","local_lang_question":"' + appendText + '","language":"' + currentLanguage + '","isVoice":"' + voiceStr + '"}';
+            } else {
+                appendText = str;
+                strtosend =
+                    '{ "querytype": "TEXT_SEARCH", "search_ques_id":"","question":"' +
+                    str + '","local_lang_question":"","language":"' + currentLanguage + '","isVoice":"' + voiceStr + '"}';
+            }
+            const botElement = "<div class='bot-element d-flex flex-row justify-content-end mb-4'><div><p class='p-3 ms-3 small mb-0 bot-userchatbox'>" +
+                "</p><p class='small ms-3 mb-3 rounded-3 text-muted'>" + getCurrentDateTime() +
+                "</p></div><img src='/static/images/UserAwatar.webp' alt='avatar 1' style='width: 45px; height: 100%;'></div>"
+
+            const element = document.createElement('div');
+            element.innerHTML = botElement;
+            element.querySelector('.bot-userchatbox').innerText = appendText;
+            $("#response").append(element);
+
+
+            console.log("JSON to send: ", strtosend)
+            // $("#response").append(
+
+            // );
+
+            addTypingIcon();
+            scrollDown();
+            const json = (function(raw) {
+                try {
+                    return JSON.parse(raw);
+                } catch (err) {
+                    console.log("Parse error :", strtosend);
+                    return false;
+                }
+            })(strtosend);
+            if (json == false) {
+                console.log("Parse json error :", strtosend);
+                return;
+            }
+            console.log("Parse json success :", strtosend);
+
+            $.ajax({
+                type: "POST",
+                url: "/chatbot/getchatresponse",
+                timeout: 100000,
+                data: JSON.stringify(json),
+                dataType: "json",
+                contentType: "application/json",
+                success: function(result) {
+                    updateNetworkStatus(true);
+                    var isDeferredRes = false;
+                    var responseId = result.messageId;
+                    clearTypingIcon();
+                    if (result.locationReq == "yes") {
+                        isDeferredRes = true;
+                        deferredRes = result.response;
+                        deferredReq = str;
+                        deferredResId = result.messageId;
+                        deferredCategoryType = result.locationReqType;
+                        //console.log("Location Request type : ",result.locationReqType)
+                        if (client_longitude == 0 || client_latitude == 0) {
+                            getLocation();
+                        } else {
+                            reqNearCenter(deferredRes, deferredResId, result.locationReqType);
+                        }
+                    }
+                    if (isDeferredRes == false) {
+                        botResponse(result.response, result.messageId, true, true);
+                        $("#textAreaExample").val("");
+                    }
+
+                    if (result.hasOwnProperty("suggestion")) {
+                        clearAutoQuestion();
+                        //console.log("result have suggestion keyword with length : ",result.suggestion.length);
+                        setTimeout(function() {
+                            suggestionQuestion(result.suggestion);
+                        }, 2000);
+                    } else {
+                        console.log("Response have't suggestion question");
+                    }
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    // if (XMLHttpRequest.readyState == 4) {
+                    //       // HTTP error (can be checked by XMLHttpRequest.status and XMLHttpRequest.statusText)
+                    //       updateNetworkStatus(true);
+                    //   }
+                    //   else if (XMLHttpRequest.readyState == 0) {
+                    //       // Network error (i.e. connection refused, access denied due to CORS, etc.)
+
+                    //   }
+                    //   else {
+                    //       // something weird is happening
+                    //   }
+                    updateNetworkStatus(false);
+                    scrollDown();
+                }
+            });
+        }
+
+
+        function suggestionQuestion(suggestionArray) {
+            //console.log("JSON Suggestion array length : ",suggestionArray.length);
+            if (suggestionArray.length == 0) {
+                return;
+            }
+            var autoQueStr =
+                '<div id="autoquestion" class="bot-element" ><div style="display: flex; flex-direction: column; margin-left: 16px; margin-top: 16px;"><div style="color: black; font-weight: bold; padding: 4px;"><img src="/static/images/autoQuestion.png" style="width: 25px; margin-right: 8px;"><span>You may also try</span></div><div style="color: rgb(7, 120, 251); display: flex; flex-direction: column; padding-left: 8px;">';
+
+            for (var itemId in suggestionArray) {
+                if (suggestionArray[itemId].hasOwnProperty("question") == false) {
+                    continue;
+                }
+                autoQueStr += '<div style="cursor: pointer; width: fit-content; margin-top: 6px;">\
+				<img src="/static/images/rightArrow.png" style="width: 13px; margin-right: 8px;">\
+				<span class="autoSuggQn" style="font-size: 14px;" id ="' + itemId + '_autoQ">' + suggestionArray[itemId].question + '</span>\
+			</div>';
+
+            }
+            autoQueStr += '</div></div></div>'
+            $("#response").append(autoQueStr);
+        }
+
+        $('.dropdown-item').click(function() {
+            var selectedLang = $(this).text();
+
+            currentLanguage = getLanguageCode(selectedLang);
+            console.log(currentLanguage);
+            document.getElementById("langbtnid").innerHTML = $(this).text();
+
+            if (currentLanguage == "kn-IN") {
+                console.log("ಇಲ್ಲಿ ಬರೆಯಿರಿ ...");
+                kannadaLangPorting();
+            } else if (currentLanguage == "en-IN") {
+                console.log("English");
+                englishLangPorting();
+            } else if (currentLanguage == "hi-IN") {
+                hindiLangPorting();
+            }
+        });
+
+        function englishLangPorting() {
+            $('#textAreaExample').attr("placeholder", "Type message ...");
+            document.getElementById("header1").innerHTML = "Karnataka State Police";
+            document.getElementById("header2").innerHTML = "Government of Karnataka";
+            document.getElementById("botMarqueeText").innerHTML = "During emergency Dial 112 police helpline, 1098 women helpline, 1930 for Cybercrime";
+            document.getElementById("p_idtraffic").innerHTML = "Traffic";
+            document.getElementById("p_idcybercrime").innerHTML = "Cyber Crime";
+            document.getElementById("p_idwomen").innerHTML = "Women & Children";
+            document.getElementById("p_idnuisance").innerHTML = "Public Nuisance";
+            document.getElementById("p_idfeedback").innerHTML = "Feedback";
+            document.getElementById("p_idsrcitizen").innerHTML = "Senior Citizen";
+
+            document.getElementById("feedbackHeader").innerHTML = "Feedback";
+            document.getElementById("feedbackSatisfied").innerHTML = "Satisfied"
+            document.getElementById("feedbackNotSatisfied").innerHTML = "Not Satisfied"
+            if (document.getElementById("commentsection").style.display == "none") {
+                document.getElementById("commentText").innerHTML = "Add comment  >>"
+            } else {
+                document.getElementById("commentText").innerHTML = "Hide comment <<"
+            }
+
+            $('#name').attr("placeholder", "Name");
+            $('#contactno').attr("placeholder", "Contact number");
+            $('#comment').attr("placeholder", "Comment here");
+            document.getElementById("feedbackSubmit").innerHTML = "SUBMIT";
+            document.getElementById("feedbackClose").innerHTML = "Close";
+        }
+
+        function kannadaLangPorting() {
+            $('#textAreaExample').attr("placeholder", "ಇಲ್ಲಿ ಬರೆಯಿರಿ ...");
+            document.getElementById("header1").innerHTML = "ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್";
+            document.getElementById("header2").innerHTML = "ಕರ್ನಾಟಕ ಸರ್ಕಾರ";
+
+            document.getElementById("botMarqueeText").innerHTML = "ತುರ್ತು ಸಮಯದಲ್ಲಿ ಪೊಲೀಸ್ ಸಹಾಯವಾಣಿ 112, 1098 ಮಹಿಳಾ ಸಹಾಯವಾಣಿ, 1930 ಸೈಬರ್ ಅಪರಾಧಕ್ಕಾಗಿ ಡಯಲ್ ಮಾಡಿ";
+            document.getElementById("p_idtraffic").innerHTML = "ಸಂಚಾರ";
+            document.getElementById("p_idcybercrime").innerHTML = "ಸೈಬರ್ ಅಪರಾಧ"
+            document.getElementById("p_idwomen").innerHTML = "ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳು"
+            document.getElementById("p_idsrcitizen").innerHTML = "ಹಿರಿಯ ನಾಗರಿಕ"
+            document.getElementById("p_idnuisance").innerHTML = "ಸಾರ್ವಜನಿಕ ತೊಂದರೆ"
+            document.getElementById("p_idfeedback").innerHTML = "ಪ್ರತಿಕ್ರಿಯೆ"
+
+            document.getElementById("feedbackHeader").innerHTML = "ಪ್ರತಿಕ್ರಿಯೆ"
+            document.getElementById("feedbackSatisfied").innerHTML = "ತೃಪ್ತಿಯಾಯಿತು"
+            document.getElementById("feedbackNotSatisfied").innerHTML = "ಅತೃಪ್ತ"
+            if (document.getElementById("commentsection").style.display == "none") {
+                document.getElementById("commentText").innerHTML = "ಕಾಮೆಂಟ್ಗಳನ್ನು ಸೇರಿಸಿ >>"
+            } else {
+                document.getElementById("commentText").innerHTML = "ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ <<"
+            }
+            $('#name').attr("placeholder", "ಹೆಸರು");
+            $('#contactno').attr("placeholder", "ಸಂಪರ್ಕ ಸಂಖ್ಯೆ");
+            $('#comment').attr("placeholder", "ಇಲ್ಲಿ ಕಾಮೆಂಟ್ ಮಾಡಿ");
+            document.getElementById("feedbackSubmit").innerHTML = "ಸಲ್ಲಿಸು";
+            document.getElementById("feedbackClose").innerHTML = "ಮುಚ್ಚಿ";
+        }
+
+        function hindiLangPorting() {
+            $('#textAreaExample').attr("placeholder", "संदेश लिखें ...");
+            //$('#welcometextid').text("नमस्ते &#128591;");
+        }
+
+        function getLanguageCode(language) {
+            var code = "en-IN";
+            switch (language) {
+                case "Hindi":
+                    code = "hi-IN";
+                    break;
+                case "English":
+                    code = "en-IN";
+                    break;
+                case "ಕನ್ನಡ":
+                    code = "kn-IN";
+                    break;
+                default:
+                    code = "en-IN"
+
+            }
+            return code;
+        }
+
+        function getLocationName(res) {
+            var commonWords = ['i', 'a', 'me', 'about', 'my', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'com', 'de', 'en', 'for', 'from', 'how', 'in', 'is', 'it', 'la', 'of', 'on', 'or', 'that', 'the', 'this', 'to', 'was', 'what', 'when', 'where', 'who', 'will', 'with', 'und', 'the', 'www', 'police', 'station', 'woman', 'women', 'near', 'cyber',
+                'address'
+            ];
+            var text = res;
+            text = text.toLowerCase().replace(/[^\w\d ]/g, '');
+            var result = text.split(' ');
+            result = result.filter(function(word) {
+                return commonWords.indexOf(word) === -1;
+            });
+
+            // Unique words
+            //result = result.unique();
+            //console.log("Type of result: ",typeof(result), " result : ", result);
+            if (result.length == 0 || result[0].length == 0) {
+                return "";
+            }
+
+            return result[0];
+        }
+
+        function reqNearCenter(res, resId, locReqType) {
+            //client_longitude = 75.775424
+            //client_latitude = 13.320542
+            var langStr = ""
+            if (currentLanguage == "en-IN") {
+                langStr = "en"
+            } else {
+                langStr = "kn"
+            }
+            strtosend =
+                '{"loc": [' +
+                client_latitude +
+                "," +
+                client_longitude +
+                '], "radius":100,"category":' +
+                locReqType + "," +
+                '"locationName":"' + getLocationName(deferredReq) + '",' +
+                '"lang":"' + langStr + '"' +
+                ', "state":"Karnataka"' +
+                "}";
+            //console.log("Json data psDetail : ",strtosend);
+            const json = (function(raw) {
+                try {
+                    return JSON.parse(raw);
+                } catch (err) {
+                    return false;
+                }
+            })(strtosend);
+            if (json == false) {
+                console.log("Error in parsing location request json :", strtosend)
+                return;
+            }
+            $.ajax({
+                type: "POST",
+                url: "https://www.subhahu.com/api/psDetails",
+                // url: "https://beatmonitor.in/api/psDetails",
+                // url: "/chatbot/getpsDetails",
+                timeout: 10000,
+                data: JSON.stringify(json),
+                dataType: "json",
+                contentType: "application/json",
+                success: function(result) {
+                    if (result.hasOwnProperty("nearbyStations") && result.nearbyStations.length > 0) {
+                        res = res.replace("@location", "below location");
+                        var cardHeaderStr = detailStr = nameStr = addressStr = ""
+                        var name = "";
+                        var address = "";
+                        if (currentLanguage == "en-IN") {
+                            cardHeaderStr = "Nearest Police station";
+                            detailStr = "Details";
+                            addressStr = "Address";
+                            nameStr = "Name";
+                            name = result["nearbyStations"][0].name;
+                            address = result["nearbyStations"][0].address;
+                        } else {
+                            cardHeaderStr = "ಹತ್ತಿರದ ಪೊಲೀಸ್ ಠಾಣೆ";
+                            detailStr = "ವಿವರಗಳು";
+                            nameStr = "ಹೆಸರು";
+                            addressStr = "ವಿಳಾಸ";
+                            name = result["nearbyStations"][0].name_kn;
+                            address = result["nearbyStations"][0].address_kn;
+                        }
+                        ps_card = "<div class='bot-element d-flex flex-row justify-content-start mb-4'><div class='card' style='width: 15rem; border-color: #8D8392'><div class='card-header' style='border-color: #8D8392'>" + cardHeaderStr + "</div><div class='card-body'><h5 class='card-title'>" + detailStr + "</h5><p class='card-text small'><br><b>" + nameStr + ":</b> " +
+                            name +
+                            "<br> <b>" + addressStr + ":</b> " +
+                            address +
+                            "<br><br><img src='/static/images/phone_no.png' alt='Phone No.' style='width: 20px;'>" +
+                            result["nearbyStations"][0].phone +
+                            "</p><a href='https://www.google.com/maps/search/?api=1&query=" +
+                            result["nearbyStations"][0].loc[0] +
+                            "," +
+                            result["nearbyStations"][0].loc[1] +
+                            "' target='_blank'><img src='/static/images/map.png' alt='Location' style='width: 50px;'></a> </div></div></div>";
+
+                        botResponse(res, resId, false, true);
+
+                        $("#response").append(ps_card);
+                        scrollDown();
+                    } else {
+                        res = res.replace("@location", "");
+                        botResponse(res, resId, true, true);
+                    }
+                    $("#textAreaExample").val("");
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    res = res.replace("@location", "");
+                    botResponse(res, resId, true, true);
+                    $("#textAreaExample").val("");
+                }
+            });
+        }
+
+        function botResponse(res, responseId, isScroll, isShowLike) {
+            //console.log("Messageid : ", responseId, "isScroll :", isScroll);
+            clearTypingIcon();
+            var feedbHtml = "";
+            if (isShowLike) {
+                feedbHtml = "<div class='ml-auto' >\
+                <div class='likebtn' style = 'display: inline-block;' id = '" + likeBtnPrefix + responseId + "'><img src='/static/images/like.png' class='likeicon' alt='' style='width: 20px;'></div>\
+                <div class='dislikebtn' style = 'display: inline-block;' id = '" + dislikeBtnPrefix + responseId + "'><img src='/static/images/dislike.png' class='likeicon' alt='' style='width: 18px;'></div>\
+              </div>";
+            } else {
+                feedbHtml = "<div class='mr-auto  ml-5' ></div>";
+            }
+
+            $("#response").append(
+                "<div class='bot-element d-flex flex-row justify-content-start mb-4'>\
+        <img src='/static/images/PoliceAwatar_new.png' alt='avatar 1' style='width: 65px; height: 100%;''>\
+        <div>\
+            <p class='p-3 me-3 small mb-0 bot-aichatbox text-justify '>" + res + "</p>\
+            <div class='d-flex'>\
+              <p style = 'display: inline-block;' class='small me-3 rounded-3 text-muted '>" + getCurrentDateTime() + "</p>" + feedbHtml + "\
+            </div>\
+        </div>\
+      </div>"
+            );
+
+            if (isScroll) {
+                scrollDown();
+            }
+        }
+
+
+        function addTypingIcon() {
+            $("#response").append(
+                "<div id = 'typing_icon' class='bot-element d-flex flex-row justify-content-start mb-4'><img src='/static/images/PoliceAwatar_new.png' alt='avatar 1' style='width: 65px; height: 100%;''><div><img src='/static/images/giphy.gif' alt='avatar 1' style='width: 30px; height: 70%;'></div> </div>"
+            );
+        }
+
+        function clearTypingIcon() {
+            $("#response")
+                .find("#typing_icon")
+                .remove();
+        }
+
+        function clearAutoQuestion() {
+            var autoQDiv = document.getElementById("autoquestion");
+            if (autoQDiv != null) {
+                while (autoQDiv.firstChild) {
+                    autoQDiv.removeChild(autoQDiv.firstChild);
+                }
+                $("#response")
+                    .find("#autoquestion")
+                    .remove();
+            }
+        }
+
+        function showError(error) {
+            console.log("Error: ", error.json);
+            response = deferredRes.replace("@location", "");
+            $("#response").append(
+                "<div class='bot-element d-flex flex-row justify-content-start mb-4'><img src='/static/images/PoliceAwatar_new.png' alt='avatar 1' style='width: 65px; height: 100%;''> <div><p class='p-3 me-3 border small mb-0' style='border-radius: 15px; background-color: #fbfbfb;'>" +
+                response +
+                "</p><p class='small me-3 mb-3 rounded-3 text-muted d-flex justify-content-end'>" +
+                getCurrentDateTime() +
+                "</p></div></div>"
+            );
+            $("#textAreaExample").val("");
+            scrollDown();
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    console.log("User denied the request for Geolocation.");
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    console.log("Location information is unavailable.");
+                    break;
+                case error.TIMEOUT:
+                    console.log("The request to get user location timed out.");
+                    break;
+                case error.UNKNOWN_ERROR:
+                    console.log("An unknown error occurred.");
+                    break;
+            }
+        }
+
+        $(".test").click(function() {
+            if (arrowFlag == false) {
+                document.getElementById("submenuid").style.display = "none";
+                arrowFlag = true;
+            } else {
+                document.getElementById("submenuid").style.display = "block";
+                arrowFlag = false;
+            }
+        });
+
+        /*$(".dropdown-item").click(function () {
+          var selectedLang = $(this).text();
+
+          currentLanguage = getLanguageCode(selectedLang);
+          console.log( currentLanguage);
+
+          console.log( currentLanguage);
+          var botMarquee = document.getElementById("botMarqueeText")   
+          if(currentLanguage == "kn-IN")
+          {
+           console.log( "ಇಲ್ಲಿ ಬರೆಯಿರಿ ...");
+           $('#textAreaExample').attr("placeholder", "ಇಲ್ಲಿ ಬರೆಯಿರಿ ...");
+           botMarquee.innerHTML = "ತುರ್ತು ಸಮಯದಲ್ಲಿ ಪೊಲೀಸ್ ಸಹಾಯವಾಣಿ 112, 1098 ಮಹಿಳಾ ಸಹಾಯವಾಣಿ, 1930 ಸೈಬರ್ ಅಪರಾಧಕ್ಕಾಗಿ ಡಯಲ್ ಮಾಡಿ";
+           document.getElementById("p_idtraffic").innerHTML = "ಸಂಚಾರ";
+           document.getElementById("p_idcybercrime").innerHTML = "ಸೈಬರ್ ಅಪರಾಧ"
+           document.getElementById("p_idwomen").innerHTML = "ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳು"
+           document.getElementById("p_idsrcitizen").innerHTML = "ಹಿರಿಯ ನಾಗರಿಕ"
+           document.getElementById("p_idnuisance").innerHTML = "ಸಾರ್ವಜನಿಕ ತೊಂದರೆ"
+           document.getElementById("p_idfeedback").innerHTML = "ಪ್ರತಿಕ್ರಿಯೆ"
+          }
+          else if(currentLanguage == "en-IN")
+          {
+            console.log( "English");
+            $('#textAreaExample').attr("placeholder", "Type message ...");
+            botMarquee.innerHTML = "During emergency Dial 112 police helpline, 1098 women helpline, 1930 for Cybercrime";
+            document.getElementById("p_idtraffic").innerHTML = "Traffic";
+            document.getElementById("p_idcybercrime").innerHTML = "Cyber Crime";
+            document.getElementById("p_idwomen").innerHTML = "Women & Children";
+            document.getElementById("p_idnuisance").innerHTML = "Public Nuisance";
+            document.getElementById("p_idfeedback").innerHTML = "Feedback";
+            document.getElementById("p_idsrcitizen").innerHTML = "Senior Citizen";
+          }
+          else if(currentLanguage == "hi-IN")
+          {
+            $('#textAreaExample').attr("placeholder", "संदेश लिखें ...");
+            //$('#welcometextid').text("नमस्ते &#128591;");
+          }
+
+        });*/
+    </script>
+
+    <div class="modal fade" id="feedbackModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form>
+                    <h3 style="text-align:center"><b id="feedbackHeader">Feedback</b></h3>
+
+                    <br>
+                    <div class="mt-4 btn-block">
+                        <div class='mr-5' style='display: inline-block;border:0' id="likeFeedback"><img id="likefeedbackicon" src='/static/images/smile_select.png' alt='' style='width: 50px;'>
+                            <p id="feedbackSatisfied">Satisfied</p>
+                        </div>
+                        <div class='' style='display: inline-block;border:0' id="dislikeFeedback"><img id="dislikefeedbackicon" src='/static/images/sad_select.png' alt='' style='width: 50px;'>
+                            <p id="feedbackNotSatisfied">Not Satisfied</p>
+                        </div>
+                    </div>
+
+                    <a href="#" id="commentText">Add comment >> </a>
+                    <div id="commentsection" style="display:none">
+                        <input class="form-control" style="margin-bottom: 2px" id="name" tabindex="1" type="text" placeholder="Name" />
+                        <input class="form-control" style="margin-bottom: 2px" tabindex="2" id="contactno" type="tel" placeholder="Contact number" pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}" />
+                        <textarea class="form-control" style="margin-bottom: 5px" tabindex="3" id="comment" rows="4" cols="50" placeholder="Comment here"></textarea>
+                    </div>
+
+                    <div class="mt-4 btn-block">
+                        <button type="submit" class="feedbackbutton" id="feedbackSubmit" tabindex="4" data-dismiss="modal" href="/">
+              SUBMIT
+            </button>
+                        <button type="button" class=" btn-secondary feedbackbutton" id="feedbackClose" tabindex="5" data-dismiss="modal">
+              Close
+            </button>
+                    </div>
+                    <p class="text-muted mt-1" style="text-align:center">⚡ <i>Powered by</i> Rezler Systems</p>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script nonce="lAJzk5xRD5cXxh7aweOFHrH6Qg_tSsD8">
+        document.getElementById("likeFeedback").addEventListener("click", likefeedback)
+        document.getElementById("dislikeFeedback").addEventListener("click", dislikefeedback)
+        document.getElementById("commentText").addEventListener("click", displayComment)
+        document.getElementById("feedbackSubmit").addEventListener("click", feedbacksubmit)
+        document.getElementById("feedbackClose").addEventListener("click", feedbackClose)
+
+        var likeImageUrl = "/static/images/color_like.png";
+        var dislikeImageUrl = "/static/images/color_dislike.png";
+        var defaultLikeImageUrl = "/static/images/like.png";
+        var defaultDislikeImageUrl = "/static/images/dislike.png";
+    </script>
+</body>
+
+</html>

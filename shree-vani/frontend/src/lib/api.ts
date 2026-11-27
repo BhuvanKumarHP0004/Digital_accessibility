@@ -2,7 +2,7 @@
  * Digital Accessibility and Evaluation of Public Websites API Client
  */
 
-const API_BASE = (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE) || "http://localhost:8000/api";
+export const API_BASE = (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE) || "http://localhost:8000/api";
 
 export interface ScoreBreakdown {
   critical_count: number;
@@ -223,6 +223,56 @@ export const api = {
     });
     if (!res.ok) throw new Error("Failed to execute re-scan");
     return res.json();
+  },
+
+  async recognizeGesture(
+    landmarks: Array<{ x: number; y: number; z?: number }>
+  ): Promise<{
+    sign: string;
+    phrase: string;
+    confidence: number;
+    is_confident: boolean;
+    engine: string;
+  }> {
+    const res = await fetch(`${API_BASE}/assistant/recognize-gesture`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ landmarks }),
+    });
+    if (!res.ok) throw new Error("Gesture recognition service failed");
+    return res.json();
+  },
+
+  async getLocalSites(): Promise<
+    Array<{
+      key: string;
+      id: string;
+      name: string;
+      url: string;
+      sector: string;
+      source: string;
+    }>
+  > {
+    const res = await fetch(`${API_BASE}/resources/sites`);
+    if (!res.ok) throw new Error("Failed to load local resource sites");
+    return res.json();
+  },
+
+  async auditLocalSite(siteKey: string): Promise<AuditData> {
+    const res = await fetch(`${API_BASE}/resources/audit/${siteKey}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Local site audit failed" }));
+      throw new Error(err.detail || `Failed to audit local site: ${siteKey}`);
+    }
+    return res.json();
+  },
+
+  getLocalProblemPreviewUrl(siteKey: string): string {
+    return `${API_BASE}/resources/preview/${siteKey}/problem`;
+  },
+
+  getLocalSolutionPreviewUrl(siteKey: string): string {
+    return `${API_BASE}/resources/preview/${siteKey}/solution`;
   },
 };
 

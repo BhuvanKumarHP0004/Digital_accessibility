@@ -1,0 +1,255 @@
+.bot_background {
+    background-color: #fefdff;
+}
+
+.bot_header {
+    background-color: #784caae8;
+    /* background-color: rgb(123,74,170) */
+}
+
+.bot-marquee {
+    font-size: 0.875em;
+    color: #784caae8;
+}
+
+.bot-subtab {
+    background-color: #e4d5e9;
+}
+
+.bot-userchatbox {
+    font-family: 'Poppins';
+    border-radius: 18px;
+    background-color: #e2e2e2f7;
+    border-color: #c5c5c5;
+    border-style: solid;
+    border-width: thin;
+    font-size: 13px;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 12px;
+    color: #2a2a2b;
+    border-top-left-radius: 14px;
+    border-bottom-right-radius: 0;
+}
+
+.bot-aichatbox {
+    font-family: 'Poppins';
+    border-radius: 18px;
+    background-color: rgba(120, 76, 170, 0.91);
+    border-color: #66369cab;
+    border-style: solid;
+    border-width: thin;
+    font-size: 13px;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 12px;
+    color: whitesmoke;
+    border-top-right-radius: 14px;
+    border-bottom-left-radius: 0;
+}
+
+.bot-generalfont {
+    font-family: 'Poppins';
+    font-size: 13px;
+}
+
+form {
+    font-family: 'Poppins';
+    font-size: 12px;
+    color: #666;
+    line-height: 22px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 0 8px #cc7a00;
+}
+
+.btn-block {
+    margin: auto;
+    text-align: center;
+}
+
+.feedbackbutton {
+    width: 100px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #cc7a00;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.feedbackbutton:hover {
+    background: #ff9800;
+}
+
+.langbutton {
+    width: 60px;
+    height: 24px;
+    border: none;
+    border-radius: 15px;
+    background: #784caae8;
+    font-size: 10px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.langbutton:hover {
+    background: #462a66e8;
+}
+
+.langdropdown {
+    min-width: 25px !important;
+    min-height: 10px !important;
+    background: #8659bbe8;
+}
+
+.langdropdownitem {
+    font-size: 10px;
+    color: #fff;
+}
+
+.langdropdownitem:hover {
+    background: #8f68bbe8;
+    color: #fff;
+    font-weight: bold;
+}
+
+.likebtn {
+    cursor: pointer;
+}
+
+.likeicon {
+    transition: transform .4s;
+}
+
+.likeicon:hover {
+    transform: scale(1.5);
+}
+
+.tabicon {
+    transition: transform .4s;
+}
+
+.tabicon:hover {
+    transform: scale(1.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    font: 12px/3 sans-serif;
+}
+
+.ui-autocomplete {
+    position: absolute;
+    top: 100%;
+    left: 20px !important;
+    z-index: 1000;
+    display: none;
+    float: left;
+    min-width: 160px;
+    width: 360px !important;
+    padding: 5px 0;
+    margin: 2px 0 0;
+    list-style: none;
+    font-size: 13px;
+    text-align: left;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    *border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    background-clip: padding-box;
+}
+
+.ui-autocomplete>li>div {
+    display: block;
+    padding: 3px 6px;
+    clear: both;
+    font-weight: normal;
+    line-height: 1.42857143;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.ui-state-hover,
+.ui-state-active,
+.ui-state-focus {
+    text-decoration: none;
+    color: #262626;
+    background-color: #e0dfdf;
+    cursor: pointer;
+}
+
+.ui-helper-hidden-accessible {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.ui-autocomplete-disabled {
+    display: none !important
+}
+
+.speech {
+    border: 1px solid #ddd;
+    padding: 0;
+    margin: 0;
+}
+
+.speech input {
+    border: 0;
+    display: inline-block;
+    height: 40px;
+}
+
+.speech img {
+    float: right;
+    width: 40px;
+}
+
+@keyframes mynewmove {
+    from {
+        border-width: 1px;
+    }
+    to {
+        border-width: 3px;
+    }
+}
+
+.bottomdown-arrow {}
+
+.bottomdown-arrow:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    margin: -5x auto;
+    width: 0;
+    height: 0;
+    border-top: 14px solid #6a0136;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+}
+
+.bottomup-arrow {}
+
+.bottomup-arrow:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    margin: -5x auto;
+    width: 0;
+    height: 0;
+    border-bottom: 14px solid #6a0136;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+}
+
+.test:after {
+    content: "\2807";
+    font-size: 25px;
+}

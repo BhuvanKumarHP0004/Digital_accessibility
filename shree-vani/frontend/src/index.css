@@ -34,6 +34,7 @@
   --color-marigold: var(--accent-saffron);
   --color-marigold-light: #FDE68A;
   --color-terracotta: var(--alert-terracotta);
+  --color-terracotta-hover: #991B1B;
   --color-terracotta-light: #FEE2E2;
   --color-softfill: var(--soft-fill);
   --color-borderfriendly: var(--border-friendly);

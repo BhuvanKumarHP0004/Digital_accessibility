@@ -1,0 +1,94 @@
+.hideDivs {
+    display: none;
+    float: right;
+    width: 100%;
+}
+
+.map-fix {
+    left: 0;
+}
+
+.map-container {
+    text-align: center;
+}
+
+.kar-map {
+    width: 100%;
+}
+
+text,
+polygon,
+image {
+    display: block;
+    letter-spacing: initial;
+    font-size: 14px;
+    font-family: gubbi !important;
+}
+
+.show text,
+.show polygon,
+.show image {
+    display: block !important;
+}
+
+path:hover {
+    fill: rgba(255, 196, 59, 0.5) !important;
+}
+
+.d-table tr:first-child {
+    background: #4CAF50;
+    color: white;
+    font-weight: bold;
+}
+
+.d-table tr:first-child p {
+    font-size: 30px !important;
+}
+
+.d-table td p {
+    font-size: 16px;
+}
+
+.activem:hover polygon,
+.activem:hover image,
+.activem:hover text {
+    display: block !important;
+}
+
+.clickable:hover polygon,
+.clickable:hover image,
+.clickable:hover text {
+    display: block !important;
+}
+
+.activem polygon {
+    display: block !important;
+}
+
+.activem>image,
+.activem>text {
+    display: block !important;
+}
+
+.activem>polygon,
+.activem>path {
+    display: block !important;
+}
+
+.activem text {
+    stroke: none;
+}
+
+.map-svg {
+    width: 377px !important;
+    height: 435px;
+    padding-top: 0px;
+}
+
+.activem {
+    fill: rgb(255, 0, 0);
+    stroke: black;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    display: block !important;
+}

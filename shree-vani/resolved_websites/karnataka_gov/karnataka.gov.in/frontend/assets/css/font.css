@@ -1,0 +1,25 @@
+/*@font-face {
+  font-family: NUDIUNI01E;
+  src: url('https://karnataka.gov.in/frontend/opt1/fonts/NUDI UNI 01E.ttf') format('truetype');
+}*/
+
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+marquee,
+pre,
+td,
+th,
+tr,
+table,
+.chead h1,
+a {
+    font-family: notokan !important;
+}

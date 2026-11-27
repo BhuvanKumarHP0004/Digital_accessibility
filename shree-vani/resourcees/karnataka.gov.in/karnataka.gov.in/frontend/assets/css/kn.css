@@ -1,0 +1,32 @@
+@font-face {
+    src: url('../fonts/fonts/NotoSansKannadaUI-Regular.ttf');
+    font-family: notokan;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+ul,
+a {
+    font-family: notokan !important;
+}
+
+table,
+td,
+th,
+tr,
+td p {
+    text-align: left;
+    font-family: notokan !important;
+}
+
+.wrapper {
+    min-height: 100%;
+    position: relative;
+}

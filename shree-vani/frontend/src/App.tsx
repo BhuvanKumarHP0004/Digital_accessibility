@@ -11,6 +11,7 @@ import { Scorecard } from "./pages/Scorecard";
 import { Reports } from "./pages/Reports";
 import { Settings } from "./pages/Settings";
 import { About } from "./pages/About";
+import { LocalResourceAuditor } from "./pages/LocalResourceAuditor";
 import { usePageTitle } from "./lib/usePageTitle";
 import { LiveAnnouncerProvider } from "./components/ui/LiveAnnouncer";
 
@@ -52,6 +53,7 @@ const AppContent: React.FC = () => {
           <Route path="/" element={<Landing />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/auditor" element={<Auditor />} />
+          <Route path="/local-audit" element={<LocalResourceAuditor />} />
           <Route path="/remediation" element={<Remediation />} />
           <Route path="/assistant" element={<Assistant />} />
           <Route path="/scorecard" element={<Scorecard />} />

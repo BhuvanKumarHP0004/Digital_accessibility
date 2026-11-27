@@ -1,0 +1,46 @@
+.probootstrap-main-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.probootstrap-main-nav>li {
+    position: relative;
+    display: inline-block;
+}
+
+/* Hide dropdown by default */
+
+.probootstrap-main-nav li ul.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ffffff;
+    min-width: 200px;
+    z-index: 9999;
+    padding: 0;
+}
+
+/* Show dropdown on hover */
+
+.probootstrap-main-nav li:hover ul.dropdown-menu {
+    display: block;
+}
+
+/* Dropdown items */
+
+.probootstrap-main-nav li ul.dropdown-menu li {
+    display: block;
+}
+
+.probootstrap-main-nav li ul.dropdown-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: #000;
+    text-decoration: none;
+}
+
+.probootstrap-main-nav li ul.dropdown-menu li a:hover {
+    background: #f2f2f2;
+}
