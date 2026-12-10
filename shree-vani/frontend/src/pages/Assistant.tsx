@@ -1,3 +1,4 @@
+import { API_BASE } from "../lib/api";
 import React, { useState, useEffect, useRef } from "react";
 import {
   HandMetal,
@@ -56,35 +57,49 @@ export const Assistant: React.FC = () => {
     announce(enabled ? "Always read aloud turned ON." : "Voice readout turned OFF.");
   };
 
+  const webSpeechTranscriptRef = useRef<string>("");
+
   // Initialize Speech-to-Text SpeechRecognition
   useEffect(() => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
-      recognition.continuous = false;
+      recognition.continuous = true;
       recognition.interimResults = true;
       recognition.lang = "en-IN";
 
       recognition.onstart = () => {
         setIsListening(true);
+        webSpeechTranscriptRef.current = "";
         announce("Microphone active. Listening for speech...");
       };
 
       recognition.onresult = (event: any) => {
-        const transcript = Array.from(event.results)
-          .map((res: any) => res[0].transcript)
-          .join("");
-        setInputText(transcript);
+        let finalTrans = "";
+        let interimTrans = "";
+        for (let i = 0; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTrans += event.results[i][0].transcript + " ";
+          } else {
+            interimTrans += event.results[i][0].transcript;
+          }
+        }
+        const full = (finalTrans + interimTrans).trim();
+        if (full) {
+          webSpeechTranscriptRef.current = full;
+          setInputText(full);
+        }
       };
 
       recognition.onerror = (event: any) => {
-        console.warn("Speech recognition error:", event.error);
-        setIsListening(false);
-        announce(`Voice input notice: ${event.error}`);
+        console.warn("Web Speech API notice:", event.error);
+        if (event.error !== "no-speech") {
+          announce(`Voice notice: ${event.error}`);
+        }
       };
 
       recognition.onend = () => {
-        setIsListening(false);
+        // Kept alive until explicitly stopped
       };
 
       recognitionRef.current = recognition;
@@ -99,24 +114,7 @@ export const Assistant: React.FC = () => {
     };
   }, []);
 
-  const toggleListening = () => {
-    if (!recognitionRef.current) {
-      // Fallback for browsers without Web Speech API
-      alert("Speech recognition is not supported in this browser. Please use Chrome, Edge, or an equivalent modern browser.");
-      return;
-    }
 
-    if (isListening) {
-      recognitionRef.current.stop();
-      setIsListening(false);
-    } else {
-      try {
-        recognitionRef.current.start();
-      } catch (e) {
-        console.warn("Speech start failed:", e);
-      }
-    }
-  };
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -139,13 +137,226 @@ export const Assistant: React.FC = () => {
     "Explain grievance filing procedures for deaf citizens under GIGW 3.0.",
   ];
 
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const currentAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Play audio using Google Text-to-Speech (gTTS) via backend with fallback to Web Speech API
+  const playGoogleTTS = (text: string) => {
+    if (!text || !text.trim()) return;
+    try {
+      if (currentAudioRef.current) {
+        currentAudioRef.current.pause();
+        currentAudioRef.current = null;
+      }
+
+      const encoded = encodeURIComponent(text);
+      const audioUrl = `${API_BASE}/voice/speak?text=${encoded}&lang=en`;
+      const audio = new Audio(audioUrl);
+      currentAudioRef.current = audio;
+
+      audio.play().catch((err) => {
+        console.warn("Google TTS audio play blocked or failed, falling back to browser synthesis:", err);
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "en-IN";
+          utterance.rate = 0.9;
+          window.speechSynthesis.speak(utterance);
+        }
+      });
+    } catch (e) {
+      console.warn("TTS error:", e);
+    }
+  };
+
   const speakText = (text: string) => {
-    if (!isAudioEnabled || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-IN";
-    utterance.rate = 0.9;
-    window.speechSynthesis.speak(utterance);
+    if (!isAudioEnabled) return;
+    playGoogleTTS(text);
+  };
+
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioProcessorRef = useRef<ScriptProcessorNode | null>(null);
+  const audioSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
+  const pcmBuffersRef = useRef<Float32Array[]>([]);
+  const audioStreamRef = useRef<MediaStream | null>(null);
+
+  // Convert raw Float32Array PCM samples to 16-bit PCM WAV Blob
+  const encodeWAVBlob = (samplesList: Float32Array[], sampleRate: number): Blob => {
+    let totalLen = 0;
+    for (const b of samplesList) totalLen += b.length;
+
+    const merged = new Float32Array(totalLen);
+    let offset = 0;
+    for (const b of samplesList) {
+      merged.set(b, offset);
+      offset += b.length;
+    }
+
+    const buffer = new ArrayBuffer(44 + merged.length * 2);
+    const view = new DataView(buffer);
+
+    const writeString = (pos: number, str: string) => {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(pos + i, str.charCodeAt(i));
+      }
+    };
+
+    writeString(0, "RIFF");
+    view.setUint32(4, 36 + merged.length * 2, true);
+    writeString(8, "WAVE");
+    writeString(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // Linear PCM
+    view.setUint16(22, 1, true); // Mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true); // Byte rate
+    view.setUint16(32, 2, true); // Block align
+    view.setUint16(34, 16, true); // Bits per sample
+    writeString(36, "data");
+    view.setUint32(40, merged.length * 2, true);
+
+    let pcmOffset = 44;
+    for (let i = 0; i < merged.length; i++, pcmOffset += 2) {
+      const s = Math.max(-1, Math.min(1, merged[i]));
+      view.setInt16(pcmOffset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    }
+
+    return new Blob([buffer], { type: "audio/wav" });
+  };
+
+  // Toggle voice recording: runs native Web Speech + direct Web Audio PCM/WAV buffer
+  const startRecording = async () => {
+    webSpeechTranscriptRef.current = "";
+
+    // 1. Web Speech recognition for live instant interim typing
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.start();
+      } catch (e) {
+        console.warn("Web Speech start notice:", e);
+      }
+    }
+
+    // 2. High-fidelity Web Audio API microphone capture for Google Speech Recognition
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          sampleRate: 16000,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
+      });
+      audioStreamRef.current = stream;
+      pcmBuffersRef.current = [];
+
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const audioCtx = new AudioCtx({ sampleRate: 16000 });
+      audioContextRef.current = audioCtx;
+
+      const source = audioCtx.createMediaStreamSource(stream);
+      audioSourceRef.current = source;
+
+      const processor = audioCtx.createScriptProcessor(4096, 1, 1);
+      audioProcessorRef.current = processor;
+
+      processor.onaudioprocess = (e) => {
+        const inputData = e.inputBuffer.getChannelData(0);
+        pcmBuffersRef.current.push(new Float32Array(inputData));
+      };
+
+      source.connect(processor);
+      processor.connect(audioCtx.destination);
+
+      setIsListening(true);
+      announce("Microphone active. Please speak your question clearly...");
+    } catch (err) {
+      console.warn("Direct microphone capture access warning:", err);
+      if (recognitionRef.current) {
+        setIsListening(true);
+      } else {
+        alert("Microphone permission was denied. Please allow microphone access in your browser settings to speak.");
+      }
+    }
+  };
+
+  const stopRecording = async () => {
+    setIsListening(false);
+
+    // Stop Web Speech
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {}
+    }
+
+    // Stop Web Audio processor and stream
+    if (audioProcessorRef.current && audioSourceRef.current) {
+      try {
+        audioSourceRef.current.disconnect();
+        audioProcessorRef.current.disconnect();
+      } catch {}
+    }
+
+    if (audioContextRef.current) {
+      try {
+        await audioContextRef.current.close();
+      } catch {}
+    }
+
+    if (audioStreamRef.current) {
+      audioStreamRef.current.getTracks().forEach((track) => track.stop());
+    }
+
+    const webSpeechText = webSpeechTranscriptRef.current.trim();
+
+    // If we have captured audio samples, encode to standard 16kHz WAV and send to backend
+    if (pcmBuffersRef.current.length > 0) {
+      announce("Analyzing your spoken voice with Google Speech Recognition...");
+      try {
+        const wavBlob = encodeWAVBlob(pcmBuffersRef.current, 16000);
+        const formData = new FormData();
+        formData.append("audio", wavBlob, "recording.wav");
+        formData.append("lang", "en");
+
+        const res = await fetch(`${API_BASE}/voice/transcribe`, {
+          method: "POST",
+          body: formData,
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const backendTranscript = (data.transcript || "").trim();
+          const finalTranscript = backendTranscript || webSpeechText;
+
+          if (finalTranscript) {
+            setInputText(finalTranscript);
+            announce(`Transcribed: ${finalTranscript}`);
+            handleSendMessage(finalTranscript);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("Backend speech transcribe error:", err);
+      }
+    }
+
+    if (webSpeechText) {
+      setInputText(webSpeechText);
+      announce(`Transcribed: ${webSpeechText}`);
+      handleSendMessage(webSpeechText);
+    } else {
+      announce("No speech detected. Please press Voice, speak into the mic, and click Stop.");
+    }
+  };
+
+  const toggleListening = () => {
+    if (isListening) {
+      stopRecording();
+    } else {
+      startRecording();
+    }
   };
 
   const handleSendMessage = async (customMessage?: string) => {
@@ -442,21 +653,15 @@ export const Assistant: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => {
-                          if ("speechSynthesis" in window) {
-                            window.speechSynthesis.cancel();
-                            const u = new SpeechSynthesisUtterance(msg.text);
-                            u.lang = "en-IN";
-                            u.rate = 0.9;
-                            window.speechSynthesis.speak(u);
-                            announce("Reading response aloud.");
-                          }
+                          playGoogleTTS(msg.text);
+                          announce("Reading response aloud via Google Voice.");
                         }}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-lg bg-warm-light text-ink hover:bg-warm border border-warm font-medium transition-colors cursor-pointer"
-                        title="Read this response aloud using speech synthesis"
+                        title="Read this response aloud using Google Text-to-Speech"
                         aria-label="Read this response aloud"
                       >
                         <Volume2 className="w-3.5 h-3.5 text-terracotta" aria-hidden="true" />
-                        <span>Read Aloud</span>
+                        <span>Read Aloud (Voice)</span>
                       </button>
                     </div>
                   )}

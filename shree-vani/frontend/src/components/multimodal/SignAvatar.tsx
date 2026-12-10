@@ -42,8 +42,8 @@ export const SignAvatar: React.FC<SignAvatarProps> = ({
   const [modelLoading, setModelLoading] = useState<boolean>(true);
   const [currentDisplayWord, setCurrentDisplayWord] = useState<string>("");
   const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay);
-  const [speed, setSpeed] = useState<number>(0.12);
-  const [pause, setPause] = useState<number>(600);
+  const [speed, setSpeed] = useState<number>(0.18);
+  const [pause, setPause] = useState<number>(350);
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
   const [showControls, setShowControls] = useState<boolean>(false);
 
@@ -152,7 +152,7 @@ export const SignAvatar: React.FC<SignAvatarProps> = ({
         if (!ref.flag) {
           if (ref.animations[0][0] === "add-text") {
             const token = ref.animations[0][1];
-            setCurrentDisplayWord((prev) => (token.endsWith(" ") ? token.trim() : prev + token));
+            setCurrentDisplayWord(token.trim());
             ref.animations.shift();
           } else {
             const currentSpeed = speedRef.current;
@@ -200,6 +200,78 @@ export const SignAvatar: React.FC<SignAvatarProps> = ({
         gltf.scene.traverse((child: any) => {
           if (child.type === "SkinnedMesh") {
             child.frustumCulled = false;
+            child.castShadow = true;
+            child.receiveShadow = true;
+
+            // Apply high-contrast accessibility colors so fingers and joints never blend with torso
+            const geometry = child.geometry;
+            const skinIndices = geometry.attributes.skinIndex;
+            const skinWeights = geometry.attributes.skinWeight;
+
+            if (skinIndices && skinWeights) {
+              const count = geometry.attributes.position.count;
+              const colors = new Float32Array(count * 3);
+
+              // Hand joints in ybot/xbot armature:
+              // Left hand bones: [12, 13..32]
+              // Right hand bones: [36, 37..56]
+              const handJoints = new Set([
+                12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32,
+                36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56
+              ]);
+
+              // Color definition:
+              // Hands/Fingers: Vibrant warm marigold/peach (#FFCC66 - [1.0, 0.80, 0.40])
+              // Body/Torso: Slate deep navy/teal (#1E293B - [0.12, 0.16, 0.23])
+              // Joints: Distinct dark bronze (#334155 - [0.20, 0.25, 0.33])
+              const isJoints = child.name.includes("Joints");
+
+              for (let i = 0; i < count; i++) {
+                let handWeight = 0;
+                for (let j = 0; j < 4; j++) {
+                  const jointIdx = skinIndices.getComponent(i, j);
+                  const weight = skinWeights.getComponent(i, j);
+                  if (handJoints.has(jointIdx)) {
+                    handWeight += weight;
+                  }
+                }
+
+                if (handWeight > 0.15) {
+                  // Hand and finger vertices - bright high-contrast color
+                  if (isJoints) {
+                    // Finger joints - distinct terracotta accent for knuckle articulation
+                    colors[i * 3] = 0.85;     // R
+                    colors[i * 3 + 1] = 0.35; // G
+                    colors[i * 3 + 2] = 0.15; // B
+                  } else {
+                    // Hand/finger surface - high visibility warm tone
+                    colors[i * 3] = 0.98;     // R
+                    colors[i * 3 + 1] = 0.82; // G
+                    colors[i * 3 + 2] = 0.45; // B
+                  }
+                } else {
+                  // Torso / body / limbs - dark contrasting tone
+                  if (isJoints) {
+                    colors[i * 3] = 0.10;
+                    colors[i * 3 + 1] = 0.13;
+                    colors[i * 3 + 2] = 0.18;
+                  } else {
+                    colors[i * 3] = 0.15;
+                    colors[i * 3 + 1] = 0.22;
+                    colors[i * 3 + 2] = 0.30;
+                  }
+                }
+              }
+
+              geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+              child.material = new THREE.MeshStandardMaterial({
+                vertexColors: true,
+                roughness: 0.35,
+                metalness: 0.1,
+                side: THREE.DoubleSide,
+              });
+            }
           }
         });
 
@@ -270,15 +342,15 @@ export const SignAvatar: React.FC<SignAvatarProps> = ({
       if (!cleanWord) continue;
 
       if ((words as any)[cleanWord]) {
-        ref.animations.push(["add-text", cleanWord + " "]);
+        ref.animations.push(["add-text", cleanWord]);
         (words as any)[cleanWord](ref);
       } else {
-        // Fallback to fingerspelling letters
+        // Sign word unit
+        ref.animations.push(["add-text", cleanWord]);
         const letters = cleanWord.split("");
         for (let i = 0; i < letters.length; i++) {
           const ch = letters[i];
           if ((alphabets as any)[ch]) {
-            ref.animations.push(["add-text", i === letters.length - 1 ? ch + " " : ch]);
             (alphabets as any)[ch](ref);
           }
         }

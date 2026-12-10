@@ -9,7 +9,7 @@ import os
 
 from .services.database import init_db
 from .services.pii_redaction import redact_sensitive_text
-from .routers import health, portals, observations, audit, remediate, assistant, reports, settings, resources
+from .routers import health, portals, observations, audit, remediate, assistant, reports, settings, resources, tts, transcribe
 
 # Configure logger with redaction
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -65,6 +65,8 @@ app.include_router(assistant.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
 app.include_router(settings.router, prefix="/api")
 app.include_router(resources.router, prefix="/api")
+app.include_router(tts.router, prefix="/api")
+app.include_router(transcribe.router, prefix="/api")
 
 # Mount static files for local resources & resolved website copies with full CSS & assets
 RESOURCES_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "resourcees"))
